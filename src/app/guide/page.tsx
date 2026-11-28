@@ -51,16 +51,16 @@ export default function GuidePage() {
   };
 
   const sections = [
-    { id: "installation", name: "🚀 1. O'rnatish & Kirish", icon: FiDownload, color: "text-emerald-500" },
-    { id: "directions", name: "✨ 2. 3 Ta Biznes Yo'nalishi", icon: FiSliders, color: "text-brand-500" },
-    { id: "scales", name: "⚖️ 3. Elektron Tarozi Sozlash", icon: FiCpu, color: "text-emerald-500" },
-    { id: "scanners-printers", name: "🖨️ 4. Skaner & Chek Printer", icon: FiPrinter, color: "text-cyan-500" },
-    { id: "pos", name: "🧾 5. Kassa & POS Sotuv & PIN", icon: FiShoppingBag, color: "text-blue-500" },
-    { id: "inventory", name: "📦 6. Ombor & Kirim (Prixod)", icon: FiPackage, color: "text-purple-500" },
-    { id: "debts", name: "📒 7. Nasiya (Qarz) & SMS", icon: FiUsers, color: "text-amber-500" },
-    { id: "finance", name: "📊 8. Moliya & Z-Hisobot", icon: FiBarChart2, color: "text-rose-500" },
-    { id: "telegram", name: "🤖 9. Telegram Bot Xabarlari", icon: FaTelegramPlane, color: "text-sky-500" },
-    { id: "security", name: "🔒 10. Xodimlar & Huquqlar", icon: FiShield, color: "text-teal-500" },
+    { id: "installation", name: "🚀 1. O‘rnatish va kirish", icon: FiDownload, color: "text-emerald-500" },
+    { id: "directions", name: "✨ 2. 3 ta biznes yo‘nalishi", icon: FiSliders, color: "text-brand-500" },
+    { id: "scales", name: "⚖️ 3. Elektron tarozi sozlash", icon: FiCpu, color: "text-emerald-500" },
+    { id: "scanners-printers", name: "🖨️ 4. Skaner va chek printeri", icon: FiPrinter, color: "text-cyan-500" },
+    { id: "pos", name: "🧾 5. Kassa, POS sotuv va PIN", icon: FiShoppingBag, color: "text-blue-500" },
+    { id: "inventory", name: "📦 6. Ombor va kirim", icon: FiPackage, color: "text-purple-500" },
+    { id: "debts", name: "📒 7. Nasiya (qarz) va SMS", icon: FiUsers, color: "text-amber-500" },
+    { id: "finance", name: "📊 8. Moliya va Z-hisobot", icon: FiBarChart2, color: "text-rose-500" },
+    { id: "telegram", name: "🤖 9. Telegram bot xabarlari", icon: FaTelegramPlane, color: "text-sky-500" },
+    { id: "security", name: "🔒 10. Xodimlar va huquqlar", icon: FiShield, color: "text-teal-500" },
   ];
 
   return (
@@ -112,13 +112,13 @@ export default function GuidePage() {
             </button>
 
             <a
-              href="https://t.me/shop_admin_support_bot"
+              href="https://t.me/shop_admin_uz_bot"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#229ED9] hover:bg-[#1e8ec3] text-white transition-all shadow-md shadow-sky-500/20"
             >
               <FaTelegramPlane className="text-base" />
-              <span>Telegram Yordam</span>
+              <span>Telegram yordam</span>
             </a>
           </div>
         </div>
@@ -159,12 +159,12 @@ export default function GuidePage() {
               <h3 className="text-xs font-bold">Savollaringiz bormi?</h3>
               <p className="text-[11px] text-slate-400 mt-1">24/7 texnik mutaxassislarimiz dasturni o‘rnatishda yordam beradi.</p>
               <a
-                href="https://t.me/shop_admin_support_bot"
+                href="https://t.me/shop_admin_uz_bot"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-sky-400 hover:underline"
               >
-                <FaTelegramPlane /> @shop_admin_support_bot
+                <FaTelegramPlane /> @shop_admin_uz_bot
               </a>
             </div>
           </aside>
@@ -369,8 +369,8 @@ export default function GuidePage() {
                   </div>
 
                   <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2">
-                    <strong className="text-white text-sm block">💳 To‘lov Turlari:</strong>
-                    <div>• <strong>Naqd:</strong> Olingan summa kiritilganda qaytim (sdacha) soniyada hisoblanadi.</div>
+                    <strong className="text-white text-sm block">💳 To‘lov turlari:</strong>
+                    <div>• <strong>Naqd:</strong> Olingan summa kiritilganda qaytim soniyada hisoblanadi.</div>
                     <div>• <strong>Karta:</strong> Uzcard va Humo terminallari orqali to‘lov.</div>
                     <div>• <strong>Aralash:</strong> Qisman naqd, qisman karta orqali chekni yopish.</div>
                     <div>• <strong>Nasiya (Qarz):</strong> Doimiy mijoz hisobiga qarz yozish.</div>
@@ -452,8 +452,8 @@ export default function GuidePage() {
 
                 <div className="space-y-4 text-xs text-slate-300">
                   <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2">
-                    <strong className="text-white text-sm block">💰 Kassa Balansi va Inkassatsiya:</strong>
-                    <div>• Kun boshidagi qoldiq, kassa kirimlari va xarajatlar (arenda, tushlik, xodim oyligi) alohida qayd etiladi.</div>
+                    <strong className="text-white text-sm block">💰 Kassa balansi va smena topshirish:</strong>
+                    <div>• Kun boshidagi qoldiq, kassa kirimlari va xarajatlar (ijara, tushlik, xodim oyligi) alohida qayd etiladi.</div>
                     <div>• Smena yopilganda Z-Hisobot chiqariladi va naqd kassa summasi dastur bilan 1 tiyingacha solishtiriladi.</div>
                   </div>
 

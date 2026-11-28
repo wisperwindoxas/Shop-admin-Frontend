@@ -42,12 +42,12 @@ export default function TermsOfServicePage() {
           Ommaviy Oferta Kelishuvi
         </div>
         <h1 className="text-3xl sm:text-4xl font-black tracking-tight mb-8">
-          Foydalanish Shartlari (Terms of Service)
+          Foydalanish shartlari
         </h1>
 
         <div className="space-y-8 text-slate-300 text-sm leading-relaxed">
           <section>
-            <h2 className="text-lg font-bold text-white mb-3">1. Kelishuv Predmeti</h2>
+            <h2 className="text-lg font-bold text-white mb-3">1. Kelishuv predmeti</h2>
             <p>
               Ushbu shartlar ShopAdmin kassa va avtomatlashtirish dasturiy ta’minotidan
               foydalanish tartibini tartibga soladi. Dasturdan ro‘yxatdan o‘tish yoki yuklab olish
@@ -56,7 +56,7 @@ export default function TermsOfServicePage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-bold text-white mb-3">2. Litsenziya va Huquqlar</h2>
+            <h2 className="text-lg font-bold text-white mb-3">2. Litsenziya va huquqlar</h2>
             <p>
               ShopAdmin foydalanuvchiga dasturdan shaxsiy yoki tijoriy maqsadlarda belgilangan tarif
               rejalari doirasida foydalanish huquqini (oddiy noeksklyuziv litsenziya) beradi.
@@ -65,7 +65,7 @@ export default function TermsOfServicePage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-bold text-white mb-3">3. Bepul Sinov Muddati</h2>
+            <h2 className="text-lg font-bold text-white mb-3">3. Bepul sinov muddati</h2>
             <p>
               Har bir yangi foydalanuvchiga tizim imkoniyatlarini o‘rganish va sinab ko‘rish uchun
               14 (o‘n to‘rt) kunlik bepul sinov muddati taqdim etiladi. Sinov muddati yakunida
@@ -75,7 +75,7 @@ export default function TermsOfServicePage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-bold text-white mb-3">4. Mas’uliyat Chegaralari</h2>
+            <h2 className="text-lg font-bold text-white mb-3">4. Mas’uliyat chegaralari</h2>
             <p>
               ShopAdmin dasturning barqaror va uzluksiz ishlashini ta’minlash uchun barcha texnik
               choralarni ko‘radi. Foydalanuvchining apparat qurilmalari (printer, kompyuter,

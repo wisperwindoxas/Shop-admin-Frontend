@@ -35,9 +35,9 @@ const features = [
   },
   {
     icon: <CreditCard className="w-6 h-6 text-cyan-400" />,
-    badge: "Aralash To‘lov",
-    title: "Kassa & Moliya Nazorati",
-    desc: "Naqd, Humo, Uzcard, Click va Nasiya to‘lovlari. Smena ochish/yopish va kassa tortmasini avto-ochish.",
+    badge: "Aralash to‘lov",
+    title: "Kassa & Moliya nazorati",
+    desc: "Naqd, Humo, Uzcard, bank o‘tkazmasi va nasiya to‘lovlari. Smena ochish/yopish va kassa tortmasini avto-ochish.",
     highlight: "Tushum bir tiyingacha to‘g‘ri chiqadi",
     color: "#06b6d4",
   },
@@ -73,10 +73,10 @@ export default function FeaturesShowcase({ theme }: FeaturesShowcaseProps) {
       <div className="text-center max-w-2xl mx-auto mb-16">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-500/10 text-brand-400 border border-brand-500/20 text-xs font-black uppercase tracking-wider mb-3">
           <Sparkles className="w-3.5 h-3.5" />
-          To‘liq Imkoniyatlar
+          To‘liq imkoniyatlar
         </div>
         <h2 className="text-3xl sm:text-5xl font-black tracking-tight">
-          POS Bilan Biznesingizni Nazorat Qiling
+          POS bilan biznesingizni nazorat qiling
         </h2>
         <p className={`mt-4 text-base ${theme === "dark" ? "text-slate-400" : "text-slate-600"}`}>
           Kichik qahvaxonadan tortib, yirik supermarketlar tarmog‘igacha bo‘lgan barcha ehtiyojlar uchun yagona yechim.

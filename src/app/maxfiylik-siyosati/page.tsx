@@ -89,11 +89,11 @@ export default function PrivacyPolicyPage() {
           <section>
             <h2 className="text-lg font-bold text-white mb-3">5. Bog‘lanish</h2>
             <p>
-              Maxfiylik siyosati bo‘yicha savollar bo‘yicha biz bilan{" "}
+              Maxfiylik siyosati yuzasidan savollar bo‘lsa, biz bilan{" "}
               <Link href="/aloqa" className="text-emerald-400 underline">
                 Aloqa sahifasi
               </Link>{" "}
-              orqali yoki info@shop-admin.uz pochtai orqali bog‘lanishingiz mumkin.
+              yoki info@shop-admin.uz elektron pochtasi orqali bog‘lanishingiz mumkin.
             </p>
           </section>
         </div>

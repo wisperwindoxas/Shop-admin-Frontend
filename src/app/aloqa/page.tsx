@@ -13,14 +13,14 @@ import {
 import { FaTelegramPlane } from "react-icons/fa";
 
 export const metadata: Metadata = {
-  title: "Biz Bilan Bog‘laning | ShopAdmin Qo‘llab-quvvatlash Markazi",
+  title: "Biz bilan bog‘laning | ShopAdmin qo‘llab-quvvatlash markazi",
   description:
-    "ShopAdmin POS tizimi mutaxassislari bilan bog‘laning. Bepul konsultatsiya, dasturni joyida o‘rnatib berish va 24/7 texnik yordam.",
+    "ShopAdmin POS tizimi mutaxassislari bilan bog‘laning. Bepul konsultatsiya, dasturni joyida o‘rnatib berish va tezkor texnik yordam.",
   alternates: {
     canonical: "https://shop-admin.uz/aloqa",
   },
   openGraph: {
-    title: "Biz Bilan Bog‘laning | ShopAdmin Qo‘llab-quvvatlash Markazi",
+    title: "Biz bilan bog‘laning | ShopAdmin qo‘llab-quvvatlash markazi",
     description:
       "Savollaringiz bormi? Mutaxassislarimiz sizga do‘kon, kafe yoki qandolat kassa tizimini tanlashda yordam beradi.",
     url: "https://shop-admin.uz/aloqa",
@@ -30,23 +30,23 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   const contactCards = [
     {
-      title: "Telefon Orqali Aloqa",
+      title: "Telefon orqali aloqa",
       desc: "Mutaxassis bilan to‘g‘ridan-to‘g‘ri suhbat",
-      value: "+998 (71) 200-00-00",
-      link: "tel:+998712000000",
+      value: "+998 70 315-55-65",
+      link: "tel:+998703155565",
       icon: FiPhone,
       cta: "Qo‘ng‘iroq qilish",
     },
     {
-      title: "Telegram Orqali Yordam",
+      title: "Telegram orqali yordam",
       desc: "Tezkor javob va video yo‘riqnomalar",
-      value: "@shopadmin_support",
-      link: "https://t.me/shopadmin_support",
+      value: "@shop_admin_uz_bot",
+      link: "https://t.me/shop_admin_uz_bot",
       icon: FaTelegramPlane,
       cta: "Telegramda yozish",
     },
     {
-      title: "Elektron Pochta",
+      title: "Elektron pochta",
       desc: "Hamkorlik va rasmiy takliflar uchun",
       value: "info@shop-admin.uz",
       link: "mailto:info@shop-admin.uz",
@@ -54,8 +54,8 @@ export default function ContactPage() {
       cta: "Xat yuborish",
     },
     {
-      title: "Ish Vaqti va Manzil",
-      desc: "Dushanba - Shanba: 09:00 - 19:00",
+      title: "Ish vaqti va manzil",
+      desc: "Dushanba – shanba: 09:00 – 19:00",
       value: "Toshkent shahri, O‘zbekiston",
       link: "#",
       icon: FiClock,
@@ -102,7 +102,7 @@ export default function ContactPage() {
             href="/#lead-form"
             className="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs rounded-xl shadow-lg shadow-emerald-500/20 transition active:scale-95"
           >
-            Bepul Sinab Ko‘rish
+            Bepul sinab ko‘rish
           </Link>
         </div>
       </header>
@@ -111,11 +111,11 @@ export default function ContactPage() {
       <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center relative">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-black uppercase tracking-wider mb-6">
           <FiMessageSquare className="w-3.5 h-3.5" />
-          Biz Bilan Bog‘laning
+          Biz bilan bog‘laning
         </div>
 
         <h1 className="text-4xl sm:text-6xl font-black tracking-tight max-w-4xl mx-auto leading-tight">
-          Sizga Yordam Berishdan Mamnunmiz
+          Sizga yordam berishdan mamnunmiz
         </h1>
 
         <p className="mt-6 text-base sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed font-medium">

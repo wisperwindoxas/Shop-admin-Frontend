@@ -420,7 +420,7 @@ export default function LandingPage() {
       bgSoft: "bg-rose-500/5",
       btnGrad: "from-rose-500 to-pink-500",
       title: "Shirinliklar & Qandolat (Bakery)",
-      desc: "Tort buyurtmalari, tabrik yozuvlari, grammli/vaznli pishiriqlar, oldindan to'lov (avans) va qandolatchi sexiga zakaz uzatish.",
+      desc: "Tort buyurtmalari, tabrik yozuvlari, grammli/vaznli pishiriqlar, oldindan to‘lov (avans) va qandolatchi sexiga buyurtma uzatish.",
     },
   };
 
@@ -497,7 +497,7 @@ export default function LandingPage() {
             <div className="flex items-center gap-2 sm:gap-3">
               {/* Direct Telegram Support link */}
               <a
-                href="https://t.me/shop_admin_support_bot"
+                href="https://t.me/shop_admin_uz_bot"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ${
@@ -547,7 +547,7 @@ export default function LandingPage() {
           <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
             <div className="flex items-center justify-between sm:justify-center py-2 overflow-x-auto no-scrollbar gap-1 sm:gap-2">
               {[
-                { id: "directions", label: "Bosh Sahifa", icon: FiLayers, color: "text-emerald-500" },
+                { id: "directions", label: "Bosh sahifa", icon: FiLayers, color: "text-emerald-500" },
                 { id: "cinematic-story", label: "Hikoya", icon: FiPlay, color: "text-brand-500", isLive: true },
                 { id: "features", label: "Imkoniyatlar", icon: FiZap, color: "text-cyan-500" },
                 { id: "analytics", label: "Tahlil", icon: FiBarChart2, color: "text-amber-500" },
@@ -555,7 +555,7 @@ export default function LandingPage() {
                 { id: "comparison", label: "Taqqoslash", icon: FiCheckCircle, color: "text-emerald-500" },
                 { id: "pos-demo", label: "POS Demo", icon: FiPlay, color: "text-emerald-500" },
                 { id: "pricing", label: "Tariflar", icon: FiCreditCard, color: "text-rose-500" },
-                { id: "download", label: "Yuklab Olish", icon: FiDownload, color: "text-blue-500" },
+                { id: "download", label: "Yuklab olish", icon: FiDownload, color: "text-blue-500" },
               ].map((item) => {
                 const isActive = activeNav === item.id;
                 return (
@@ -650,11 +650,11 @@ export default function LandingPage() {
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
             <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-black uppercase tracking-wider ${dirColors[direction].badge}`}>
               <span className="w-2 h-2 rounded-full animate-ping" style={{ backgroundColor: dirColors[direction].accent }} />
-              {dirColors[direction].title} Uchun Maxsus Ishlab Chiqilgan
+              {dirColors[direction].title} uchun maxsus ishlab chiqilgan
             </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.12]">
-              Biznesingizni Bitta POS Orqali Boshqaring
+              Biznesingizni bitta POS orqali boshqaring
             </h1>
 
             <p className={`text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed ${theme === "dark" ? "text-slate-300" : "text-slate-600"}`}>
@@ -719,7 +719,7 @@ export default function LandingPage() {
                   </div>
                   <div className="flex items-center gap-2.5 text-xs sm:text-sm font-bold">
                     <FiCheckCircle className="text-rose-500 text-lg shrink-0" />
-                    <span>Konditer sexiga avtomatik zakaz kvitansiyasi</span>
+                    <span>Qandolat sexiga avtomatik buyurtma kvitansiyasi</span>
                   </div>
                 </>
               )}
@@ -732,7 +732,7 @@ export default function LandingPage() {
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl font-black text-sm text-white bg-gradient-to-r from-brand-500 via-indigo-600 to-brand-600 hover:opacity-95 shadow-xl shadow-brand-500/25 transition-all transform hover:-translate-y-0.5 cursor-pointer"
               >
                 <FiZap className="text-lg" />
-                POS Tizimini Ko‘rish
+                POS tizimini ko‘rish
               </a>
               <a
                 href="#pos-demo"
@@ -743,7 +743,7 @@ export default function LandingPage() {
                 }`}
               >
                 <FiPlay className="text-emerald-500" />
-                Demo Ko‘rish
+                Demo ko‘rish
               </a>
             </div>
 
@@ -844,12 +844,12 @@ export default function LandingPage() {
       <section id="pos-demo" className={`scene-section scroll-mt-24 py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t ${theme === "dark" ? "border-white/5" : "border-slate-200"}`}>
         <div className="text-center max-w-3xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 text-xs font-black uppercase tracking-wider mb-4">
-            Interactive Test Drive
+            Interaktiv sinov rejimi
           </div>
           <h2 className={`text-3xl sm:text-5xl font-black tracking-tight ${
             theme === "dark" ? "text-white" : "text-slate-900"
           }`}>
-            Jonli POS Kassani Hozir Sinab Ko&apos;ring
+            Jonli POS kassani hozir sinab ko‘ring
           </h2>
           <p className={`mt-4 text-base ${theme === "dark" ? "text-slate-400" : "text-slate-600"}`}>
             Quyida tovarlarni savatga qo&apos;shing, miqdorini o&apos;zgartiring va chek chiqarib ko&apos;ring.
@@ -1110,7 +1110,7 @@ export default function LandingPage() {
                   {[
                     { id: "cash", label: "Naqd" },
                     { id: "card", label: "Humo/Uz" },
-                    { id: "click", label: "Click/Payme" },
+                    { id: "click", label: "O‘tkazma" },
                     { id: "debt", label: "Nasiya" },
                   ].map((p) => (
                     <button
@@ -1159,10 +1159,10 @@ export default function LandingPage() {
       <section id="pricing" className={`scene-section scroll-mt-24 py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t ${theme === "dark" ? "border-white/5" : "border-slate-200"}`}>
         <div className="text-center max-w-3xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/30 text-xs font-black uppercase tracking-wider mb-4">
-            Shaffof va Yo‘nalish Bo‘yicha Alohida Narxlar
+            Shaffof va yo‘nalish bo‘yicha alohida narxlar
           </div>
           <h2 className="text-3xl sm:text-5xl font-black tracking-tight">
-            Biznesingiz Yo‘nalishiga Mos Moslashuvchan Tariflar
+            Biznesingiz yo‘nalishiga mos moslashuvchan tariflar
           </h2>
           <p className={`mt-4 text-base ${theme === "dark" ? "text-slate-400" : "text-slate-600"}`}>
             Har bir yo‘nalish o‘ziga xos kassa va ombor imkoniyatlariga ega. Kerakli yo‘nalishni tanlang:
@@ -1311,7 +1311,7 @@ export default function LandingPage() {
                     : "bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300"
                 }`}
               >
-                {currentPricing.basic.name}ni Tanlash (100k)
+                {currentPricing.basic.name}ni tanlash (100 000 so‘m)
               </button>
             </div>
           </div>
@@ -1401,7 +1401,7 @@ export default function LandingPage() {
                 }}
                 className="w-full py-4 rounded-xl font-black text-sm bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 text-slate-950 hover:opacity-95 shadow-xl shadow-emerald-500/25 transition-all transform hover:-translate-y-0.5 cursor-pointer"
               >
-                14 Kun Bepul Boshlash ({currentPricing.standard.name})
+                14 kun bepul boshlash ({currentPricing.standard.name})
               </button>
             </div>
           </div>
@@ -1425,10 +1425,10 @@ export default function LandingPage() {
             {/* Left Inputs */}
             <div className="lg:col-span-6 space-y-6">
               <span className="text-xs font-black uppercase tracking-wider text-emerald-500 block">
-                Foyda Kalkulyatori
+                Foyda kalkulyatori
               </span>
               <h3 className="text-2xl sm:text-4xl font-black tracking-tight">
-                Shop-Admin.uz Bilan Qancha Mablag&apos; Tejaladi?
+                Shop-Admin.uz bilan qancha mablag‘ tejaladi?
               </h3>
               <p className={`text-sm ${theme === "dark" ? "text-slate-400" : "text-slate-600"}`}>
                 O&apos;g&apos;irliklar, hisob-kitobdagi xatolar va ortiqcha xarajatlarning oldini oling.
@@ -1517,10 +1517,10 @@ export default function LandingPage() {
       <section id="download" className={`scene-section scroll-mt-24 py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t ${theme === "dark" ? "border-white/5" : "border-slate-200"}`}>
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/30 text-xs font-black uppercase tracking-wider mb-4">
-            Barcha Qurilmalar Uchun
+            Barcha qurilmalar uchun
           </div>
           <h2 className="text-3xl sm:text-5xl font-black tracking-tight">
-            Ilovani Hoziroq O&apos;rnating
+            Ilovani hoziroq o‘rnating
           </h2>
           <p className={`mt-4 text-base ${theme === "dark" ? "text-slate-400" : "text-slate-600"}`}>
             Kompyuter, noutbuk, monoblok yoki planshet — o&apos;zingizga qulay qurilmani tanlang.
@@ -1550,15 +1550,16 @@ export default function LandingPage() {
 
             <div className="mt-8 space-y-2.5">
               <a
-                href="/downloads/Shop-Admin.uz Setup 0.1.0.exe"
-                download="Shop-Admin.uz Setup 0.1.0.exe"
+                href="https://drive.google.com/file/d/1yB4Sg9SijQtf1T6WN_wkzNQhEP_GFoqy/view?usp=drive_link"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-full py-3.5 rounded-xl font-black text-xs bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 hover:opacity-95 flex items-center justify-center gap-2 shadow-md cursor-pointer transition-all transform hover:-translate-y-0.5"
               >
                 <FiDownload />
                 Windows Setup Yuklab Olish (.exe)
               </a>
               <a
-                href="https://drive.google.com/file/d/1YDOIg9dPZv4O_0761uyvPXRSeiOBgv49/view?usp=drive_link"
+                href="https://drive.google.com/file/d/1yB4Sg9SijQtf1T6WN_wkzNQhEP_GFoqy/view?usp=drive_link"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`w-full py-2.5 rounded-xl font-bold text-[11px] border flex items-center justify-center gap-2 transition-all ${
@@ -1595,7 +1596,7 @@ export default function LandingPage() {
 
             <div className="mt-8 space-y-2.5">
               <a
-                href="https://drive.google.com/file/d/1vm_cJpX7Uyq0nKk0urMYmGiMBOCa1My3/view?usp=drive_link"
+                href="https://drive.google.com/file/d/1oMJt4wtP8aPm3ZeT3AX5rTQRs_uOGPno/view?usp=drive_link"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`w-full py-3.5 rounded-xl font-black text-xs border flex items-center justify-center gap-2 transition-all transform hover:-translate-y-0.5 ${
@@ -1633,7 +1634,7 @@ export default function LandingPage() {
 
             <div className="mt-8 space-y-2.5">
               <a
-                href="https://drive.google.com/file/d/1ELmzq8SPfsayoxo_iZo-3_oDac95m0fN/view?usp=drive_link"
+                href="https://drive.google.com/file/d/1KlLgrIjB3kVnhwv-soy8TpzxS6w9cPrq/view?usp=drive_link"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`w-full py-3.5 rounded-xl font-black text-xs border flex items-center justify-center gap-2 transition-all transform hover:-translate-y-0.5 ${
@@ -1688,12 +1689,12 @@ export default function LandingPage() {
             </p>
             <div className="pt-2">
               <a
-                href="https://t.me/shop_admin_support_bot"
+                href="https://t.me/shop_admin_uz_bot"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 font-bold"
               >
-                <FaTelegramPlane /> @shop_admin_support_bot
+                <FaTelegramPlane /> @shop_admin_uz_bot
               </a>
             </div>
           </div>
@@ -1701,7 +1702,7 @@ export default function LandingPage() {
           {/* Col 2: Yo'nalishlar */}
           <div>
             <h4 className={`font-black text-sm uppercase tracking-wider mb-4 ${theme === "dark" ? "text-white" : "text-slate-900"}`}>
-              Biznes Yo‘nalishlari
+              Biznes yo‘nalishlari
             </h4>
             <ul className="space-y-2.5">
               <li>
@@ -1721,7 +1722,7 @@ export default function LandingPage() {
               </li>
               <li>
                 <Link href="/offline-pos" className="hover:text-cyan-400 transition">
-                  Offline Kassa Imkoniyati
+                  Oflayn kassa imkoniyati
                 </Link>
               </li>
             </ul>
@@ -1735,22 +1736,22 @@ export default function LandingPage() {
             <ul className="space-y-2.5">
               <li>
                 <Link href="/narxlar" className="hover:text-emerald-400 transition">
-                  Shaffof Tariflar (100k / 150k)
+                  Shaffof tariflar (100 000 / 150 000 so‘m)
                 </Link>
               </li>
               <li>
                 <a href="#pos-demo" onClick={(e) => { e.preventDefault(); scrollToSection("pos-demo"); }} className="hover:text-emerald-400 transition">
-                  Interaktiv POS Demo
+                  Interaktiv POS demo
                 </a>
               </li>
               <li>
                 <a href="#download" onClick={(e) => { e.preventDefault(); scrollToSection("download"); }} className="hover:text-emerald-400 transition">
-                  Ilovani Yuklab Olish (Win / Mac)
+                  Ilovani yuklab olish (Win / Mac)
                 </a>
               </li>
               <li>
                 <Link href="/guide" className="hover:text-emerald-400 transition">
-                  Foydalanish Qo‘llanmasi
+                  Foydalanish qo‘llanmasi
                 </Link>
               </li>
             </ul>
@@ -1764,17 +1765,17 @@ export default function LandingPage() {
             <ul className="space-y-2.5">
               <li>
                 <Link href="/aloqa" className="hover:text-emerald-400 transition">
-                  Qo‘llab-quvvatlash va Aloqa
+                  Qo‘llab-quvvatlash va aloqa
                 </Link>
               </li>
               <li>
                 <Link href="/maxfiylik-siyosati" className="hover:text-emerald-400 transition">
-                  Maxfiylik Siyosati
+                  Maxfiylik siyosati
                 </Link>
               </li>
               <li>
                 <Link href="/foydalanish-shartlari" className="hover:text-emerald-400 transition">
-                  Foydalanish Shartlari (Oferta)
+                  Foydalanish shartlari (Oferta)
                 </Link>
               </li>
             </ul>
@@ -1808,18 +1809,18 @@ export default function LandingPage() {
                 <div className="w-16 h-16 rounded-2xl bg-emerald-500/20 text-emerald-500 mx-auto flex items-center justify-center text-3xl">
                   <FiCheckCircle />
                 </div>
-                <h4 className="text-2xl font-black">Arizangiz Qabul Qilindi!</h4>
+                <h4 className="text-2xl font-black">Arizangiz qabul qilindi!</h4>
                 <p className="text-xs text-slate-400 max-w-xs mx-auto">
-                  Mutaxassisimiz tez orada siz bilan bog&apos;lanib, 14 kunlik bepul sinov akkauntingizni ochib beradi.
+                  Mutaxassisimiz tez orada siz bilan bog‘lanib, 14 kunlik bepul sinov akkauntingizni ochib beradi.
                 </p>
               </div>
             ) : (
               <form onSubmit={handleLeadSubmit} className="space-y-4">
                 <div>
                   <span className="text-[11px] font-black uppercase text-emerald-500 tracking-wider">
-                    Bepul Sinovga Ulanish
+                    Bepul sinovga ulanish
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-black mt-1">14 Kun Bepul Foydalaning</h3>
+                  <h3 className="text-xl sm:text-2xl font-black mt-1">14 kun bepul foydalaning</h3>
                   <p className="text-xs text-slate-400 mt-1">
                     Telefon raqamingizni qoldiring, 5 daqiqada kassa dasturini tayyorlab beramiz.
                   </p>
@@ -1880,7 +1881,7 @@ export default function LandingPage() {
                           : "border-slate-700 text-slate-400"
                       }`}
                     >
-                      Basic (100k so‘m)
+                      Basic (100 000 so‘m)
                     </button>
                     <button
                       type="button"
@@ -1891,7 +1892,7 @@ export default function LandingPage() {
                           : "border-slate-700 text-slate-400"
                       }`}
                     >
-                      Standart (150k so‘m)
+                      Standart (150 000 so‘m)
                     </button>
                   </div>
                 </div>
@@ -1907,7 +1908,7 @@ export default function LandingPage() {
                       <span>Yuborilmoqda...</span>
                     </>
                   ) : (
-                    <span>Hoziroq Faollashtirish (14 Kun Bepul)</span>
+                    <span>Hoziroq faollashtirish (14 kun bepul)</span>
                   )}
                 </button>
               </form>

@@ -135,7 +135,7 @@ export default function CafeRestaurantPosLanding() {
         </div>
 
         <h1 className="text-4xl sm:text-6xl font-black tracking-tight max-w-4xl mx-auto leading-tight">
-          Kafe va Restoranlar Uchun Tezkor POS Tizimi va Stollar Boshqaruvi
+          Kafe va restoranlar uchun tezkor POS tizimi va stollar boshqaruvi
         </h1>
 
         <p className="mt-6 text-base sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed font-medium">

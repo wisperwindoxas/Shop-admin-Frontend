@@ -3,8 +3,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://shop-admin.uz"),
-  title: "Shop-Admin.uz — Smart POS & Cloud ERP Tizimi | Barcha Qurilmalar Uchun",
-  description: "Do'kon, kafe va shirinliklar biznesi uchun zamonaviy POS kassa va ombor hisobi dasturi. 100% oflayn rejim, Shtrih-Print tarozi, chek printer va Telegram bot integratsiyasi.",
+  title: "Shop-Admin.uz — Smart POS va Cloud ERP tizimi | Barcha qurilmalar uchun",
+  description: "Do‘kon, kafe va shirinliklar biznesi uchun zamonaviy POS kassa va ombor hisobi dasturi. 100% oflayn rejim, Shtrih-Print tarozi, chek printeri va Telegram bot integratsiyasi.",
   keywords: [
     "pos tizimi",
     "kassa dasturi",
@@ -68,7 +68,7 @@ export default function RootLayout({
         },
         "contactPoint": {
           "@type": "ContactPoint",
-          "telephone": "+998-90-000-00-00",
+          "telephone": "+998-70-315-55-65",
           "contactType": "customer service",
           "availableLanguage": ["Uzbek", "Russian"],
         },

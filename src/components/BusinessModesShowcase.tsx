@@ -19,10 +19,10 @@ export default function BusinessModesShowcase({
       <div className="text-center max-w-2xl mx-auto mb-16">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-black uppercase tracking-wider mb-3">
           <Store className="w-3.5 h-3.5" />
-          Moslashuvchan Ekotizim
+          Moslashuvchan ekotizim
         </div>
         <h2 className="text-3xl sm:text-5xl font-black tracking-tight">
-          Qaysi Biznes Turi Uchun Mo‘ljallangan?
+          Qaysi biznes turi uchun mo‘ljallangan?
         </h2>
         <p className={`mt-4 text-base ${theme === "dark" ? "text-slate-400" : "text-slate-600"}`}>
           Istalgan yo‘nalishni tanlang — tizim bir zumda shu sohaga mos kassa, tarozi va boshqaruv funksiyalariga o‘tadi.
@@ -83,7 +83,7 @@ export default function BusinessModesShowcase({
               }`}>
                 <div className="flex items-center justify-end gap-1.5 text-[9px] font-black text-emerald-600 dark:text-emerald-400">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  <span>ШТРИХ-ПРИНТ</span>
+                  <span>SHTRIH-PRINT</span>
                 </div>
                 <div className={`text-sm font-black font-mono mt-0.5 ${theme === "dark" ? "text-white" : "text-slate-900"}`}>
                   1.450 kg
@@ -309,7 +309,7 @@ export default function BusinessModesShowcase({
             </div>
 
             <span className="text-[10px] font-black uppercase tracking-wider text-rose-600 dark:text-rose-400 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20">
-              Konditerskaya & Tortlar
+              Qandolatchilik & Tortlar
             </span>
             <h3 className={`text-2xl font-black mt-3 mb-2 ${theme === "dark" ? "text-white" : "text-slate-900"}`}>
               🍰 Shirinliklar & Qandolat
@@ -325,7 +325,7 @@ export default function BusinessModesShowcase({
               </div>
               <div className="flex items-start gap-2.5">
                 <Check className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
-                <span>Oldindan zakaz va kiritilgan avans to‘lovi nazorati</span>
+                <span>Oldindan buyurtma va kiritilgan avans to‘lovi nazorati</span>
               </div>
               <div className="flex items-start gap-2.5">
                 <Check className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />

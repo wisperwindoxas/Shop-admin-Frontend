@@ -55,7 +55,7 @@ export default function CtaSection({
             }`}
           >
             <Sparkles className="w-3.5 h-3.5 text-emerald-500" />
-            14 Kunlik Bepul Sinov Muddati
+            14 kunlik bepul sinov muddati
           </div>
 
           <h2
@@ -63,7 +63,7 @@ export default function CtaSection({
               theme === "dark" ? "text-white" : "text-slate-950"
             }`}
           >
-            Savdoni Bugundan Boshqaring.
+            Savdoni bugundan boshqaring.
           </h2>
 
           <p
@@ -77,10 +77,10 @@ export default function CtaSection({
 
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <button
-              onClick={() => onOpenLeadModal("standart")}
+              onClick={() => onOpenLeadModal("standard")}
               className="px-8 py-4 rounded-2xl font-black text-sm text-slate-950 bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 hover:opacity-95 shadow-xl shadow-emerald-500/25 flex items-center gap-2 cursor-pointer transition-all hover:scale-102"
             >
-              Demo Boshlash <ArrowRight className="w-4 h-4" />
+              Demo boshlash <ArrowRight className="w-4 h-4" />
             </button>
 
             <button
@@ -91,7 +91,7 @@ export default function CtaSection({
                   : "bg-white hover:bg-slate-100 text-slate-800 border-slate-300 shadow-sm"
               }`}
             >
-              Tizim Haqida
+              Tizim haqida
             </button>
           </div>
 

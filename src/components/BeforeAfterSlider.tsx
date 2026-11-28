@@ -15,10 +15,10 @@ export default function BeforeAfterSlider({ theme }: BeforeAfterSliderProps) {
       <div className="text-center max-w-2xl mx-auto mb-10">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-500/10 text-brand-400 border border-brand-500/20 text-xs font-black uppercase tracking-wider mb-3">
           <SlidersHorizontal className="w-3.5 h-3.5" />
-          Taqqoslab Ko‘ring
+          Taqqoslab ko‘ring
         </div>
         <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
-          POSsiz Ishlash vs. Shop-Admin Bilan Ishlash
+          POSsiz ishlash va Shop-Admin bilan ishlash farqi
         </h2>
         <p className={`mt-3 text-sm ${theme === "dark" ? "text-slate-400" : "text-slate-600"}`}>
           Slayderni o‘ngga yoki chapga surib, tizim biznesingizga qanday tartib va daromad olib kelishini ko‘ring.

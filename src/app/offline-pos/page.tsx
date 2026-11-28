@@ -134,7 +134,7 @@ export default function OfflinePosLanding() {
         </div>
 
         <h1 className="text-4xl sm:text-6xl font-black tracking-tight max-w-4xl mx-auto leading-tight">
-          Offline Ishlaydigan Professional POS Kassa Dasturi
+          Oflayn ishlaydigan professional POS kassa dasturi
         </h1>
 
         <p className="mt-6 text-base sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed font-medium">
@@ -234,7 +234,7 @@ export default function OfflinePosLanding() {
           href="/#lead-form"
           className="mt-6 inline-flex px-8 py-3.5 bg-cyan-500 hover:bg-cyan-600 text-white font-black text-sm rounded-xl shadow-xl shadow-cyan-500/25 transition active:scale-95"
         >
-          Oflayn POS-ni Sinab Ko‘rish
+          Oflayn POSni sinab ko‘rish
         </Link>
       </section>
 

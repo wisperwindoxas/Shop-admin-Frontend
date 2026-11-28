@@ -43,18 +43,18 @@ export default function SweetsBakeryPosLanding() {
       icon: FiCalendar,
     },
     {
-      title: "Avans (Zaklad) & Qoldiq To‘lov",
+      title: "Oldindan to‘lov (avans) va qoldiq to‘lov",
       desc: "Buyurtma qabul qilishda avans pulini olish, chek chiqarish va mahsulot topshirilganda qolgan summani aniq yopish.",
       icon: FiBarChart2,
     },
     {
-      title: "Yaroqlilik Muddati Nazorati",
+      title: "Yaroqlilik muddati nazorati",
       desc: "Tez buziluvchi kremli mahsulotlar va pishiriqlarning yaroqlilik muddatini kuzatish, muddati yaqinlashganda ogohlantirish.",
       icon: FiShield,
     },
     {
-      title: "Quti va Qadoqlash Xarajatlari",
-      desc: "Har bir tort yoki shirinlik uchun ishlatiladigan lenta, quti va qadoq xarajatlarini avtomatik tannarxga kiritish.",
+      title: "Quti, dona va gramm birliklari",
+      desc: "Har bir tort yoki shirinlikni quti, dona yoki gramm ko‘rinishida sotish va tex-karta asosida masalliq sarfini hisoblash.",
       icon: FiPackage,
     },
     {
@@ -135,7 +135,7 @@ export default function SweetsBakeryPosLanding() {
         </div>
 
         <h1 className="text-4xl sm:text-6xl font-black tracking-tight max-w-4xl mx-auto leading-tight">
-          Shirinliklar va Qandolat Do‘koni Uchun POS Hisob Dasturi
+          Shirinliklar va qandolat do‘koni uchun POS hisob dasturi
         </h1>
 
         <p className="mt-6 text-base sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed font-medium">

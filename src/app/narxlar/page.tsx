@@ -33,45 +33,47 @@ export default function PricingPage() {
       { name: "Shtrix-kod skaner (USB / Bluetooth)", basic: true, standard: true },
       { name: "Kassa smenasi (Ochish/Yopish, Z-hisobot)", basic: true, standard: true },
       { name: "Omborxona qoldiqlari va tannarx hisobi", basic: true, standard: true },
-      { name: "Nasiya (Qarz) daftari + avtomatik SMS eslatma", basic: false, standard: true },
-      { name: "Shtrih-Print tarozilar (UDP jonli vazn va PLU)", basic: false, standard: true },
+      { name: "Nasiya (qarz) daftari + avtomatik SMS eslatma", basic: false, standard: true },
+      { name: "Shtrih-Print va CAS tarozilari (PLU va jonli vazn)", basic: false, standard: true },
+      { name: "Tasnif (MXIK) kodlari va fiskal chek chop etish", basic: false, standard: true },
       { name: "Kamomad va inventarizatsiya taqqoslash jurnali", basic: false, standard: true },
-      { name: "Partiyalar va yaroqlilik muddati nazorati", basic: false, standard: true },
-      { name: "Inkassatsiya (Collector) moduli", basic: false, standard: true },
-      { name: "Telegram Bot: Kunlik savdo tushumi va qoldiqlar", basic: false, standard: true },
+      { name: "Ta’minotchilar, xaridlar va kerakli tovarlar ro‘yxati", basic: false, standard: true },
+      { name: "Kassa smenasi, g‘azna balansi va Z-hisobotlar", basic: false, standard: true },
+      { name: "Telegram bot: kunlik savdo tushumi va xabarlar", basic: false, standard: true },
       { name: "Qo‘shimcha kassa ulash", basic: "+50 000 so‘m/oy", standard: "+50 000 so‘m/oy" },
       { name: "Bepul 14 kunlik to‘liq sinov", basic: true, standard: true },
     ],
     cafe: [
       { name: "Terminallar va planshetlar soni", basic: "1 ta terminal", standard: "3 tagacha kassa / planshet" },
       { name: "Tezkor kassa savdosi va chek chiqarish", basic: true, standard: true },
-      { name: "100% Oflayn rejimda buyurtma olish", basic: true, standard: true },
+      { name: "100% oflayn rejimda buyurtma olish", basic: true, standard: true },
       { name: "Taomlar menyusi va fotosuratlari", basic: true, standard: true },
       { name: "Kassir va xodimlar PIN kodi himoyasi", basic: true, standard: true },
-      { name: "Interaktiv stollar xaritasi (Zallar, VIP, Terassa)", basic: false, standard: true },
-      { name: "Oshxona KDS planshet ekrani va chek printeri", basic: false, standard: true },
+      { name: "Interaktiv stollar xaritasi (Zallar, VIP, Terassa, bron)", basic: false, standard: true },
+      { name: "Oshxona KDS planshet ekrani, stop-list va chek printeri", basic: false, standard: true },
+      { name: "QR menyu boshqaruvi (mehmonlar uchun elektron menyu)", basic: false, standard: true },
       { name: "Taom modifikatorlari (muzli, shakarsiz, qo‘shimcha)", basic: false, standard: true },
       { name: "Xizmat haqi (% servis) avtomatik hisobi", basic: false, standard: true },
       { name: "Hisobni bo‘lish (Split) va stollarni ko‘chirish", basic: false, standard: true },
-      { name: "Taom retseptlari (Texkarta va masalliqlar sarfi)", basic: false, standard: true },
-      { name: "Telegram Bot: Kunlik kassa va tushum", basic: false, standard: true },
+      { name: "Taom retseptlari (Tex-karta va masalliqlar sarfi)", basic: false, standard: true },
+      { name: "Telegram bot: kunlik kassa va tushum", basic: false, standard: true },
       { name: "Qo‘shimcha ofitsiant plansheti", basic: "+50 000 so‘m/oy", standard: "+50 000 so‘m/oy" },
       { name: "Bepul 14 kunlik to‘liq sinov", basic: true, standard: true },
     ],
     sweets: [
       { name: "Savdo nuqtalari (Kassalar soni)", basic: "1 ta kassa", standard: "3 tagacha kassa" },
       { name: "Pishiriq va shirinliklar katalogi", basic: true, standard: true },
-      { name: "100% Oflayn rejim va chek chop etish", basic: true, standard: true },
+      { name: "100% oflayn rejim va chek chop etish", basic: true, standard: true },
       { name: "Kassa smenasi va kunlik tushum hisoboti", basic: true, standard: true },
       { name: "Stollarsiz, vizual Shirinliklar POS oynasi", basic: false, standard: true },
       { name: "Elektron tarozi bilan grammli savdo", basic: false, standard: true },
       { name: "Maxsus tort buyurtmalari va topshirish kalendari", basic: false, standard: true },
       { name: "Tabrik yozuvlari va bezak talablari hisobi", basic: false, standard: true },
-      { name: "Avans (zaklad) qabul qilish va yakuniy chek", basic: false, standard: true },
-      { name: "Qandolat sexiga zakaz uzatish statuslari", basic: false, standard: true },
-      { name: "Kremli mahsulotlar yaroqlilik muddati", basic: false, standard: true },
-      { name: "Lenta va korobka qadoqlash xarajatlari", basic: false, standard: true },
-      { name: "Telegram Bot: Buyurtmalar holati telefonda", basic: false, standard: true },
+      { name: "Oldindan to‘lov (avans) qabul qilish va yakuniy chek", basic: false, standard: true },
+      { name: "Qandolat sexiga buyurtma uzatish (KDS) holatlari", basic: false, standard: true },
+      { name: "Sex partiyalari va yaroqlilik muddati nazorati", basic: false, standard: true },
+      { name: "Quti, dona va gramm birliklarida sotish va tex-karta", basic: false, standard: true },
+      { name: "Telegram bot: buyurtmalar holati telefonda", basic: false, standard: true },
       { name: "Qo‘shimcha savdo nuqtasi", basic: "+50 000 so‘m/oy", standard: "+50 000 so‘m/oy" },
       { name: "Bepul 14 kunlik to‘liq sinov", basic: true, standard: true },
     ],
@@ -148,7 +150,7 @@ export default function PricingPage() {
         </div>
 
         <h1 className="text-4xl sm:text-6xl font-black tracking-tight max-w-4xl mx-auto leading-tight">
-          Biznesingiz Yo‘nalishiga Mos Moslashuvchan Tariflar
+          Biznesingiz yo‘nalishiga mos moslashuvchan tariflar
         </h1>
 
         <p className="mt-4 text-base sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed font-medium">
@@ -278,7 +280,7 @@ export default function PricingPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-black tracking-tight text-white">
-              {currentSet.title}: User Panel Imkoniyatlari Taqqoslanishi
+              {currentSet.title}: boshqaruv paneli imkoniyatlari taqqoslanishi
             </h2>
             <p className="mt-3 text-slate-400 text-sm">
               Basic va Standart tariflarining texnik va amaliy farqlari
@@ -290,13 +292,13 @@ export default function PricingPage() {
               <thead>
                 <tr className="border-b border-white/10">
                   <th className="py-4 px-4 text-xs font-black uppercase tracking-wider text-slate-400">
-                    User Panel Imkoniyati
+                    Boshqaruv paneli imkoniyati
                   </th>
                   <th className="py-4 px-4 text-xs font-black uppercase tracking-wider text-slate-300 text-center">
-                    Basic (100k)
+                    Basic (100 000 so‘m)
                   </th>
                   <th className="py-4 px-4 text-xs font-black uppercase tracking-wider text-emerald-400 text-center">
-                    Standart (150k)
+                    Standart (150 000 so‘m)
                   </th>
                 </tr>
               </thead>

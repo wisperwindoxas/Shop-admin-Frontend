@@ -134,7 +134,7 @@ export default function RetailPosLanding() {
         </div>
 
         <h1 className="text-4xl sm:text-6xl font-black tracking-tight max-w-4xl mx-auto leading-tight">
-          Do‘kon va Minimarketlar Uchun Tezkor POS Kassa va Ombor Hisobi Dasturi
+          Do‘kon va minimarketlar uchun tezkor POS kassa va ombor hisobi dasturi
         </h1>
 
         <p className="mt-6 text-base sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed font-medium">
@@ -163,7 +163,7 @@ export default function RetailPosLanding() {
       <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
-            Do‘kon Boshqaruvini Osonlashtiradigan Imkoniyatlar
+            Do‘kon boshqaruvini osonlashtiradigan imkoniyatlar
           </h2>
           <p className="mt-3 text-sm text-slate-400">
             Kassir xatolarini minimallashtiring, tovar qoldiqlarini 100% nazorat qiling.
