@@ -59,7 +59,7 @@ export default function LiveSalesTicker() {
         <div className="flex-1 pr-6">
           <div className="flex items-center gap-1.5 text-[10px] font-black text-emerald-400 uppercase tracking-wider">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span>Real-Vaqt Savdosi • {currentSale.timeAgo}</span>
+            <span>Jonli savdo • {currentSale.timeAgo}</span>
           </div>
 
           <div className="text-xs font-black text-white mt-0.5 line-clamp-1">

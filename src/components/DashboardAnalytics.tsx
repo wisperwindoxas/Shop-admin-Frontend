@@ -180,10 +180,10 @@ export default function DashboardAnalytics({ theme }: DashboardAnalyticsProps) {
       <div className="text-center max-w-2xl mx-auto mb-12">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-black uppercase tracking-wider mb-3">
           <BarChart3 className="w-3.5 h-3.5" />
-          POS Dashboard Tahlil Paneli (Namunaviy Demo Ma’lumotlar)
+          POS boshqaruv tahlil paneli (namunaviy ma’lumotlar)
         </div>
         <h2 className="text-3xl sm:text-5xl font-black tracking-tight">
-          Barcha Muhim Ko‘rsatkichlar Bitta Displeyda
+          Barcha muhim ko‘rsatkichlar bitta displeyda
         </h2>
         <p className={`mt-3 text-sm sm:text-base ${theme === "dark" ? "text-slate-400" : "text-slate-600"}`}>
           Kassa tushumi, sof foyda, ombor balansi va soatlik savdo dinamikasi har bir soniyada jonli hisoblanadi.
@@ -366,7 +366,7 @@ export default function DashboardAnalytics({ theme }: DashboardAnalyticsProps) {
                       theme === "dark" ? "text-white" : "text-slate-900"
                     }`}>
                       <TrendingUp className="w-4 h-4 text-emerald-500" />
-                      Savdo O‘sish Dinamikasi (Dinamik Grafik)
+                      Savdo o‘sish dinamikasi (dinamik grafik)
                     </h4>
                     <p className={`text-[11px] ${theme === "dark" ? "text-slate-400" : "text-slate-600"}`}>
                       {activePeriod === "today"
@@ -378,7 +378,7 @@ export default function DashboardAnalytics({ theme }: DashboardAnalyticsProps) {
                   </div>
                   <div className="flex items-center gap-2 text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-                    <span>Jonli Tahlil</span>
+                    <span>Jonli tahlil</span>
                   </div>
                 </div>
 
@@ -503,7 +503,7 @@ export default function DashboardAnalytics({ theme }: DashboardAnalyticsProps) {
                   theme === "dark" ? "text-white" : "text-slate-900"
                 }`}>
                   <CreditCard className="w-4 h-4 text-cyan-500" />
-                  To‘lov Turlari Bo‘yicha Taqsimot
+                  To‘lov turlari bo‘yicha taqsimot
                 </h4>
                 <p className={`text-[11px] mb-5 ${theme === "dark" ? "text-slate-400" : "text-slate-600"}`}>
                   Naqd pul, bank kartalari va onlayn ilovalar ulushi
@@ -550,11 +550,11 @@ export default function DashboardAnalytics({ theme }: DashboardAnalyticsProps) {
                     </div>
                   </div>
 
-                  {/* Click / Payme */}
+                  {/* O‘tkazma / Nasiya */}
                   <div className="space-y-1.5">
                     <div className="flex justify-between text-xs font-bold">
                       <span className="text-purple-600 dark:text-purple-400 flex items-center gap-1">
-                        📱 Click / Payme / Nasiya
+                        📱 O‘tkazma / Nasiya
                       </span>
                       <span className={`font-mono ${theme === "dark" ? "text-slate-200" : "text-slate-800"}`}>
                         {current.onlineShare}% (<AnimatedCounter target={current.onlineAmount} /> s)
@@ -575,9 +575,9 @@ export default function DashboardAnalytics({ theme }: DashboardAnalyticsProps) {
               <div className={`pt-5 mt-4 border-t text-[11px] flex items-center justify-between ${
                 theme === "dark" ? "border-slate-800/80 text-slate-400" : "border-slate-200 text-slate-600"
               }`}>
-                <span>Avtomat kassa inkassatsiyasi</span>
+                <span>Kassa smenasi va Z-hisobot</span>
                 <span className="text-emerald-600 dark:text-emerald-400 font-black flex items-center gap-1">
-                  Kassa Balansi: Aniq ✓
+                  Kassa balansi: aniq ✓
                 </span>
               </div>
             </div>

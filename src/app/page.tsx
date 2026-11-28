@@ -63,7 +63,7 @@ export default function LandingPage() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [mounted, setMounted] = useState(false);
 
-  // Active Business Direction (3 Directions: Do'kon, Kafe, Shirinliklar)
+  // Active Business Direction (3 Directions: Do‘kon, Kafe, Shirinliklar)
   const [direction, setDirection] = useState<BusinessDirection>("retail");
 
   // 3D Visualizer display mode: webgl | terminal
@@ -256,13 +256,13 @@ export default function LandingPage() {
     } else if (newDir === "cafe") {
       setDemoCart([
         { id: 10, name: "Cappuccino Grand (250ml)", price: 24000, qty: 2, unit: "dona", note: "Kam shakarli" },
-        { id: 11, name: "Lavash Standart Mol Go'shti", price: 34000, qty: 1, unit: "dona", note: "Achchiqsiz" },
+        { id: 11, name: "Lavash Standart Mol Go‘shti", price: 34000, qty: 1, unit: "dona", note: "Achchiqsiz" },
         { id: 12, name: "Moxito Limonli Muz bilan", price: 18000, qty: 2, unit: "dona" },
       ]);
     } else if (newDir === "bakery") {
       setDemoCart([
-        { id: 20, name: "Qulupnayli Biskvit Tort", price: 165000, qty: 1, unit: "dona", note: "Yozuv: 'Tug'ilgan kuningiz bilan!'" },
-        { id: 21, name: "Medovik Klassik (Asalli)", price: 22000, qty: 3, unit: "bo'lak" },
+        { id: 20, name: "Qulupnayli Biskvit Tort", price: 165000, qty: 1, unit: "dona", note: "Yozuv: 'Tug‘ilgan kuningiz bilan!'" },
+        { id: 21, name: "Medovik Klassik (Asalli)", price: 22000, qty: 3, unit: "bo‘lak" },
         { id: 22, name: "Kruassan Shokoladli", price: 14000, qty: 2, unit: "dona" },
       ]);
     }
@@ -399,8 +399,8 @@ export default function LandingPage() {
       glow: "neon-glow-emerald",
       bgSoft: "bg-emerald-500/5",
       btnGrad: "from-emerald-500 to-teal-500",
-      title: "Do'kon & Supermarket",
-      desc: "Oziq-ovqat, maishiy do'konlar, kiyim-kechak va chakana savdo tarmoqlari uchun to'liq kassa va omborxona ERP tizimi.",
+      title: "Do‘kon & Supermarket",
+      desc: "Oziq-ovqat, maishiy do‘konlar, kiyim-kechak va chakana savdo tarmoqlari uchun to‘liq kassa va omborxona ERP tizimi.",
     },
     cafe: {
       badge: "bg-orange-500/10 text-orange-500 border-orange-500/30",
@@ -450,7 +450,7 @@ export default function LandingPage() {
             : "bg-white border-slate-200"
         }`}
       >
-        {/* TOP BRAND HEADER (Logo, Bog'lanish, Rejim o'zgartirish va 14 Kun Bepul CTA) */}
+        {/* TOP BRAND HEADER (Logo, Bog‘lanish, Rejim o‘zgartirish va 14 Kun Bepul CTA) */}
         <header className="transition-all duration-300">
           <div
             className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 transition-all duration-300 ${
@@ -488,7 +488,7 @@ export default function LandingPage() {
                     theme === "dark" ? "text-slate-400" : "text-slate-500"
                   }`}
                 >
-                  Do&apos;kon • Kafe • Shirinliklar
+                  Do‘kon • Kafe • Shirinliklar
                 </span>
               </div>
             </Link>
@@ -519,7 +519,7 @@ export default function LandingPage() {
                     ? "bg-slate-900 border-slate-700/80 text-amber-400 hover:bg-slate-800 shadow-sm"
                     : "bg-slate-100 border-slate-300 text-slate-700 hover:bg-slate-200 shadow-sm"
                 }`}
-                title={theme === "dark" ? "Kunduzgi rejimga o'tish" : "Tungi rejimga o'tish"}
+                title={theme === "dark" ? "Kunduzgi rejimga o‘tish" : "Tungi rejimga o‘tish"}
               >
                 {theme === "dark" ? <FiSun className="text-base sm:text-lg" /> : <FiMoon className="text-base sm:text-lg" />}
               </button>
@@ -594,7 +594,7 @@ export default function LandingPage() {
                 <span className="text-base sm:text-lg text-cyan-500 transition-transform duration-200 group-hover:scale-110 flex items-center justify-center">
                   <FiHelpCircle />
                 </span>
-                <span className="whitespace-nowrap">Qo&apos;llanma</span>
+                <span className="whitespace-nowrap">Qo‘llanma</span>
               </Link>
             </div>
           </div>
@@ -617,7 +617,7 @@ export default function LandingPage() {
               }`}
             >
               <span>🛒</span>
-              <span>Do&apos;kon & Supermarket</span>
+              <span>Do‘kon & Supermarket</span>
             </button>
             <button
               onClick={() => handleDirectionChange("cafe")}
@@ -711,11 +711,11 @@ export default function LandingPage() {
                   </div>
                   <div className="flex items-center gap-2.5 text-xs sm:text-sm font-bold">
                     <FiCheckCircle className="text-rose-500 text-lg shrink-0" />
-                    <span>Oldindan to&apos;lov (Avans) va tayyor bo&apos;lish vaqti</span>
+                    <span>Oldindan to‘lov (Avans) va tayyor bo‘lish vaqti</span>
                   </div>
                   <div className="flex items-center gap-2.5 text-xs sm:text-sm font-bold">
                     <FiCheckCircle className="text-rose-500 text-lg shrink-0" />
-                    <span>Vaznli (gramm) va bo&apos;laklab sotish</span>
+                    <span>Vaznli (gramm) va bo‘laklab sotish</span>
                   </div>
                   <div className="flex items-center gap-2.5 text-xs sm:text-sm font-bold">
                     <FiCheckCircle className="text-rose-500 text-lg shrink-0" />
@@ -751,7 +751,7 @@ export default function LandingPage() {
             <div className="pt-2 flex items-center justify-center lg:justify-start gap-6 text-xs text-slate-400 font-semibold flex-wrap">
               <div className="flex items-center gap-2">
                 <FiShield className="text-emerald-500 text-base" />
-                <span>100% Ma&apos;lumot xavfsizligi</span>
+                <span>100% Ma’lumot xavfsizligi</span>
               </div>
               <div className="flex items-center gap-2">
                 <FiWifiOff className="text-cyan-500 text-base" />
@@ -759,7 +759,7 @@ export default function LandingPage() {
               </div>
               <div className="flex items-center gap-2">
                 <FiStar className="text-amber-400 text-base" />
-                <span>1,000+ do&apos;konlar ishonchi</span>
+                <span>1,000+ do‘konlar ishonchi</span>
               </div>
             </div>
           </div>
@@ -852,7 +852,7 @@ export default function LandingPage() {
             Jonli POS kassani hozir sinab ko‘ring
           </h2>
           <p className={`mt-4 text-base ${theme === "dark" ? "text-slate-400" : "text-slate-600"}`}>
-            Quyida tovarlarni savatga qo&apos;shing, miqdorini o&apos;zgartiring va chek chiqarib ko&apos;ring.
+            Quyida tovarlarni savatga qo‘shing, miqdorini o‘zgartiring va chek chiqarib ko‘ring.
           </p>
         </div>
 
@@ -890,7 +890,7 @@ export default function LandingPage() {
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
-                🛒 Do&apos;kon
+                🛒 Do‘kon
               </button>
               <button
                 onClick={() => handleDirectionChange("cafe")}
@@ -954,7 +954,7 @@ export default function LandingPage() {
                     </div>
                     <div className="mt-3 flex items-center justify-between">
                       <span className="text-xs font-black text-emerald-500">
-                        {prod.price.toLocaleString("uz-UZ")} so&apos;m
+                        {prod.price.toLocaleString("uz-UZ")} so‘m
                       </span>
                       <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
                         theme === "dark" ? "text-slate-400 bg-slate-500/10" : "text-slate-600 bg-slate-100"
@@ -981,7 +981,7 @@ export default function LandingPage() {
                 )}
                 {direction === "bakery" && (
                   <span className="text-rose-500 font-bold">
-                    🎂 Tort buyurtmasi: Tayyor bo&apos;lishi 18:00
+                    🎂 Tort buyurtmasi: Tayyor bo‘lishi 18:00
                   </span>
                 )}
                 {direction === "retail" && (
@@ -1021,7 +1021,7 @@ export default function LandingPage() {
                     <div className={`py-8 text-center text-xs ${
                       theme === "dark" ? "text-slate-400" : "text-slate-500"
                     }`}>
-                      Savat bo&apos;sh. Chapdagi tovarlardan tanlang.
+                      Savat bo‘sh. Chapdagi tovarlardan tanlang.
                     </div>
                   ) : (
                     demoCart.map((item) => (
@@ -1035,7 +1035,7 @@ export default function LandingPage() {
                           <span className={`text-[11px] ${
                             theme === "dark" ? "text-slate-400" : "text-slate-500"
                           }`}>
-                            {item.price.toLocaleString("uz-UZ")} so&apos;m × {item.qty} {item.unit}
+                            {item.price.toLocaleString("uz-UZ")} so‘m × {item.qty} {item.unit}
                           </span>
                         </div>
                         <div className="flex items-center gap-1.5 shrink-0">
@@ -1065,7 +1065,7 @@ export default function LandingPage() {
                             +
                           </button>
                           <span className="font-black text-emerald-500 ml-2 min-w-[70px] text-right">
-                            {Math.round(item.price * item.qty).toLocaleString("uz-UZ")} so&apos;m
+                            {Math.round(item.price * item.qty).toLocaleString("uz-UZ")} so‘m
                           </span>
                         </div>
                       </div>
@@ -1083,19 +1083,19 @@ export default function LandingPage() {
                     }`}>
                       <span>Oraliq summa:</span>
                       <span className={`font-bold ${theme === "dark" ? "text-slate-300" : "text-slate-700"}`}>
-                        {rawSubtotal.toLocaleString("uz-UZ")} so&apos;m
+                        {rawSubtotal.toLocaleString("uz-UZ")} so‘m
                       </span>
                     </div>
                     {serviceFeePercent > 0 && (
                       <div className="flex justify-between text-orange-500 font-bold">
                         <span>Xizmat haqi ({serviceFeePercent}%):</span>
-                        <span>+{serviceFeeAmount.toLocaleString("uz-UZ")} so&apos;m</span>
+                        <span>+{serviceFeeAmount.toLocaleString("uz-UZ")} so‘m</span>
                       </div>
                     )}
                     <div className={`flex justify-between text-base font-black pt-1 border-t ${
                       theme === "dark" ? "border-white/10 text-white" : "border-slate-200 text-slate-900"
                     }`}>
-                      <span>Jami to&apos;lov:</span>
+                      <span>Jami to‘lov:</span>
                       <span className="text-emerald-500 font-black">
                         {demoTotal.toLocaleString("uz-UZ")} so‘m
                       </span>
@@ -1155,7 +1155,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* PRICING SECTION (3 YO'NALISH BO'YICHA ALOHIDA 100k / 150k TARIFLAR) */}
+      {/* PRICING SECTION (3 YO‘NALISH BO‘YICHA ALOHIDA 100k / 150k TARIFLAR) */}
       <section id="pricing" className={`scene-section scroll-mt-24 py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t ${theme === "dark" ? "border-white/5" : "border-slate-200"}`}>
         <div className="text-center max-w-3xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/30 text-xs font-black uppercase tracking-wider mb-4">
@@ -1225,7 +1225,7 @@ export default function LandingPage() {
 
         {/* 2 Plans Side-by-Side */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch">
-          {/* PLAN 1: BASIC (100 ming so'm) */}
+          {/* PLAN 1: BASIC (100 ming so‘m) */}
           <div className={`glass-panel glass-panel-hover rounded-3xl p-8 sm:p-10 border flex flex-col justify-between card-3d ${
             theme === "dark" ? "border-slate-800" : "border-slate-200"
           }`}>
@@ -1255,7 +1255,7 @@ export default function LandingPage() {
               <div
                 onClick={handleSkipPricingTypewriter}
                 className="mt-8 space-y-3.5 text-xs font-semibold cursor-pointer select-none"
-                title="Barchasini tez ko'rish uchun bosing"
+                title="Barchasini tez ko‘rish uchun bosing"
               >
                 {basicPlanList.map((item, idx) => {
                   const isDone = idx < typedBasicLine;
@@ -1316,7 +1316,7 @@ export default function LandingPage() {
             </div>
           </div>
 
-          {/* PLAN 2: STANDART (150 ming so'm) — RECOMMENDED */}
+          {/* PLAN 2: STANDART (150 ming so‘m) — RECOMMENDED */}
           <div className="glass-panel glass-panel-hover rounded-3xl p-8 sm:p-10 border-2 border-emerald-500 relative flex flex-col justify-between shadow-2xl shadow-emerald-500/15 card-3d">
             {/* Top Recommended Tag */}
             <div className="absolute -top-3.5 right-6 px-4 py-1 rounded-full bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 text-slate-950 font-black text-[11px] uppercase tracking-wider shadow-md">
@@ -1349,7 +1349,7 @@ export default function LandingPage() {
               <div
                 onClick={handleSkipPricingTypewriter}
                 className="mt-8 space-y-3.5 text-xs font-semibold cursor-pointer select-none"
-                title="Barchasini tez ko'rish uchun bosing"
+                title="Barchasini tez ko‘rish uchun bosing"
               >
                 {standardPlanList.map((item, idx) => {
                   const isDone = idx < typedStandardLine;
@@ -1431,7 +1431,7 @@ export default function LandingPage() {
                 Shop-Admin.uz bilan qancha mablag‘ tejaladi?
               </h3>
               <p className={`text-sm ${theme === "dark" ? "text-slate-400" : "text-slate-600"}`}>
-                O&apos;g&apos;irliklar, hisob-kitobdagi xatolar va ortiqcha xarajatlarning oldini oling.
+                O‘g‘irliklar, hisob-kitobdagi xatolar va ortiqcha xarajatlarning oldini oling.
               </p>
 
               {/* Slider 1: Daily Checks */}
@@ -1454,7 +1454,7 @@ export default function LandingPage() {
               {/* Slider 2: Average Check Amount */}
               <div className="space-y-2">
                 <div className="flex justify-between text-xs font-black">
-                  <span>O&apos;rtacha bitta chek summasi:</span>
+                  <span>O‘rtacha bitta chek summasi:</span>
                   <span className="text-emerald-500 text-sm">{calcAvgCheck.toLocaleString("uz-UZ")} so‘m</span>
                 </div>
                 <input
@@ -1484,7 +1484,7 @@ export default function LandingPage() {
 
               <div>
                 <span className="text-xs text-slate-400 font-bold block mb-1">
-                  Yo&apos;qotishdan Saqlanadi:
+                  Yo‘qotishdan Saqlanadi:
                 </span>
                 <span className="text-2xl sm:text-3xl font-black text-emerald-500">
                   +{monthlyLossPrevented.toLocaleString("uz-UZ")} so‘m
@@ -1523,7 +1523,7 @@ export default function LandingPage() {
             Ilovani hoziroq o‘rnating
           </h2>
           <p className={`mt-4 text-base ${theme === "dark" ? "text-slate-400" : "text-slate-600"}`}>
-            Kompyuter, noutbuk, monoblok yoki planshet — o&apos;zingizga qulay qurilmani tanlang.
+            Kompyuter, noutbuk, monoblok yoki planshet — o‘zingizga qulay qurilmani tanlang.
           </p>
         </div>
 
@@ -1538,7 +1538,7 @@ export default function LandingPage() {
               </div>
               <h3 className="text-2xl font-black">Windows Kassa (.exe)</h3>
               <p className={`text-xs mt-2 leading-relaxed ${theme === "dark" ? "text-slate-400" : "text-slate-600"}`}>
-                Kassa monobloklari, kassa noutbuklari, Windows 10 va 11 uchun to&apos;liq o&apos;rnatish paketi.
+                Kassa monobloklari, kassa noutbuklari, Windows 10 va 11 uchun to‘liq o‘rnatish paketi.
               </p>
 
               <div className="mt-6 space-y-2 text-xs font-bold text-slate-400">
@@ -1590,7 +1590,7 @@ export default function LandingPage() {
               <div className="mt-6 space-y-2 text-xs font-bold text-slate-400">
                 <div>✓ Android 8.0 va undan yuqori</div>
                 <div>✓ Bluetooth chek printerlar</div>
-                <div>✓ Do&apos;kon egasi uchun jonli statistika</div>
+                <div>✓ Do‘kon egasi uchun jonli statistika</div>
               </div>
             </div>
 
@@ -1627,7 +1627,7 @@ export default function LandingPage() {
 
               <div className="mt-6 space-y-2 text-xs font-bold text-slate-400">
                 <div>✓ Apple Silicon (M1/M2/M3/M4) va Intel</div>
-                <div>✓ iPad uchun to&apos;liq sensorli kassa</div>
+                <div>✓ iPad uchun to‘liq sensorli kassa</div>
                 <div>✓ Bulutli tezkor sinxronizatsiya</div>
               </div>
             </div>
@@ -1699,7 +1699,7 @@ export default function LandingPage() {
             </div>
           </div>
 
-          {/* Col 2: Yo'nalishlar */}
+          {/* Col 2: Yo‘nalishlar */}
           <div>
             <h4 className={`font-black text-sm uppercase tracking-wider mb-4 ${theme === "dark" ? "text-white" : "text-slate-900"}`}>
               Biznes yo‘nalishlari
@@ -1757,7 +1757,7 @@ export default function LandingPage() {
             </ul>
           </div>
 
-          {/* Col 4: Bog'lanish va Huquqiy */}
+          {/* Col 4: Bog‘lanish va Huquqiy */}
           <div>
             <h4 className={`font-black text-sm uppercase tracking-wider mb-4 ${theme === "dark" ? "text-white" : "text-slate-900"}`}>
               Yordam & Huquqiy
@@ -1791,7 +1791,7 @@ export default function LandingPage() {
       {/* LIVE SALES TICKER (PROMPT SECTION 6) */}
       <LiveSalesTicker />
 
-      {/* LEAD MODAL (14 KUN BEPUL RO'YXATDAN O'TISH) */}
+      {/* LEAD MODAL (14 KUN BEPUL RO‘YXATDAN O‘TISH) */}
       {isLeadModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-fade-in">
           <div className={`relative w-full max-w-md rounded-3xl p-6 sm:p-8 border shadow-2xl ${
@@ -1855,7 +1855,7 @@ export default function LandingPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold mb-1">Biznes Yo&apos;nalishingiz</label>
+                  <label className="block text-xs font-bold mb-1">Biznes Yo‘nalishingiz</label>
                   <select
                     value={leadForm.businessType}
                     onChange={(e) => setLeadForm({ ...leadForm, businessType: e.target.value })}
@@ -1863,7 +1863,7 @@ export default function LandingPage() {
                       theme === "dark" ? "bg-slate-950 border-slate-800 focus:border-emerald-500" : "bg-slate-50 border-slate-300 focus:border-emerald-500"
                     }`}
                   >
-                    <option value="retail">🛒 Do&apos;kon & Supermarket</option>
+                    <option value="retail">🛒 Do‘kon & Supermarket</option>
                     <option value="cafe">☕ Kafe & Restoran</option>
                     <option value="bakery">🍰 Shirinliklar & Qandolat</option>
                   </select>

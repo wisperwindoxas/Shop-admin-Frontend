@@ -193,7 +193,7 @@ export const DIRECTION_PLANS: Record<BusinessDirection, DirectionPlanSet> = {
   },
 };
 
-// Orqaga moslik (Backward compatibility) uchun standart Do'kon tariflari
+// Orqaga moslik (Backward compatibility) uchun standart Do‘kon tariflari
 export const PRICING_PLANS = {
   basic: DIRECTION_PLANS.retail.basic,
   standard: DIRECTION_PLANS.retail.standard,

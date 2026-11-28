@@ -171,7 +171,7 @@ export default function GuidePage() {
 
           {/* Right Content Area */}
           <main className="lg:col-span-9 space-y-10">
-            {/* 1. O'RNATISH VA KIRISH */}
+            {/* 1. O‘RNATISH VA KIRISH */}
             {(activeSection === "installation" || activeSection === "all") && (
               <section id="installation" className={`p-6 sm:p-8 rounded-3xl border ${theme === "dark" ? "bg-slate-900/60 border-slate-800" : "bg-white border-slate-200 shadow-sm"}`}>
                 <div className="flex items-center gap-3 mb-4">
@@ -226,7 +226,7 @@ export default function GuidePage() {
               </section>
             )}
 
-            {/* 2. 3 TA BIZNES YO'NALISHI */}
+            {/* 2. 3 TA BIZNES YO‘NALISHI */}
             {(activeSection === "directions" || activeSection === "all") && (
               <section id="directions" className={`p-6 sm:p-8 rounded-3xl border ${theme === "dark" ? "bg-slate-900/60 border-slate-800" : "bg-white border-slate-200 shadow-sm"}`}>
                 <div className="flex items-center gap-3 mb-4">
@@ -244,7 +244,7 @@ export default function GuidePage() {
                 </p>
 
                 <div className="space-y-4">
-                  {/* Do'kon */}
+                  {/* Do‘kon */}
                   <div className="p-5 rounded-2xl bg-slate-950/60 border border-emerald-500/30">
                     <h3 className="text-base font-black text-emerald-400 mb-1 flex items-center gap-2">
                       <FiShoppingBag /> 1. Chakana Savdo & Supermarket (Retail)
@@ -395,7 +395,7 @@ export default function GuidePage() {
                 <div className="space-y-4 text-xs text-slate-300">
                   <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2">
                     <strong className="text-white text-sm block">📦 Yangi Tovarlar Kirimi:</strong>
-                    <div>• Ta&apos;minotchi (yetkazib beruvchi) tanlanadi va partiya raqami beriladi.</div>
+                    <div>• Ta’minotchi (yetkazib beruvchi) tanlanadi va partiya raqami beriladi.</div>
                     <div>• Tannarx, ustama (marja foizi) va sotish narxi kiritiladi — marja avtomatik hisoblanadi.</div>
                     <div>• Excel orqali 10 000+ tovarni 1 daqiqada ommaviy yuklash imkoniyati mavjud.</div>
                   </div>

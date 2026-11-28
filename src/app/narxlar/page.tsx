@@ -21,7 +21,7 @@ export default function PricingPage() {
 
   const currentSet = DIRECTION_PLANS[direction];
 
-  // Yo'nalishga qarab user-panel imkoniyatlari taqqoslash jadvali
+  // Yo‘nalishga qarab user-panel imkoniyatlari taqqoslash jadvali
   const comparisonData: Record<
     BusinessDirection,
     Array<{ name: string; basic: string | boolean; standard: string | boolean }>

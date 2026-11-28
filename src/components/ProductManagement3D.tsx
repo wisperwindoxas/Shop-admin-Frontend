@@ -79,10 +79,10 @@ export default function ProductManagement3D({ theme }: ProductManagementProps) {
       <div className="text-center max-w-2xl mx-auto mb-12">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-500/10 text-brand-400 border border-brand-500/20 text-xs font-black uppercase tracking-wider mb-3">
           <Package className="w-3.5 h-3.5" />
-          Aqlli Mahsulotlar Boshqaruvi
+          Aqlli mahsulotlar boshqaruvi
         </div>
         <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
-          Mahsulotni Tanlang va POS Ma’lumotlarini Ko‘ring
+          Mahsulotni tanlang va POS ma’lumotlarini ko‘ring
         </h2>
         <p className={`mt-3 text-sm ${theme === "dark" ? "text-slate-400" : "text-slate-600"}`}>
           Har bir mahsulot real vaqtda ombor zaxirasi, kunlik sotuv dinamikasi va foyda foizi bilan bog‘langan.
@@ -155,7 +155,7 @@ export default function ProductManagement3D({ theme }: ProductManagementProps) {
                 <span className="text-4xl">{selectedProduct.icon}</span>
                 <div>
                   <span className="text-[10px] font-black uppercase tracking-wider text-brand-500">
-                    POS INFORMATION CARD
+                    POS ma’lumot kartasi
                   </span>
                   <h3 className={`text-xl font-black ${theme === "dark" ? "text-white" : "text-slate-900"}`}>
                     {selectedProduct.name}
@@ -176,7 +176,7 @@ export default function ProductManagement3D({ theme }: ProductManagementProps) {
                   theme === "dark" ? "text-slate-400" : "text-slate-600"
                 }`}>
                   <DollarSign className="w-3.5 h-3.5 text-emerald-500" />
-                  Sotuv Narxi (Price)
+                  Sotuv narxi
                 </span>
                 <div className="text-2xl font-black font-mono text-emerald-600 dark:text-emerald-400 mt-1">
                   {selectedProduct.price.toLocaleString("uz-UZ")}{" "}
@@ -191,7 +191,7 @@ export default function ProductManagement3D({ theme }: ProductManagementProps) {
                   theme === "dark" ? "text-slate-400" : "text-slate-600"
                 }`}>
                   <Layers className="w-3.5 h-3.5 text-cyan-500" />
-                  Ombor Qoldig‘i (Stock)
+                  Ombor qoldig‘i
                 </span>
                 <div className={`text-2xl font-black font-mono mt-1 ${
                   theme === "dark" ? "text-white" : "text-slate-900"
@@ -207,7 +207,7 @@ export default function ProductManagement3D({ theme }: ProductManagementProps) {
                   theme === "dark" ? "text-slate-400" : "text-slate-600"
                 }`}>
                   <TrendingUp className="w-3.5 h-3.5 text-amber-500" />
-                  Bugun Sotildi (Sold Today)
+                  Bugun sotildi
                 </span>
                 <div className="text-2xl font-black font-mono text-amber-600 dark:text-amber-400 mt-1">
                   {selectedProduct.soldToday}
@@ -221,7 +221,7 @@ export default function ProductManagement3D({ theme }: ProductManagementProps) {
                   theme === "dark" ? "text-slate-400" : "text-slate-600"
                 }`}>
                   <Barcode className="w-3.5 h-3.5 text-brand-500" />
-                  Shtrix-Kod (Barcode)
+                  Shtrix-kod
                 </span>
                 <div className={`text-xs font-mono font-bold mt-2 truncate ${
                   theme === "dark" ? "text-slate-300" : "text-slate-800"
@@ -234,7 +234,7 @@ export default function ProductManagement3D({ theme }: ProductManagementProps) {
             <div className={`pt-4 border-t flex items-center justify-between text-xs ${
               theme === "dark" ? "border-white/10 text-slate-400" : "border-slate-200 text-slate-600"
             }`}>
-              <span>Status: Sotuvga tayyor ✓</span>
+              <span>Holati: sotuvga tayyor ✓</span>
               <span className="text-emerald-600 dark:text-emerald-400 font-bold">Avtomatik hisobdan chiqariladi</span>
             </div>
           </div>

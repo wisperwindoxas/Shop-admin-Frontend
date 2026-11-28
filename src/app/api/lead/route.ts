@@ -17,7 +17,7 @@ export async function POST(req: Request) {
     const cleanPhone = String(phone).replace(/[<>&]/g, "");
 
     const businessTypeLabels: Record<string, string> = {
-      retail: "🛒 Do'kon & Supermarket",
+      retail: "🛒 Do‘kon & Supermarket",
       cafe: "☕ Kafe & Restoran & Fast Food",
       bakery: "🍰 Shirinliklar & Qandolat",
     };
@@ -28,7 +28,7 @@ export async function POST(req: Request) {
       standart: "💎 Standart (150 000 so‘m/oy)",
     };
 
-    const businessLabel = businessTypeLabels[businessType] || String(businessType || "Do'kon").replace(/[<>&]/g, "");
+    const businessLabel = businessTypeLabels[businessType] || String(businessType || "Do‘kon").replace(/[<>&]/g, "");
     const planLabel = planLabels[plan] || String(plan || "Standart").replace(/[<>&]/g, "");
 
     const now = new Date().toLocaleString("uz-UZ", {

@@ -30,7 +30,7 @@ export default function BusinessModesShowcase({
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {/* 1. DO'KON / SUPERMARKET */}
+        {/* 1. DO‘KON / SUPERMARKET */}
         <div
           onClick={() => onSelectMode("retail")}
           className={`rounded-3xl p-8 border flex flex-col justify-between transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl group cursor-pointer relative ${

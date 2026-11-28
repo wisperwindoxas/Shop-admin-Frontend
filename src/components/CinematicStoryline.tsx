@@ -22,13 +22,13 @@ interface CinematicStorylineProps {
 
 export default function CinematicStoryline({ theme }: CinematicStorylineProps) {
   // Steps:
-  // 0: Bo'sh do'kon (Empty store ready)
+  // 0: Bo‘sh do‘kon (Empty store ready)
   // 1: Ready to install
   // 2: Installing (0 -> 100%)
   // 3: Installed! POS boots up
   // 4: Customer arrives & items added (Cola 12k, Burger 35k, Fri 18k)
   // 5: Payment success & Receipt printed
-  // 6: Sales statistics updated (2 450 000 -> 2 515 000 so'm) & Celebration!
+  // 6: Sales statistics updated (2 450 000 -> 2 515 000 so‘m) & Celebration!
   const [currentStep, setCurrentStep] = useState<number>(1);
   const [installProgress, setInstallProgress] = useState<number>(0);
   const [isPlayingAuto, setIsPlayingAuto] = useState<boolean>(false);
@@ -119,7 +119,7 @@ export default function CinematicStoryline({ theme }: CinematicStorylineProps) {
         <div className="flex items-center gap-3">
           <div className="w-3 h-3 rounded-full bg-emerald-400 animate-pulse" />
           <span className="text-xs font-black uppercase tracking-wider text-slate-400">
-            Cinematic Story: Bo‘sh Joydan → Real Savdogacha
+            Interaktiv hikoya: bo‘sh joydan real savdogacha
           </span>
         </div>
 
@@ -162,7 +162,7 @@ export default function CinematicStoryline({ theme }: CinematicStorylineProps) {
             }`}
           >
             <Play className={`w-3.5 h-3.5 ${isPlayingAuto ? "animate-spin" : ""}`} />
-            {isPlayingAuto ? "Pauza" : "Avto Hikoya (Play)"}
+            {isPlayingAuto ? "Pauza" : "Avto hikoya (ijro)"}
           </button>
 
           <button
@@ -189,12 +189,12 @@ export default function CinematicStoryline({ theme }: CinematicStorylineProps) {
             </div>
 
             <h3 className="text-2xl sm:text-3xl font-black tracking-tight leading-snug">
-              {currentStep === 1 && "1. Bo‘sh Do‘kon va POS O‘rnatishga Tayyorgarlik"}
-              {currentStep === 2 && "2. Dastur O‘rnatilmoqda (0% → 100%)"}
-              {currentStep === 3 && "3. Tizim Tayyor! Mahsulotlar Bazasiga Ulash"}
-              {currentStep === 4 && "4. Xaridor Keldi: Mahsulotlar Kassaga Kiritildi"}
-              {currentStep === 5 && "5. To‘lov Muvaffaqiyatli & Chek Chop Etildi"}
-              {currentStep === 6 && "6. Kunlik Savdo Yangilandi: Savdo Boshlandi!"}
+              {currentStep === 1 && "1. Bo‘sh do‘kon va POS o‘rnatishga tayyorgarlik"}
+              {currentStep === 2 && "2. Dastur o‘rnatilmoqda (0% → 100%)"}
+              {currentStep === 3 && "3. Tizim tayyor! Mahsulotlar bazasiga ulash"}
+              {currentStep === 4 && "4. Xaridor keldi: mahsulotlar kassaga kiritildi"}
+              {currentStep === 5 && "5. To‘lov muvaffaqiyatli va chek chop etildi"}
+              {currentStep === 6 && "6. Kunlik savdo yangilandi: savdo boshlandi!"}
             </h3>
 
             <p className={`text-sm leading-relaxed ${theme === "dark" ? "text-slate-400" : "text-slate-600"}`}>
@@ -220,7 +220,7 @@ export default function CinematicStoryline({ theme }: CinematicStorylineProps) {
                   className="px-6 py-3.5 rounded-2xl font-black text-xs text-white bg-gradient-to-r from-brand-500 to-indigo-600 hover:opacity-95 shadow-xl shadow-brand-500/25 flex items-center gap-2 cursor-pointer transition-all hover:scale-102"
                 >
                   <DownloadCloud className="w-4 h-4" />
-                  POS Tizimini O‘rnatish (Bosing)
+                  POS tizimini o‘rnatish (bosing)
                 </button>
               )}
 
@@ -230,7 +230,7 @@ export default function CinematicStoryline({ theme }: CinematicStorylineProps) {
                   className="px-6 py-3.5 rounded-2xl font-black text-xs text-white bg-emerald-500 hover:bg-emerald-600 shadow-xl shadow-emerald-500/25 flex items-center gap-2 cursor-pointer transition-all hover:scale-102"
                 >
                   <ShoppingCart className="w-4 h-4" />
-                  Xaridor Savdosini Boshlash
+                  Xaridor savdosini boshlash
                 </button>
               )}
 
@@ -240,7 +240,7 @@ export default function CinematicStoryline({ theme }: CinematicStorylineProps) {
                   className="px-6 py-3.5 rounded-2xl font-black text-xs text-white bg-gradient-to-r from-emerald-400 to-teal-500 hover:opacity-95 shadow-xl shadow-emerald-500/25 flex items-center gap-2 cursor-pointer transition-all hover:scale-102"
                 >
                   <CheckCircle2 className="w-4 h-4" />
-                  To‘lovni Qabul Qilish (65 000 so‘m)
+                  To‘lovni qabul qilish (65 000 so‘m)
                 </button>
               )}
 
@@ -253,7 +253,7 @@ export default function CinematicStoryline({ theme }: CinematicStorylineProps) {
                   className="px-6 py-3.5 rounded-2xl font-black text-xs text-white bg-brand-500 hover:bg-brand-600 shadow-xl shadow-brand-500/25 flex items-center gap-2 cursor-pointer transition-all hover:scale-102"
                 >
                   <TrendingUp className="w-4 h-4" />
-                  Statistikani Yangilash
+                  Statistikani yangilash
                 </button>
               )}
 
@@ -261,13 +261,13 @@ export default function CinematicStoryline({ theme }: CinematicStorylineProps) {
                 <div className="flex items-center gap-3">
                   <span className="px-4 py-2 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-black flex items-center gap-1.5">
                     <Sparkles className="w-4 h-4" />
-                    Savdo Muvaffaqiyatli Boshlandi!
+                    Savdo muvaffaqiyatli boshlandi!
                   </span>
                   <button
                     onClick={handleReset}
                     className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition-all cursor-pointer"
                   >
-                    Qaytadan Ko‘rish
+                    Qaytadan ko‘rish
                   </button>
                 </div>
               )}
@@ -293,7 +293,7 @@ export default function CinematicStoryline({ theme }: CinematicStorylineProps) {
                 </div>
                 <div className="flex items-center gap-2 text-emerald-400 font-extrabold text-[11px]">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>ONLINE SINKRONIZATSIYA</span>
+                  <span>ONLAYN SINXRONIZATSIYA</span>
                 </div>
               </div>
 
@@ -303,7 +303,7 @@ export default function CinematicStoryline({ theme }: CinematicStorylineProps) {
                   <div className="w-20 h-20 rounded-3xl bg-brand-500/15 text-brand-400 border border-brand-500/30 mx-auto flex items-center justify-center text-4xl shadow-xl">
                     🖥️
                   </div>
-                  <h4 className="text-xl font-black">Your POS System is Ready to Install</h4>
+                  <h4 className="text-xl font-black">POS tizimingiz o‘rnatishga tayyor</h4>
                   <p className="text-xs text-slate-400 max-w-md mx-auto">
                     Kassa kompyuteringiz tayyor. Bir tugmani bosing va tizim bir necha soniyada ishga tushadi.
                   </p>
@@ -311,7 +311,7 @@ export default function CinematicStoryline({ theme }: CinematicStorylineProps) {
                     onClick={handleStartInstall}
                     className="px-6 py-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-black text-xs shadow-lg shadow-brand-500/30 cursor-pointer transition-all inline-flex items-center gap-2"
                   >
-                    <DownloadCloud className="w-4 h-4" /> O‘rnatishni Boshlash
+                    <DownloadCloud className="w-4 h-4" /> O‘rnatishni boshlash
                   </button>
                 </div>
               )}
@@ -322,7 +322,7 @@ export default function CinematicStoryline({ theme }: CinematicStorylineProps) {
                   <div className="text-4xl animate-bounce">⚡</div>
                   <div className="space-y-2">
                     <div className="text-sm font-black tracking-wider uppercase text-brand-400">
-                      INSTALLING POS SYSTEM...
+                      POS TIZIMI O‘RNATILMOQDA...
                     </div>
                     <div className="text-5xl font-black font-mono tracking-tight text-emerald-400">
                       {installProgress}%
@@ -351,7 +351,7 @@ export default function CinematicStoryline({ theme }: CinematicStorylineProps) {
                   <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 mx-auto flex items-center justify-center text-3xl shadow-lg">
                     ✓
                   </div>
-                  <h4 className="text-2xl font-black text-emerald-400">POS SYSTEM INSTALLED!</h4>
+                  <h4 className="text-2xl font-black text-emerald-400">POS TIZIMI O‘RNATILDI!</h4>
                   <p className="text-xs text-slate-400 max-w-sm mx-auto">
                     Dastur muvaffaqiyatli o‘rnatildi. Barcha mahsulotlar menyusi tayyor.
                   </p>
@@ -360,7 +360,7 @@ export default function CinematicStoryline({ theme }: CinematicStorylineProps) {
                       📦 1 284 ta tovar
                     </span>
                     <span className="text-xs px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 font-bold">
-                      🖨️ Printer Ulangan
+                      🖨️ Printer ulangan
                     </span>
                   </div>
                 </div>
@@ -421,7 +421,7 @@ export default function CinematicStoryline({ theme }: CinematicStorylineProps) {
                       onClick={handleExecutePayment}
                       className="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs shadow-lg cursor-pointer transition-all"
                     >
-                      To‘lovni Tasdiqlash →
+                      To‘lovni tasdiqlash →
                     </button>
                   </div>
                 </div>
@@ -467,12 +467,12 @@ export default function CinematicStoryline({ theme }: CinematicStorylineProps) {
                   <div className="p-5 rounded-2xl bg-slate-800/90 border border-emerald-500/40 shadow-xl space-y-3">
                     <div className="flex items-center gap-2 text-xs font-black text-emerald-400">
                       <CheckCircle2 className="w-4 h-4" />
-                      <span>PAYMENT SUCCESSFUL ✓</span>
+                      <span>TO‘LOV MUVAFFAQIYATLI ✓</span>
                     </div>
 
                     <div>
                       <span className="text-[10px] text-slate-400 uppercase font-bold block">
-                        Today&apos;s Sales (Kunlik Savdo)
+                        Bugungi savdo
                       </span>
                       <div className="text-2xl font-black font-mono text-emerald-400 tracking-tight flex items-baseline gap-2 mt-1">
                         <span>{salesRevenue.toLocaleString("uz-UZ")}</span>
@@ -496,7 +496,7 @@ export default function CinematicStoryline({ theme }: CinematicStorylineProps) {
               <div className="pt-4 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-3.5 h-3.5 text-brand-400" />
-                  <span>Offline & Cloud Real-Time</span>
+                  <span>Oflayn va bulutli real-vaqt rejimi</span>
                 </div>
                 <div>Bugungi sotilgan cheklar: 143 ta</div>
               </div>

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   keywords: [
     "pos tizimi",
     "kassa dasturi",
-    "do'kon uchun kassa dasturi",
+    "do‘kon uchun kassa dasturi",
     "kafe uchun pos tizimi",
     "shirinliklar hisob dasturi",
     "ombor hisobi dasturi",
@@ -60,7 +60,7 @@ export default function RootLayout({
         "name": "ShopAdmin",
         "url": "https://shop-admin.uz",
         "logo": "https://shop-admin.uz/icon.png",
-        "description": "Do'kon, kafe va shirinliklar biznesi uchun smart POS kassa va ombor hisobi tizimi",
+        "description": "Do‘kon, kafe va shirinliklar biznesi uchun smart POS kassa va ombor hisobi tizimi",
         "address": {
           "@type": "PostalAddress",
           "addressCountry": "UZ",

@@ -31,25 +31,25 @@ export default function SmartPosTerminalHub({
   // Live dynamic counter for interactive feeling
   const [liveSales, setLiveSales] = useState(4850000);
   const [checkCount, setCheckCount] = useState(142);
-  const [lastScannedItem, setLastScannedItem] = useState("Olma Qizil 1.25 kg");
-  const [lastPrice, setLastPrice] = useState("22 500 so'm");
+  const [lastScannedItem, setLastScannedItem] = useState("Olma qizil 1.25 kg");
+  const [lastPrice, setLastPrice] = useState("22 500 so‘m");
   const [scannerPulse, setScannerPulse] = useState(false);
 
   // Direction specific data
   const modeData = {
     retail: {
-      badge: "Do'kon & Supermarket POS",
+      badge: "Do‘kon & Supermarket POS",
       accentColor: "#10b981",
       accentBg: "bg-emerald-500",
       accentBorder: "border-emerald-500/30",
       accentText: "text-emerald-500",
       tagEmoji: "🛒",
-      scaleLabel: "Shtrih-Print Jonli Tarozi",
+      scaleLabel: "Shtrih-Print jonli tarozi",
       scaleValue: "1.250 kg",
-      recentName: "Olma Qizil (Qizil Shirin)",
+      recentName: "Olma qizil (Qizil shirin)",
       recentPrice: "22 500 s",
-      highlightTitle: "Oflayn Kassa Faol",
-      highlightSubtitle: "Internet uzilsa ham to'liq ishlaydi",
+      highlightTitle: "Oflayn kassa faol",
+      highlightSubtitle: "Internet uzilsa ham to‘liq ishlaydi",
     },
     cafe: {
       badge: "Kafe & Restoran KDS",
@@ -59,11 +59,11 @@ export default function SmartPosTerminalHub({
       accentText: "text-orange-500",
       tagEmoji: "☕",
       scaleLabel: "Stol #4 • Ofitsiant Ali",
-      scaleValue: "+10% Xizmat",
+      scaleValue: "+10% xizmat",
       recentName: "2x Cappuccino + Lavash",
       recentPrice: "82 000 s",
-      highlightTitle: "Oshxona KDS Bog'langan",
-      highlightSubtitle: "Buyurtmalar oshpazga sekundda yetadi",
+      highlightTitle: "Oshxona KDS bog‘langan",
+      highlightSubtitle: "Buyurtmalar oshpazga soniyalarda yetadi",
     },
     bakery: {
       badge: "Shirinlik & Qandolat POS",
@@ -72,11 +72,11 @@ export default function SmartPosTerminalHub({
       accentBorder: "border-rose-500/30",
       accentText: "text-rose-500",
       tagEmoji: "🍰",
-      scaleLabel: "Tort Zakaz #108 • Avans",
+      scaleLabel: "Tort buyurtmasi #108 • Avans",
       scaleValue: "50 000 s",
-      recentName: "Qulupnayli Biskvit Tort",
+      recentName: "Qulupnayli biskvit tort",
       recentPrice: "165 000 s",
-      highlightTitle: "Sexga Zakaz Yuborildi",
+      highlightTitle: "Sexga buyurtma yuborildi",
       highlightSubtitle: "Vaqti va tabrik yozuvi bilan",
     },
   };
@@ -144,7 +144,7 @@ export default function SmartPosTerminalHub({
               : "bg-emerald-50 text-emerald-700 border-emerald-200"
           }`}>
             <FiWifiOff className="text-xs" />
-            <span>Oflayn Rejim Tayyor</span>
+            <span>Oflayn rejim tayyor</span>
           </div>
         </div>
       </div>
@@ -207,7 +207,7 @@ export default function SmartPosTerminalHub({
           >
             <div className="flex items-center justify-between mb-1">
               <span className={`text-[10px] font-bold uppercase tracking-wider ${theme === "dark" ? "text-slate-400" : "text-slate-500"}`}>
-                Bugungi Kassa Tushumi
+                Bugungi kassa tushumi
               </span>
               <span className="flex items-center gap-1 text-[11px] font-extrabold text-emerald-500">
                 <FiTrendingUp /> +18.4%
@@ -236,7 +236,7 @@ export default function SmartPosTerminalHub({
                 theme === "dark" ? "text-slate-400" : "text-slate-500"
               }`}>
                 <FaBarcode className={current.accentText} />
-                Oxirgi Savdo / Skaner
+                Oxirgi savdo / skaner
               </span>
               <span className="text-[10px] font-mono text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded-full border border-cyan-500/20">
                 0.1 soniya
@@ -265,10 +265,10 @@ export default function SmartPosTerminalHub({
           {/* Connected Hardware Icons */}
           <div className="grid grid-cols-4 gap-2 pt-1">
             {[
-              { label: "Tarozi", icon: "⚖️", status: "UDP Jonli", color: "text-emerald-500" },
+              { label: "Tarozi", icon: "⚖️", status: "UDP jonli", color: "text-emerald-500" },
               { label: "Skaner", icon: "⚡", status: "USB HID", color: "text-cyan-500" },
               { label: "Chek", icon: "🖨️", status: "80mm ESC", color: "text-amber-500" },
-              { label: "To'lov", icon: "💳", status: "Humo/Click", color: "text-purple-500" },
+              { label: "To‘lov", icon: "💳", status: "Humo/Uzcard", color: "text-purple-500" },
             ].map((hw, idx) => (
               <div
                 key={idx}
