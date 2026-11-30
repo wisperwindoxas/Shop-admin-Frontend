@@ -596,6 +596,20 @@ export default function LandingPage() {
                 </span>
                 <span className="whitespace-nowrap">Qo‘llanma</span>
               </Link>
+
+              <Link
+                href="/privacy-policy"
+                className={`flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-bold transition-all duration-200 shrink-0 group ${
+                  theme === "dark"
+                    ? "text-slate-300 hover:text-white hover:bg-slate-800/80"
+                    : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                }`}
+              >
+                <span className="text-base sm:text-lg text-emerald-500 transition-transform duration-200 group-hover:scale-110 flex items-center justify-center">
+                  <FiShield />
+                </span>
+                <span className="whitespace-nowrap">Maxfiylik siyosati</span>
+              </Link>
             </div>
           </div>
         </nav>
@@ -1769,8 +1783,8 @@ export default function LandingPage() {
                 </Link>
               </li>
               <li>
-                <Link href="/maxfiylik-siyosati" className="hover:text-emerald-400 transition">
-                  Maxfiylik siyosati
+                <Link href="/privacy-policy" className="hover:text-emerald-400 transition">
+                  Maxfiylik siyosati (Privacy Policy)
                 </Link>
               </li>
               <li>
