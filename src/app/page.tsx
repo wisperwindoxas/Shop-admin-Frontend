@@ -544,8 +544,8 @@ export default function LandingPage() {
             theme === "dark" ? "border-white/10" : "border-slate-200/80"
           }`}
         >
-          <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
-            <div className="flex items-center justify-between sm:justify-center py-2 overflow-x-auto no-scrollbar gap-1 sm:gap-2">
+          <div className="max-w-[1440px] mx-auto px-2 sm:px-4 lg:px-6">
+            <div className="flex items-center justify-start xl:justify-center py-2 overflow-x-auto no-scrollbar gap-1">
               {[
                 { id: "directions", label: "Bosh sahifa", icon: FiLayers, color: "text-emerald-500" },
                 { id: "cinematic-story", label: "Hikoya", icon: FiPlay, color: "text-brand-500", isLive: true },
@@ -562,15 +562,15 @@ export default function LandingPage() {
                   <button
                     key={item.id}
                     onClick={() => scrollToSection(item.id)}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer shrink-0 group ${
+                    className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] xl:text-xs font-bold transition-all duration-200 cursor-pointer shrink-0 group ${
                       isActive
-                        ? "bg-emerald-500 text-white shadow-md shadow-emerald-500/30 font-black scale-102"
+                        ? "bg-emerald-500 text-white shadow-md shadow-emerald-500/30 font-black"
                         : theme === "dark"
                         ? "text-slate-300 hover:text-white hover:bg-slate-800/80"
                         : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
                     }`}
                   >
-                    <span className={`text-base sm:text-lg transition-transform duration-200 group-hover:scale-110 flex items-center justify-center ${
+                    <span className={`text-sm xl:text-base transition-transform duration-200 group-hover:scale-110 flex items-center justify-center ${
                       isActive ? "text-white" : item.color
                     }`}>
                       <item.icon />
@@ -585,13 +585,13 @@ export default function LandingPage() {
 
               <Link
                 href="/guide"
-                className={`flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-bold transition-all duration-200 shrink-0 group ${
+                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] xl:text-xs font-bold transition-all duration-200 shrink-0 group ${
                   theme === "dark"
                     ? "text-slate-300 hover:text-white hover:bg-slate-800/80"
                     : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
                 }`}
               >
-                <span className="text-base sm:text-lg text-cyan-500 transition-transform duration-200 group-hover:scale-110 flex items-center justify-center">
+                <span className="text-sm xl:text-base text-cyan-500 transition-transform duration-200 group-hover:scale-110 flex items-center justify-center">
                   <FiHelpCircle />
                 </span>
                 <span className="whitespace-nowrap">Qo‘llanma</span>
@@ -599,16 +599,16 @@ export default function LandingPage() {
 
               <Link
                 href="/privacy-policy"
-                className={`flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-bold transition-all duration-200 shrink-0 group ${
+                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] xl:text-xs font-bold transition-all duration-200 shrink-0 group ${
                   theme === "dark"
                     ? "text-slate-300 hover:text-white hover:bg-slate-800/80"
                     : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
                 }`}
               >
-                <span className="text-base sm:text-lg text-emerald-500 transition-transform duration-200 group-hover:scale-110 flex items-center justify-center">
+                <span className="text-sm xl:text-base text-emerald-500 transition-transform duration-200 group-hover:scale-110 flex items-center justify-center">
                   <FiShield />
                 </span>
-                <span className="whitespace-nowrap">Maxfiylik siyosati</span>
+                <span className="whitespace-nowrap">Maxfiylik</span>
               </Link>
             </div>
           </div>
