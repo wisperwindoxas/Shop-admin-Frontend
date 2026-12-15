@@ -20,6 +20,7 @@ import {
   FiCheckCircle,
   FiMaximize2,
   FiX,
+  FiCreditCard,
 } from "react-icons/fi";
 
 export type ShowcaseDirection = "retail" | "cafe" | "auto" | "bakery";
@@ -115,6 +116,24 @@ const DIRECTION_DATA: Record<ShowcaseDirection, DirectionConfig> = {
         badge: "Moliya",
         icon: FiDollarSign,
       },
+      {
+        id: "debts",
+        label: "Qarzlar (Nasiya)",
+        title: "Nasiyalar va qarzdorliklarni nazorat qilish",
+        subtitle: "Jami nasiya, undirilgan summa, qoldiq va qarzdor mijozlar bo‘yicha aniq hisob.",
+        image: "/screenshots/retail/debts.png",
+        badge: "Qarzlar",
+        icon: FiCreditCard,
+      },
+      {
+        id: "customers",
+        label: "Mijozlar (CRM)",
+        title: "Doimiy mijozlar bazasi va xarid tarixi",
+        subtitle: "Har bir mijozning xaridlar soni, savdo hajmi, bonusi va nasiya holati.",
+        image: "/screenshots/retail/customers.png",
+        badge: "Mijozlar",
+        icon: FiUsers,
+      },
     ],
   },
   cafe: {
@@ -182,6 +201,24 @@ const DIRECTION_DATA: Record<ShowcaseDirection, DirectionConfig> = {
         image: "/screenshots/cafe/reports.png",
         badge: "Hisobot",
         icon: FiBarChart2,
+      },
+      {
+        id: "debts",
+        label: "Qarzlar (Nasiya)",
+        title: "Doimiy mehmonlar va korporativ nasiyalar",
+        subtitle: "Qarzga yopilgan buyurtmalar, to‘lov muddatlari va undirilgan summalar hisobi.",
+        image: "/screenshots/cafe/debts.png",
+        badge: "Qarzlar",
+        icon: FiCreditCard,
+      },
+      {
+        id: "customers",
+        label: "Mijozlar (CRM)",
+        title: "Kafe mehmonlari bazasi va sodiqlik tizimi",
+        subtitle: "Mehmonlarning telefon raqami, tashriflar tarixi va o‘rtacha cheki.",
+        image: "/screenshots/cafe/customers.png",
+        badge: "Mijozlar",
+        icon: FiUsers,
       },
     ],
   },
@@ -251,6 +288,24 @@ const DIRECTION_DATA: Record<ShowcaseDirection, DirectionConfig> = {
         badge: "Hisobotlar",
         icon: FiDollarSign,
       },
+      {
+        id: "debts",
+        label: "Qarzlar (Nasiya)",
+        title: "Ustalar (STO) va xaridorlar nasiyasi",
+        subtitle: "Nasiyaga berilgan ehtiyot qismlar, qisman to‘lovlar va qoldiq nazorati.",
+        image: "/screenshots/auto/debts.png",
+        badge: "Qarzlar",
+        icon: FiCreditCard,
+      },
+      {
+        id: "customers",
+        label: "Mijozlar (CRM)",
+        title: "Avto egalari va hamkor ustalar bazasi",
+        subtitle: "Mijozlar, STO ustalarining xarid hajmi va biriktirilgan narx turlari.",
+        image: "/screenshots/auto/customers.png",
+        badge: "Mijozlar",
+        icon: FiUsers,
+      },
     ],
   },
   bakery: {
@@ -318,6 +373,24 @@ const DIRECTION_DATA: Record<ShowcaseDirection, DirectionConfig> = {
         image: "/screenshots/bakery/statistics.png",
         badge: "Analitika",
         icon: FiBarChart2,
+      },
+      {
+        id: "debts",
+        label: "Qarzlar (Nasiya)",
+        title: "Buyurtmalar bo‘yicha avans va qarzlar",
+        subtitle: "Qisman to‘langan tort buyurtmalari, qoldiq summalar va to‘lovlar nazorati.",
+        image: "/screenshots/bakery/debts.png",
+        badge: "Qarzlar",
+        icon: FiCreditCard,
+      },
+      {
+        id: "customers",
+        label: "Mijozlar (CRM)",
+        title: "Buyurtmachilar bazasi va sodiq mijozlar",
+        subtitle: "Doimiy buyurtma beruvchi mijozlar, xaridlar soni va umumiy savdo hajmi.",
+        image: "/screenshots/bakery/customers.png",
+        badge: "Mijozlar",
+        icon: FiUsers,
       },
     ],
   },
@@ -402,7 +475,7 @@ export default function DictatorShowcase({
     <section
       id="story"
       ref={trackRef}
-      className={`relative lg:min-h-[380vh] py-12 lg:py-0 transition-colors duration-300 ${
+      className={`relative lg:min-h-[480vh] py-12 lg:py-0 transition-colors duration-300 ${
         isDark ? "bg-[#090d16] text-white" : "bg-slate-50 text-slate-900"
       }`}
     >
