@@ -1,12 +1,12 @@
 "use client";
 
 import React from "react";
-import { Store, Coffee, Cake, Check, ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
+import { Store, Coffee, Cake, Wrench, Check, ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
 
 interface BusinessModesShowcaseProps {
   theme: "dark" | "light";
-  currentMode?: "retail" | "cafe" | "bakery";
-  onSelectMode: (mode: "retail" | "cafe" | "bakery") => void;
+  currentMode?: "retail" | "cafe" | "auto" | "bakery";
+  onSelectMode: (mode: "retail" | "cafe" | "auto" | "bakery") => void;
 }
 
 export default function BusinessModesShowcase({
@@ -29,7 +29,7 @@ export default function BusinessModesShowcase({
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
         {/* 1. DO‘KON / SUPERMARKET */}
         <div
           onClick={() => onSelectMode("retail")}
@@ -350,6 +350,114 @@ export default function BusinessModesShowcase({
             }`}
           >
             {currentMode === "bakery" ? "Tanlangan (Kassani Ko‘rish)" : "Shirinlik Rejimini Sinash"}{" "}
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* 4. AVTO EHTIYOT QISMLARI */}
+        <div
+          onClick={() => onSelectMode("auto")}
+          className={`rounded-3xl p-8 border flex flex-col justify-between transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl group cursor-pointer relative ${
+            currentMode === "auto"
+              ? "border-amber-500 ring-2 ring-amber-500/50 shadow-2xl shadow-amber-500/15 bg-gradient-to-b from-amber-500/10 to-transparent"
+              : theme === "dark"
+              ? "bg-slate-900/60 border-slate-800 hover:border-amber-500/40"
+              : "bg-white border-slate-200 hover:border-amber-500/40 shadow-xs"
+          }`}
+        >
+          {currentMode === "auto" && (
+            <div className="absolute -top-3.5 right-6 px-3 py-1 rounded-full bg-amber-500 text-slate-950 font-black text-[11px] shadow-md flex items-center gap-1">
+              <CheckCircle2 className="w-3.5 h-3.5" /> Faol Rejim
+            </div>
+          )}
+
+          <div>
+            {/* 3D Auto Parts Stage */}
+            <div className={`relative h-44 rounded-2xl border p-4 mb-6 overflow-hidden flex items-center justify-between shadow-inner transition-colors ${
+              theme === "dark"
+                ? "bg-gradient-to-br from-amber-500/15 via-orange-950/30 to-slate-950 border-amber-500/20"
+                : "bg-gradient-to-br from-amber-50 via-orange-50/70 to-slate-50 border-amber-200"
+            }`}>
+              <div className="flex items-center gap-3 z-10">
+                <div className="animate-float flex flex-col items-center">
+                  <span className="text-4xl drop-shadow-md">🛞</span>
+                  <span className="text-[10px] font-black px-1.5 py-0.5 mt-1 rounded bg-amber-500/20 text-amber-600 dark:text-amber-300 border border-amber-500/30">
+                    OEM
+                  </span>
+                </div>
+                <div className="animate-float flex flex-col items-center" style={{ animationDelay: "1s" }}>
+                  <span className="text-3xl drop-shadow-md">🔧</span>
+                  <span className="text-[10px] font-black px-1.5 py-0.5 mt-1 rounded bg-orange-500/20 text-orange-600 dark:text-orange-300 border border-orange-500/30">
+                    STO
+                  </span>
+                </div>
+                <div className="animate-float flex flex-col items-center" style={{ animationDelay: "2s" }}>
+                  <span className="text-3xl drop-shadow-md">🛢️</span>
+                  <span className="text-[10px] font-black px-1.5 py-0.5 mt-1 rounded bg-amber-500/20 text-amber-600 dark:text-amber-300 border border-amber-500/30">
+                    Polka
+                  </span>
+                </div>
+              </div>
+
+              {/* VIN & Price Tier HUD */}
+              <div className={`z-10 backdrop-blur-md p-2.5 rounded-xl border text-right shadow-xl transition-colors ${
+                theme === "dark"
+                  ? "bg-slate-950/85 border-amber-500/40 text-white"
+                  : "bg-white/95 border-amber-400 text-slate-900 shadow-slate-200/60"
+              }`}>
+                <div className="flex items-center justify-end gap-1.5 text-[9px] font-black text-amber-600 dark:text-amber-400">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+                  <span>VIN / OEM</span>
+                </div>
+                <div className={`text-[11px] font-black mt-0.5 ${theme === "dark" ? "text-white" : "text-slate-900"}`}>
+                  Usta (STO) narxi
+                </div>
+                <div className="text-[9px] text-orange-600 dark:text-orange-300 font-bold">Polka: B-14 ✓</div>
+              </div>
+            </div>
+
+            <span className="text-[10px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20">
+              Avto Do‘kon & Zapchast
+            </span>
+            <h3 className={`text-2xl font-black mt-3 mb-2 ${theme === "dark" ? "text-white" : "text-slate-900"}`}>
+              🔧 Avto Ehtiyot Qismlari
+            </h3>
+            <p className={`text-xs sm:text-sm leading-relaxed mb-6 ${theme === "dark" ? "text-slate-400" : "text-slate-600"}`}>
+              VIN va OEM kod qidiruvi, Chakana/Usta (STO)/Optom narxlar hamda ombor stellaj va polka manzillari hisobi.
+            </p>
+
+            <div className={`space-y-3 text-xs font-semibold ${theme === "dark" ? "text-slate-200" : "text-slate-700"}`}>
+              <div className="flex items-start gap-2.5">
+                <Check className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                <span>VIN-kod, artikul va OEM raqam orqali tezkor qidiruv</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <Check className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                <span>Chakana, Usta (STO) va Optom narx darajalari</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <Check className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                <span>Ombor stellaji va polka manzili bo‘yicha topish</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <Check className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                <span>Ustalar bonusi va nasiya hisob-kitob nazorati</span>
+              </div>
+            </div>
+          </div>
+
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelectMode("auto");
+            }}
+            className={`mt-8 w-full py-3.5 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm ${
+              currentMode === "auto"
+                ? "bg-amber-500 text-slate-950 font-black shadow-lg shadow-amber-500/25"
+                : "bg-amber-500/15 text-amber-400 hover:bg-amber-500 hover:text-slate-950"
+            }`}
+          >
+            {currentMode === "auto" ? "Tanlangan (Kassani Ko‘rish)" : "Avto Rejimini Sinash"}{" "}
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

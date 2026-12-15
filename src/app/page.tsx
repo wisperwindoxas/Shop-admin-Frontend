@@ -38,6 +38,7 @@ import {
   FiStar,
   FiMenu,
   FiInfo,
+  FiTool,
 } from "react-icons/fi";
 import {
   FaApple,
@@ -47,7 +48,7 @@ import {
 } from "react-icons/fa";
 
 import SmartPosTerminalHub from "@/components/SmartPosTerminalHub";
-import CinematicStoryline from "@/components/CinematicStoryline";
+import DictatorShowcase from "@/components/DictatorShowcase";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 import LiveSalesTicker from "@/components/LiveSalesTicker";
 import ProductManagement3D from "@/components/ProductManagement3D";
@@ -56,7 +57,7 @@ import FeaturesShowcase from "@/components/FeaturesShowcase";
 import BusinessModesShowcase from "@/components/BusinessModesShowcase";
 import CtaSection from "@/components/CtaSection";
 
-type BusinessDirection = "retail" | "cafe" | "bakery";
+type BusinessDirection = "retail" | "cafe" | "auto" | "bakery";
 
 export default function LandingPage() {
   // Theme state: dark | light (persisted in localStorage)
@@ -150,7 +151,7 @@ export default function LandingPage() {
   }, []);
 
   // Pricing Direction & Typewriter State
-  const [pricingDir, setPricingDir] = useState<"retail" | "cafe" | "sweets">("retail");
+  const [pricingDir, setPricingDir] = useState<"retail" | "cafe" | "auto" | "sweets">("retail");
   const [pricingTriggered, setPricingTriggered] = useState(false);
   const [typedBasicLine, setTypedBasicLine] = useState(0);
   const [typedBasicChar, setTypedBasicChar] = useState(0);
@@ -161,7 +162,7 @@ export default function LandingPage() {
   const basicPlanList = currentPricing.basic.features;
   const standardPlanList = currentPricing.standard.features;
 
-  const handlePricingDirChange = (newDir: "retail" | "cafe" | "sweets") => {
+  const handlePricingDirChange = (newDir: "retail" | "cafe" | "auto" | "sweets") => {
     setPricingDir(newDir);
     setTypedBasicLine(DIRECTION_PLANS[newDir].basic.features.length + 1);
     setTypedStandardLine(DIRECTION_PLANS[newDir].standard.features.length + 1);
@@ -265,6 +266,12 @@ export default function LandingPage() {
         { id: 21, name: "Medovik Klassik (Asalli)", price: 22000, qty: 3, unit: "bo‘lak" },
         { id: 22, name: "Kruassan Shokoladli", price: 14000, qty: 2, unit: "dona" },
       ]);
+    } else if (newDir === "auto") {
+      setDemoCart([
+        { id: 30, name: "Cobalt Old Tormoz Kolodka (OEM)", price: 240000, qty: 1, unit: "komplekt", note: "Usta (STO) narxi • Polka B-14" },
+        { id: 31, name: "Castrol 5W-30 Motor Moyi 4L", price: 380000, qty: 1, unit: "dona" },
+        { id: 32, name: "Gentra Havo Filtri Original", price: 55000, qty: 2, unit: "dona" },
+      ]);
     }
     if (shouldScroll) {
       setTimeout(() => scrollToSection("pos-demo"), 80);
@@ -294,6 +301,11 @@ export default function LandingPage() {
       { id: 23, name: "Napoleon Qatlamli Tort", price: 140000, unit: "dona", note: "Maxsus quti bilan" },
       { id: 24, name: "Ekler Krem-Bryule", price: 12000, unit: "dona" },
       { id: 25, name: "Pechenye Kurabe (Tarozi)", price: 45000, unit: "kg" },
+    ],
+    auto: [
+      { id: 33, name: "Lacetti Moy Filtri Bosch", price: 45000, unit: "dona", note: "Polka A-03" },
+      { id: 34, name: "Spark Sham (Svecha) NGK", price: 120000, unit: "komplekt" },
+      { id: 35, name: "Antifriz Felix 5kg Qizil", price: 95000, unit: "dona" },
     ],
   };
 
@@ -421,6 +433,16 @@ export default function LandingPage() {
       btnGrad: "from-rose-500 to-pink-500",
       title: "Shirinliklar & Qandolat (Bakery)",
       desc: "Tort buyurtmalari, tabrik yozuvlari, grammli/vaznli pishiriqlar, oldindan to‘lov (avans) va qandolatchi sexiga buyurtma uzatish.",
+    },
+    auto: {
+      badge: "bg-amber-500/10 text-amber-500 border-amber-500/30",
+      accent: "#f59e0b",
+      border: "border-amber-500",
+      glow: "neon-glow-orange",
+      bgSoft: "bg-amber-500/5",
+      btnGrad: "from-amber-500 to-orange-500",
+      title: "Avto Ehtiyot Qismlari (Zapchast)",
+      desc: "VIN va OEM kod bo‘yicha qidiruv, Chakana/Usta (STO)/Optom narx darajalari, ombor polka manzili va ustalar bonusi hisobi.",
     },
   };
 
@@ -655,6 +677,17 @@ export default function LandingPage() {
               <span>🍰</span>
               <span>Shirinliklar & Qandolat</span>
             </button>
+            <button
+              onClick={() => handleDirectionChange("auto")}
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all ${
+                direction === "auto"
+                  ? "bg-amber-500 text-slate-950 shadow-md shadow-amber-500/30 scale-102"
+                  : "text-slate-500 hover:text-amber-500"
+              }`}
+            >
+              <span>🔧</span>
+              <span>Avto Ehtiyot Qismlari</span>
+            </button>
           </div>
         </div>
 
@@ -672,7 +705,7 @@ export default function LandingPage() {
             </h1>
 
             <p className={`text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed ${theme === "dark" ? "text-slate-300" : "text-slate-600"}`}>
-              Do‘kon, kafe va shirinliklar biznesi uchun zamonaviy savdo boshqaruv tizimi.
+              Do‘kon, kafe, avto ehtiyot qismlari va shirinliklar biznesi uchun zamonaviy savdo boshqaruv tizimi.
             </p>
 
             {/* Feature Bullets for the active direction */}
@@ -737,6 +770,26 @@ export default function LandingPage() {
                   </div>
                 </>
               )}
+              {direction === "auto" && (
+                <>
+                  <div className="flex items-center gap-2.5 text-xs sm:text-sm font-bold">
+                    <FiCheckCircle className="text-amber-500 text-lg shrink-0" />
+                    <span>VIN-kod, artikul va OEM raqam bo‘yicha qidiruv</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 text-xs sm:text-sm font-bold">
+                    <FiCheckCircle className="text-amber-500 text-lg shrink-0" />
+                    <span>Chakana, Usta (STO) va Optom narx darajalari</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 text-xs sm:text-sm font-bold">
+                    <FiCheckCircle className="text-amber-500 text-lg shrink-0" />
+                    <span>Ombor stellaj va polka manzili bo‘yicha hisob</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 text-xs sm:text-sm font-bold">
+                    <FiCheckCircle className="text-amber-500 text-lg shrink-0" />
+                    <span>Ustalar bonusi va nasiya nazorati</span>
+                  </div>
+                </>
+              )}
             </div>
 
             {/* CTA Buttons (Requested in Prompt Section 2) */}
@@ -790,15 +843,19 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 1. CINEMATIC STORYLINE SIMULATOR (PROMPT SECTIONS 1, 4, 5) */}
-      <section
+      {/* 1. DICTATOR-STYLE STICKY SCROLL SHOWCASE (REAL SCREENSHOTS) */}
+      <div
         id="cinematic-story"
-        className={`scene-section scroll-mt-24 py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t ${
+        className={`scene-section scroll-mt-24 border-t ${
           theme === "dark" ? "border-white/5" : "border-slate-200"
         }`}
       >
-        <CinematicStoryline theme={theme} />
-      </section>
+        <DictatorShowcase
+          theme={theme}
+          direction={direction}
+          onChangeDirection={(newDir) => handleDirectionChange(newDir)}
+        />
+      </div>
 
       {/* 2. 6 CORE FEATURES SHOWCASE (PROMPT SECTION 7) */}
       <section
@@ -930,6 +987,18 @@ export default function LandingPage() {
               >
                 🍰 Shirinlik
               </button>
+              <button
+                onClick={() => handleDirectionChange("auto")}
+                className={`px-3 py-1.5 rounded-lg transition-all ${
+                  direction === "auto"
+                    ? "bg-amber-500 text-slate-950 shadow-xs font-bold"
+                    : theme === "dark"
+                    ? "text-slate-400 hover:text-white"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                🔧 Avto
+              </button>
             </div>
           </div>
 
@@ -1001,6 +1070,11 @@ export default function LandingPage() {
                 {direction === "retail" && (
                   <span className="text-emerald-500 font-bold">
                     ⚖️ Tarozi: Shtrih-Print Jonli ulangan (UDP 1111)
+                  </span>
+                )}
+                {direction === "auto" && (
+                  <span className="text-amber-500 font-bold">
+                    🔧 VIN / OEM qidiruv faol • Usta (STO) narxi
                   </span>
                 )}
               </div>
@@ -1226,6 +1300,20 @@ export default function LandingPage() {
             <GiCakeSlice className="text-base" />
             <span>Shirinliklar & Qandolat</span>
           </button>
+
+          <button
+            onClick={() => handlePricingDirChange("auto")}
+            className={`flex items-center gap-2.5 px-6 py-3 rounded-2xl font-black text-xs uppercase tracking-wider transition-all cursor-pointer ${
+              pricingDir === "auto"
+                ? "bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/30 scale-105 border border-amber-400"
+                : theme === "dark"
+                ? "bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800"
+                : "bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300"
+            }`}
+          >
+            <FiTool className="text-base" />
+            <span>Avto Ehtiyot Qismlari</span>
+          </button>
         </div>
 
         {/* DIRECTION NOTICE BOX */}
@@ -1233,7 +1321,7 @@ export default function LandingPage() {
           <FiInfo className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
           <span>
             <strong>Muhim qoida:</strong> 150 000 so‘mlik Standart tarif faqat tanlangan{" "}
-            <strong>{currentPricing.title}</strong> yo‘nalishi uchun to‘liq imkoniyatlarni taqdim etadi. 3 xil yo‘nalish bitta tarifda aralashtirib berilmaydi, har bir yo‘nalish uchun alohida to‘lanadi.
+            <strong>{currentPricing.title}</strong> yo‘nalishi uchun to‘liq imkoniyatlarni taqdim etadi. 4 xil yo‘nalish bitta tarifda aralashtirib berilmaydi, har bir yo‘nalish uchun alohida to‘lanadi.
           </span>
         </div>
 
@@ -1879,6 +1967,7 @@ export default function LandingPage() {
                   >
                     <option value="retail">🛒 Do‘kon & Supermarket</option>
                     <option value="cafe">☕ Kafe & Restoran</option>
+                    <option value="auto">🔧 Avto Ehtiyot Qismlari</option>
                     <option value="bakery">🍰 Shirinliklar & Qandolat</option>
                   </select>
                 </div>

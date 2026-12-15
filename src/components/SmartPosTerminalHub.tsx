@@ -18,7 +18,7 @@ import {
 import { FaBarcode } from "react-icons/fa";
 
 interface SmartPosTerminalHubProps {
-  mode: "retail" | "cafe" | "bakery";
+  mode: "retail" | "cafe" | "auto" | "bakery";
   theme: "dark" | "light";
   onOpenDemo?: () => void;
 }
@@ -78,6 +78,20 @@ export default function SmartPosTerminalHub({
       recentPrice: "165 000 s",
       highlightTitle: "Sexga buyurtma yuborildi",
       highlightSubtitle: "Vaqti va tabrik yozuvi bilan",
+    },
+    auto: {
+      badge: "Avto Ehtiyot Qismlari POS",
+      accentColor: "#f59e0b",
+      accentBg: "bg-amber-500",
+      accentBorder: "border-amber-500/30",
+      accentText: "text-amber-500",
+      tagEmoji: "🔧",
+      scaleLabel: "VIN / OEM • Polka B-14",
+      scaleValue: "Usta (STO)",
+      recentName: "Cobalt Tormoz Kolodka OEM",
+      recentPrice: "240 000 s",
+      highlightTitle: "Usta (STO) narxi faol",
+      highlightSubtitle: "VIN va OEM kod bilan topildi",
     },
   };
 

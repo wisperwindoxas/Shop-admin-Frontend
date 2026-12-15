@@ -12,6 +12,7 @@ import {
   FiArrowRight,
   FiShoppingBag,
   FiCoffee,
+  FiTool,
   FiInfo,
 } from "react-icons/fi";
 import { GiCakeSlice } from "react-icons/gi";
@@ -77,12 +78,27 @@ export default function PricingPage() {
       { name: "Qo‘shimcha savdo nuqtasi", basic: "+50 000 so‘m/oy", standard: "+50 000 so‘m/oy" },
       { name: "Bepul 14 kunlik to‘liq sinov", basic: true, standard: true },
     ],
+    auto: [
+      { name: "Savdo nuqtalari (Kassalar soni)", basic: "1 ta kassa", standard: "3 tagacha kassa" },
+      { name: "Artikul, OEM va shtrix-kod qidiruvi", basic: true, standard: true },
+      { name: "100% Oflayn rejim va chek chop etish", basic: true, standard: true },
+      { name: "Ombor stellaj va polka manzili hisobi", basic: true, standard: true },
+      { name: "Kassa smenasi (Ochish/Yopish, Z-hisobot)", basic: true, standard: true },
+      { name: "VIN-kod va avtomobil modeli bo‘yicha moslik", basic: false, standard: true },
+      { name: "3 xil narx: Chakana, Usta (STO) va Optom", basic: false, standard: true },
+      { name: "Ustalar (STO) bonusi va nasiya hisobi", basic: false, standard: true },
+      { name: "Analog va original detallarni bog‘lash", basic: false, standard: true },
+      { name: "Qaytarishlar, kafolat va almashtirish nazorati", basic: false, standard: true },
+      { name: "Telegram bot: kunlik tushum va kam qoldiq", basic: false, standard: true },
+      { name: "Qo‘shimcha kassa ulash", basic: "+50 000 so‘m/oy", standard: "+50 000 so‘m/oy" },
+      { name: "Bepul 14 kunlik to‘liq sinov", basic: true, standard: true },
+    ],
   };
 
   const faqs = [
     {
-      q: "150 000 so‘mlik tarif barcha 3 ta yo‘nalishni o‘z ichiga oladimi?",
-      a: "Yo‘q. ShopAdmin tizimida biznes yo‘nalishlari (Do‘kon, Kafe, Shirinliklar) bir-biridan qat’iy ajratilgan mustaqil arxitekturaga ega. 150 000 so‘mlik Standart tarif faqat siz tanlagan 1 ta yo‘nalish uchun to‘liq imkoniyatlarni (3 tagacha kassa, KDS/tarozi/ombor) taqdim etadi. Agar bir vaqtning o‘zida ham do‘kon, ham kafe yuritsangiz, har bir yo‘nalish uchun alohida mos tarif to‘lanadi.",
+      q: "150 000 so‘mlik tarif barcha 4 ta yo‘nalishni o‘z ichiga oladimi?",
+      a: "Yo‘q. ShopAdmin tizimida biznes yo‘nalishlari (Do‘kon, Kafe, Avto ehtiyot qismlari, Shirinliklar) bir-biridan qat’iy ajratilgan mustaqil arxitekturaga ega. 150 000 so‘mlik Standart tarif faqat siz tanlagan 1 ta yo‘nalish uchun to‘liq imkoniyatlarni (3 tagacha kassa, KDS/tarozi/ombor) taqdim etadi. Agar bir vaqtning o‘zida bir nechta yo‘nalish yuritsangiz, har bir yo‘nalish uchun alohida mos tarif to‘lanadi.",
     },
     {
       q: "Birinchi 14 kunlik sinov qanday ishlaydi?",
@@ -194,6 +210,18 @@ export default function PricingPage() {
           >
             <GiCakeSlice className="text-base" />
             <span>Shirinliklar & Qandolat</span>
+          </button>
+
+          <button
+            onClick={() => setDirection("auto")}
+            className={`flex items-center gap-2.5 px-6 py-3 rounded-2xl font-black text-xs uppercase tracking-wider transition-all cursor-pointer ${
+              direction === "auto"
+                ? "bg-orange-500 text-slate-950 shadow-lg shadow-orange-500/30 scale-105 border border-orange-400"
+                : "bg-white/[0.04] text-slate-300 hover:bg-white/[0.08] border border-white/10"
+            }`}
+          >
+            <FiTool className="text-base" />
+            <span>Avto Ehtiyot Qismlari</span>
           </button>
         </div>
 

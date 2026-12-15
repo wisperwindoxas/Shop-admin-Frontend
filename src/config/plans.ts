@@ -1,4 +1,4 @@
-export type BusinessDirection = "retail" | "cafe" | "sweets";
+export type BusinessDirection = "retail" | "cafe" | "auto" | "sweets";
 
 export interface PricingPlan {
   id: "basic" | "standard";
@@ -188,6 +188,57 @@ export const DIRECTION_PLANS: Record<BusinessDirection, DirectionPlanSet> = {
         "Sex partiyalari va mahsulotlar yaroqlilik muddati (srok) nazorati",
         "Quti, dona va gramm birliklarida sotish hamda tex-karta xarajatlari",
         "Telegram bot: kunlik buyurtmalar va tushum xabarlari",
+      ],
+    },
+  },
+  auto: {
+    directionId: "auto",
+    title: "Avto Ehtiyot Qismlari",
+    subtitle: "Zapchast do‘konlari, avtobozorlar va STO hamkorlari uchun",
+    tagline: "VIN/OEM qidiruv, Chakana/Usta/Optom narxlar va polka hisobi",
+    iconName: "FiTool",
+    badgeColor: "amber",
+    basic: {
+      id: "basic",
+      name: "Avto Start",
+      badge: "Boshlang‘ich",
+      posLimit: "1 ta kassa",
+      price: 100000,
+      priceFormatted: "100 000",
+      period: "so‘m / oyiga",
+      directionTitle: "Avto ehtiyot qismlari yo‘nalishi uchun",
+      directionNotice: "Faqat avto ehtiyot qismlari tizimi uchun amal qiladi. Boshqa yo‘nalishlar alohida tariflanadi.",
+      description: "Bitta kassa bilan ishlaydigan kichik zapchast do‘koni va avtobozor rastalari uchun.",
+      features: [
+        "1 ta kassa nuqtasi (Zapchast POS terminali)",
+        "Artikul, OEM kod va shtrix-kod orqali tezkor qidiruv",
+        "Ombor va stellaj/polka manzili hisobi",
+        "100% Oflayn rejim va chek chop etish",
+        "Smena, kunlik savdo va qoldiq hisobotlari",
+        "Mijozlar va ustalar nasiya daftari",
+      ],
+    },
+    standard: {
+      id: "standard",
+      name: "Avto Standart",
+      badge: "Eng ommabop",
+      posLimit: "3 tagacha kassa",
+      price: 150000,
+      priceFormatted: "150 000",
+      period: "so‘m / oyiga",
+      recommended: true,
+      directionTitle: "Avto ehtiyot qismlari yo‘nalishi uchun",
+      directionNotice: "Faqat avto ehtiyot qismlari tizimi uchun amal qiladi (150 000 so‘m/oy). Do‘kon yoki kafe alohida to‘lanadi.",
+      description: "Katta zapchast do‘konlari, STO hamkorlari va ulgurji-chakana savdo tarmoqlari uchun.",
+      features: [
+        "3 tagacha kassa va filiallararo qoldiq ko‘rish",
+        "VIN-kod va avtomobil modeli bo‘yicha moslik qidiruvi",
+        "3 xil narx darajasi: Chakana, Usta (STO) va Optom",
+        "Ustalar (STO) bonusi va hamkorlik hisob-kitobi",
+        "Analog va original ehtiyot qismlarni bog‘lash",
+        "Polka, qator va stellaj bo‘yicha tezkor inventarizatsiya",
+        "Qaytarishlar, kafolat va almashtirish nazorati",
+        "Telegram bot: kunlik tushum, nasiya va kam qoldiq xabarlari",
       ],
     },
   },
