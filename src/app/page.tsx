@@ -19,6 +19,7 @@ import {
   FiPlay,
   FiBarChart2,
   FiUsers,
+  FiUser,
   FiPackage,
   FiCreditCard,
   FiShoppingBag,
@@ -1652,12 +1653,11 @@ export default function LandingPage() {
 
             <div className="mt-8 space-y-2.5">
               <a
-                href="https://drive.google.com/file/d/1yB4Sg9SijQtf1T6WN_wkzNQhEP_GFoqy/view?usp=drive_link"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="http://189.74.99.97/uploads/Shop-Admin.uz_POS_Setup.exe"
+                download="Shop-Admin.uz_POS_Setup.exe"
                 className="w-full py-3.5 rounded-xl font-black text-xs bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 hover:opacity-95 flex items-center justify-center gap-2 shadow-md cursor-pointer transition-all transform hover:-translate-y-0.5"
               >
-                <FiDownload />
+                <FiDownload className="text-base" />
                 Windows Setup Yuklab Olish (.exe)
               </a>
               <a
@@ -1668,10 +1668,10 @@ export default function LandingPage() {
                   theme === "dark" ? "border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800/50" : "border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-100"
                 }`}
               >
-                Google Drive orqali yuklash
+                Google Drive orqali yuklash (zaxira)
               </a>
               <span className="text-[11px] text-center block text-slate-400 font-medium">
-                Windows 10 / 11 (64-bit) uchun to‘liq kassa dasturi
+                v0.1.24 • Windows 10 / 11 (64-bit) uchun to‘liq kassa dasturi
               </span>
             </div>
           </div>
@@ -1698,15 +1698,24 @@ export default function LandingPage() {
 
             <div className="mt-8 space-y-2.5">
               <a
-                href="https://drive.google.com/file/d/1oMJt4wtP8aPm3ZeT3AX5rTQRs_uOGPno/view?usp=drive_link"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="http://189.74.99.97/uploads/Shop-Admin.uz_Mobile.apk"
+                download="Shop-Admin.uz_Mobile.apk"
                 className={`w-full py-3.5 rounded-xl font-black text-xs border flex items-center justify-center gap-2 transition-all transform hover:-translate-y-0.5 ${
                   theme === "dark" ? "bg-slate-900 hover:bg-slate-800 text-white border-slate-700" : "bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300"
                 }`}
               >
-                <FiSmartphone />
-                Android APK Yuklab Olish (Google Drive)
+                <FiSmartphone className="text-base text-emerald-500" />
+                Android APK Yuklab Olish (.apk)
+              </a>
+              <a
+                href="https://drive.google.com/file/d/1oMJt4wtP8aPm3ZeT3AX5rTQRs_uOGPno/view?usp=drive_link"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`w-full py-2.5 rounded-xl font-bold text-[11px] border flex items-center justify-center gap-2 transition-all ${
+                  theme === "dark" ? "border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800/50" : "border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                }`}
+              >
+                Google Drive orqali yuklash (zaxira)
               </a>
               <span className="text-[11px] text-center block text-slate-400 font-medium">
                 Barcha Android telefon va planshetlar uchun
@@ -1736,18 +1745,26 @@ export default function LandingPage() {
 
             <div className="mt-8 space-y-2.5">
               <a
-                href="https://drive.google.com/file/d/1KlLgrIjB3kVnhwv-soy8TpzxS6w9cPrq/view?usp=drive_link"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="http://189.74.99.97/uploads/Shop-Admin.uz_POS.dmg"
+                download="Shop-Admin.uz_POS.dmg"
                 className={`w-full py-3.5 rounded-xl font-black text-xs border flex items-center justify-center gap-2 transition-all transform hover:-translate-y-0.5 ${
                   theme === "dark" ? "bg-slate-900 hover:bg-slate-800 text-white border-slate-700" : "bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300"
                 }`}
               >
-                <FaApple />
-                macOS DMG Yuklab Olish (Google Drive)
+                <FaApple className="text-base" />
+                macOS DMG Yuklab Olish (.dmg)
+              </a>
+              <a
+                href="https://apps.apple.com/ci/app/admin-shop/id6840893995"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-3 rounded-xl font-black text-xs bg-gradient-to-r from-sky-500 to-blue-600 text-white hover:opacity-95 flex items-center justify-center gap-2 shadow-md transition-all transform hover:-translate-y-0.5"
+              >
+                <FaApple className="text-base" />
+                App Store’dan yuklab olish (iPhone / iPad)
               </a>
               <span className="text-[11px] text-center block text-slate-400 font-medium">
-                Apple Silicon va Intel Mac kompyuterlari uchun
+                v0.1.24 • Apple Silicon (M1–M4), Intel Mac va iOS uchun
               </span>
             </div>
           </div>
@@ -1895,127 +1912,238 @@ export default function LandingPage() {
 
       {/* LEAD MODAL (14 KUN BEPUL RO‘YXATDAN O‘TISH) */}
       {isLeadModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-fade-in">
-          <div className={`relative w-full max-w-md rounded-3xl p-6 sm:p-8 border shadow-2xl ${
-            theme === "dark" ? "bg-slate-900 border-slate-700 text-white" : "bg-white border-slate-200 text-slate-900"
-          }`}>
-            <button
-              onClick={() => setIsLeadModalOpen(false)}
-              className="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-all cursor-pointer"
-            >
-              <FiX className="text-lg" />
-            </button>
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-fade-in overflow-y-auto"
+          onClick={() => setIsLeadModalOpen(false)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className={`relative w-full max-w-lg rounded-3xl border shadow-2xl overflow-hidden my-auto ${
+              theme === "dark"
+                ? "bg-slate-900 border-white/10 text-white shadow-black/70"
+                : "bg-white border-slate-200 text-slate-900 shadow-slate-300/60"
+            }`}
+          >
+            {/* Decorative Top Gradient Header */}
+            <div className={`relative px-6 pt-6 pb-5 border-b ${
+              theme === "dark"
+                ? "bg-gradient-to-br from-emerald-500/15 via-cyan-500/10 to-slate-900 border-white/10"
+                : "bg-gradient-to-br from-emerald-50 via-teal-50/70 to-white border-slate-200"
+            }`}>
+              <button
+                type="button"
+                onClick={() => setIsLeadModalOpen(false)}
+                aria-label="Oynani yopish"
+                className={`absolute top-4 right-4 p-2 rounded-xl transition-all cursor-pointer ${
+                  theme === "dark"
+                    ? "text-slate-400 hover:text-white hover:bg-white/10"
+                    : "text-slate-500 hover:text-slate-900 hover:bg-slate-200/70"
+                }`}
+              >
+                <FiX className="text-lg" />
+              </button>
 
-            {leadSubmitted ? (
-              <div className="py-8 text-center space-y-4">
-                <div className="w-16 h-16 rounded-2xl bg-emerald-500/20 text-emerald-500 mx-auto flex items-center justify-center text-3xl">
-                  <FiCheckCircle />
+              <div className="flex items-center gap-3.5 pr-8">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-500 text-slate-950 flex items-center justify-center text-2xl shadow-lg shadow-emerald-500/25 shrink-0">
+                  <FiZap />
                 </div>
-                <h4 className="text-2xl font-black">Arizangiz qabul qilindi!</h4>
-                <p className="text-xs text-slate-400 max-w-xs mx-auto">
-                  Mutaxassisimiz tez orada siz bilan bog‘lanib, 14 kunlik bepul sinov akkauntingizni ochib beradi.
-                </p>
-              </div>
-            ) : (
-              <form onSubmit={handleLeadSubmit} className="space-y-4">
                 <div>
-                  <span className="text-[11px] font-black uppercase text-emerald-500 tracking-wider">
-                    Bepul sinovga ulanish
-                  </span>
-                  <h3 className="text-xl sm:text-2xl font-black mt-1">14 kun bepul foydalaning</h3>
-                  <p className="text-xs text-slate-400 mt-1">
-                    Telefon raqamingizni qoldiring, 5 daqiqada kassa dasturini tayyorlab beramiz.
-                  </p>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold mb-1">Ismingiz</label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Masalan: Sardor"
-                    value={leadForm.name}
-                    onChange={(e) => setLeadForm({ ...leadForm, name: e.target.value })}
-                    className={`w-full px-4 py-3 rounded-xl border text-sm outline-none ${
-                      theme === "dark" ? "bg-slate-950 border-slate-800 focus:border-emerald-500" : "bg-slate-50 border-slate-300 focus:border-emerald-500"
-                    }`}
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold mb-1">Telefon Raqamingiz</label>
-                  <input
-                    type="tel"
-                    required
-                    placeholder="+998 90 123 45 67"
-                    value={leadForm.phone}
-                    onChange={(e) => setLeadForm({ ...leadForm, phone: e.target.value })}
-                    className={`w-full px-4 py-3 rounded-xl border text-sm outline-none ${
-                      theme === "dark" ? "bg-slate-950 border-slate-800 focus:border-emerald-500" : "bg-slate-50 border-slate-300 focus:border-emerald-500"
-                    }`}
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold mb-1">Biznes Yo‘nalishingiz</label>
-                  <select
-                    value={leadForm.businessType}
-                    onChange={(e) => setLeadForm({ ...leadForm, businessType: e.target.value })}
-                    className={`w-full px-4 py-3 rounded-xl border text-sm outline-none ${
-                      theme === "dark" ? "bg-slate-950 border-slate-800 focus:border-emerald-500" : "bg-slate-50 border-slate-300 focus:border-emerald-500"
-                    }`}
-                  >
-                    <option value="retail">🛒 Do‘kon & Supermarket</option>
-                    <option value="cafe">☕ Kafe & Restoran</option>
-                    <option value="auto">🔧 Avto Ehtiyot Qismlari</option>
-                    <option value="bakery">🍰 Shirinliklar & Qandolat</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold mb-1">Tanlangan Tarif</label>
-                  <div className="grid grid-cols-2 gap-2 text-xs font-bold">
-                    <button
-                      type="button"
-                      onClick={() => setLeadForm({ ...leadForm, plan: "basic" })}
-                      className={`p-2.5 rounded-xl border text-center transition-all ${
-                        leadForm.plan === "basic"
-                          ? "bg-emerald-500/20 border-emerald-500 text-emerald-400"
-                          : "border-slate-700 text-slate-400"
-                      }`}
-                    >
-                      Basic (100 000 so‘m)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setLeadForm({ ...leadForm, plan: "standard" })}
-                      className={`p-2.5 rounded-xl border text-center transition-all ${
-                        leadForm.plan === "standard"
-                          ? "bg-emerald-500 text-slate-950 font-black border-emerald-400"
-                          : "border-slate-700 text-slate-400"
-                      }`}
-                    >
-                      Standart (150 000 so‘m)
-                    </button>
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-black uppercase tracking-wider text-emerald-500">
+                    <FiStar className="w-3 h-3" />
+                    14 kun bepul sinov
                   </div>
+                  <h3 className="text-xl sm:text-2xl font-black mt-1 tracking-tight">
+                    Biznesingizni hoziroq ulang
+                  </h3>
                 </div>
+              </div>
+              <p className={`text-xs mt-2.5 leading-relaxed ${theme === "dark" ? "text-slate-400" : "text-slate-600"}`}>
+                Ma’lumotlaringizni qoldiring — 5 daqiqada kassa dasturi va shaxsiy kabinetingizni tayyorlab beramiz.
+              </p>
+            </div>
 
-                <button
-                  type="submit"
-                  disabled={leadLoading}
-                  className="w-full py-4 rounded-xl font-black text-sm bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 text-slate-950 hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-emerald-500/25 transition-all cursor-pointer flex items-center justify-center gap-2"
-                >
-                  {leadLoading ? (
-                    <>
-                      <span className="w-4 h-4 rounded-full border-2 border-slate-950 border-t-transparent animate-spin" />
-                      <span>Yuborilmoqda...</span>
-                    </>
-                  ) : (
-                    <span>Hoziroq faollashtirish (14 kun bepul)</span>
-                  )}
-                </button>
-              </form>
-            )}
+            <div className="p-6">
+              {leadSubmitted ? (
+                <div className="py-6 text-center space-y-4">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400/20 to-teal-500/20 border border-emerald-500/30 text-emerald-500 mx-auto flex items-center justify-center text-3xl shadow-lg">
+                    <FiCheckCircle />
+                  </div>
+                  <h4 className="text-2xl font-black">Arizangiz qabul qilindi!</h4>
+                  <p className={`text-xs max-w-xs mx-auto leading-relaxed ${theme === "dark" ? "text-slate-400" : "text-slate-600"}`}>
+                    Mutaxassisimiz tez orada siz bilan bog‘lanib, 14 kunlik bepul sinov akkauntingizni ochib beradi.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setIsLeadModalOpen(false)}
+                    className="px-6 py-2.5 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 hover:opacity-90 transition cursor-pointer"
+                  >
+                    Yopish
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleLeadSubmit} className="space-y-4">
+                  {/* Name & Phone Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                      <label className="block text-xs font-bold mb-1.5">Ismingiz</label>
+                      <div className="relative">
+                        <FiUser className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <input
+                          type="text"
+                          required
+                          placeholder="Masalan: Sardor"
+                          value={leadForm.name}
+                          onChange={(e) => setLeadForm({ ...leadForm, name: e.target.value })}
+                          className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl border text-sm outline-none transition ${
+                            theme === "dark"
+                              ? "bg-slate-950 border-slate-800 focus:border-emerald-500"
+                              : "bg-slate-50 border-slate-300 focus:border-emerald-500"
+                          }`}
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold mb-1.5">Telefon raqamingiz</label>
+                      <div className="relative">
+                        <FiPhoneCall className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <input
+                          type="tel"
+                          required
+                          placeholder="+998 90 123 45 67"
+                          value={leadForm.phone}
+                          onChange={(e) => setLeadForm({ ...leadForm, phone: e.target.value })}
+                          className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl border text-sm outline-none transition ${
+                            theme === "dark"
+                              ? "bg-slate-950 border-slate-800 focus:border-emerald-500"
+                              : "bg-slate-50 border-slate-300 focus:border-emerald-500"
+                          }`}
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Business Type Icon Cards */}
+                  <div>
+                    <label className="block text-xs font-bold mb-1.5">Biznes yo‘nalishingiz</label>
+                    <div className="grid grid-cols-2 gap-2">
+                      {[
+                        { id: "retail", label: "Do‘kon", sub: "Savdo & Market", icon: FiShoppingBag, active: "border-emerald-500 bg-emerald-500/15 text-emerald-400" },
+                        { id: "cafe", label: "Kafe & Oshxona", sub: "Stol & KDS", icon: FiCoffee, active: "border-orange-500 bg-orange-500/15 text-orange-400" },
+                        { id: "auto", label: "Avto Zapchast", sub: "VIN / OEM & STO", icon: FiTool, active: "border-amber-500 bg-amber-500/15 text-amber-400" },
+                        { id: "bakery", label: "Shirinlik POS", sub: "Tort & Qandolat", icon: GiCakeSlice, active: "border-rose-500 bg-rose-500/15 text-rose-400" },
+                      ].map((biz) => {
+                        const BizIcon = biz.icon;
+                        const isSelected = leadForm.businessType === biz.id;
+                        return (
+                          <button
+                            key={biz.id}
+                            type="button"
+                            onClick={() => setLeadForm({ ...leadForm, businessType: biz.id })}
+                            className={`flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                              isSelected
+                                ? biz.active
+                                : theme === "dark"
+                                  ? "border-slate-800 bg-slate-950/60 text-slate-300 hover:border-slate-700"
+                                  : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300"
+                            }`}
+                          >
+                            <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+                              isSelected
+                                ? "bg-white/10"
+                                : theme === "dark" ? "bg-slate-900 text-slate-400" : "bg-white text-slate-500 border border-slate-200"
+                            }`}>
+                              <BizIcon className="w-4 h-4" />
+                            </div>
+                            <div className="min-w-0">
+                              <div className="text-xs font-black truncate">{biz.label}</div>
+                              <div className={`text-[10px] truncate ${theme === "dark" ? "text-slate-400" : "text-slate-500"}`}>{biz.sub}</div>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Plan Selection Cards */}
+                  <div>
+                    <label className="block text-xs font-bold mb-1.5">Tanlangan tarif</label>
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => setLeadForm({ ...leadForm, plan: "basic" })}
+                        className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                          leadForm.plan === "basic"
+                            ? "bg-emerald-500/15 border-emerald-500 ring-1 ring-emerald-500/40"
+                            : theme === "dark"
+                              ? "border-slate-800 bg-slate-950/60 text-slate-300 hover:border-slate-700"
+                              : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-black">
+                            <FiZap className="text-emerald-500" /> Basic
+                          </span>
+                          <span className="text-[10px] font-bold text-slate-400">1 kassa</span>
+                        </div>
+                        <div className="mt-1 text-sm font-black text-emerald-500">
+                          100 000 <span className="text-[10px] font-semibold text-slate-400">so‘m/oy</span>
+                        </div>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => setLeadForm({ ...leadForm, plan: "standard" })}
+                        className={`relative p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                          leadForm.plan === "standard"
+                            ? "bg-gradient-to-br from-emerald-500/20 to-teal-500/15 border-emerald-500 ring-1 ring-emerald-500/40"
+                            : theme === "dark"
+                              ? "border-slate-800 bg-slate-950/60 text-slate-300 hover:border-slate-700"
+                              : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300"
+                        }`}
+                      >
+                        <span className="absolute -top-2 right-2 px-1.5 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[9px] font-black uppercase">
+                          Ommabop
+                        </span>
+                        <div className="flex items-center justify-between">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-black">
+                            <FiStar className="text-amber-400" /> Standart
+                          </span>
+                          <span className="text-[10px] font-bold text-slate-400">3 kassa</span>
+                        </div>
+                        <div className="mt-1 text-sm font-black text-emerald-500">
+                          150 000 <span className="text-[10px] font-semibold text-slate-400">so‘m/oy</span>
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={leadLoading}
+                    className="w-full py-3.5 rounded-xl font-black text-sm bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 text-slate-950 hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-emerald-500/25 transition-all cursor-pointer flex items-center justify-center gap-2"
+                  >
+                    {leadLoading ? (
+                      <>
+                        <span className="w-4 h-4 rounded-full border-2 border-slate-950 border-t-transparent animate-spin" />
+                        <span>Yuborilmoqda...</span>
+                      </>
+                    ) : (
+                      <>
+                        <FiCheckCircle className="text-base" />
+                        <span>Hoziroq faollashtirish (14 kun bepul)</span>
+                      </>
+                    )}
+                  </button>
+
+                  {/* Trust Badges */}
+                  <div className={`flex items-center justify-center gap-4 pt-1 text-[11px] font-semibold ${theme === "dark" ? "text-slate-400" : "text-slate-500"}`}>
+                    <span className="inline-flex items-center gap-1"><FiShield className="text-emerald-500" /> Karta talab etilmaydi</span>
+                    <span className="inline-flex items-center gap-1"><FiClock className="text-cyan-500" /> 5 daqiqada tayyor</span>
+                  </div>
+                </form>
+              )}
+            </div>
           </div>
         </div>
       )}

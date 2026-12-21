@@ -29,7 +29,7 @@ export default function BusinessModesShowcase({
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* 1. DO‘KON / SUPERMARKET */}
         <div
           onClick={() => onSelectMode("retail")}
