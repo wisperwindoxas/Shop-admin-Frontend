@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin", "cyrillic"],
+  display: "swap",
+  variable: "--font-inter",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://shop-admin.uz"),
-  title: "Shop-Admin.uz — Smart POS va Cloud ERP tizimi | Barcha qurilmalar uchun",
-  description: "Do‘kon, kafe va shirinliklar biznesi uchun zamonaviy POS kassa va ombor hisobi dasturi. 100% oflayn rejim, Shtrih-Print tarozi, chek printeri va Telegram bot integratsiyasi.",
+  title: "ShopAdmin — Savdo, ombor va moliya boshqaruv tizimi",
+  description:
+    "Do‘kon, kafe, restoran, qandolat va boshqa savdo bizneslari uchun yagona POS kassa va boshqaruv tizimi. Oflayn rejim, skaner, tarozi va aniq hisobotlar.",
   keywords: [
     "pos tizimi",
     "kassa dasturi",
@@ -21,16 +29,17 @@ export const metadata: Metadata = {
     canonical: "https://shop-admin.uz",
   },
   openGraph: {
-    title: "Shop-Admin.uz — Smart POS & Cloud ERP Tizimi",
-    description: "Savdo va hisob-kitobni avtomatlashtirishning yangi darajasi. Har qanday qurilmada tez va ishonchli ishlaydi.",
+    title: "ShopAdmin — Biznesingizni boshqarish endi osonroq",
+    description:
+      "Savdo, ombor, moliya va xodimlar nazorati — barchasi yagona boshqaruv tizimida.",
     url: "https://shop-admin.uz",
-    siteName: "Shop-Admin.uz",
+    siteName: "ShopAdmin",
     images: [
       {
-        url: "/images/hero_pos.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Shop-Admin.uz POS Terminal Mockup",
+        url: "/screenshots/retail/dashboard.png",
+        width: 1440,
+        height: 900,
+        alt: "ShopAdmin boshqaruv paneli",
       },
     ],
     locale: "uz_UZ",
@@ -50,78 +59,64 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Schema.org Structured Data
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Organization",
         "@id": "https://shop-admin.uz/#organization",
-        "name": "ShopAdmin",
-        "url": "https://shop-admin.uz",
-        "logo": "https://shop-admin.uz/icon.png",
-        "description": "Do‘kon, kafe va shirinliklar biznesi uchun smart POS kassa va ombor hisobi tizimi",
-        "address": {
+        name: "ShopAdmin",
+        url: "https://shop-admin.uz",
+        logo: "https://shop-admin.uz/icon.png",
+        description:
+          "Do‘kon, kafe, restoran, qandolat va savdo bizneslari uchun POS kassa va boshqaruv tizimi",
+        address: {
           "@type": "PostalAddress",
-          "addressCountry": "UZ",
-          "addressLocality": "Toshkent",
+          addressCountry: "UZ",
+          addressLocality: "Toshkent",
         },
-        "contactPoint": {
+        contactPoint: {
           "@type": "ContactPoint",
-          "telephone": "+998-70-315-55-65",
-          "contactType": "customer service",
-          "availableLanguage": ["Uzbek", "Russian"],
+          telephone: "+998-70-315-55-65",
+          contactType: "customer service",
+          availableLanguage: ["Uzbek", "Russian"],
         },
       },
       {
         "@type": "WebSite",
         "@id": "https://shop-admin.uz/#website",
-        "url": "https://shop-admin.uz",
-        "name": "ShopAdmin POS",
-        "publisher": {
+        url: "https://shop-admin.uz",
+        name: "ShopAdmin",
+        publisher: {
           "@id": "https://shop-admin.uz/#organization",
         },
       },
       {
         "@type": "SoftwareApplication",
         "@id": "https://shop-admin.uz/#software",
-        "name": "ShopAdmin POS & ERP Tizimi",
-        "operatingSystem": "Windows, macOS, Android, iOS, Web",
-        "applicationCategory": "BusinessApplication",
-        "offers": {
+        name: "ShopAdmin POS",
+        operatingSystem: "Windows, macOS, Android, iOS, Web",
+        applicationCategory: "BusinessApplication",
+        offers: {
           "@type": "AggregateOffer",
-          "priceCurrency": "UZS",
-          "lowPrice": "100000",
-          "highPrice": "150000",
-          "offerCount": "2",
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "reviewCount": "128",
+          priceCurrency: "UZS",
+          lowPrice: "100000",
+          highPrice: "150000",
+          offerCount: "2",
         },
       },
     ],
   };
 
   return (
-    <html lang="uz" className="dark">
+    <html lang="uz" className={inter.variable}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body
-        className="antialiased selection:bg-emerald-500 selection:text-white"
-        style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-      >
+      <body className="font-sans bg-white text-[#172B3A] antialiased selection:bg-[#13A89E]/20 selection:text-[#172B3A]">
         {children}
       </body>
     </html>

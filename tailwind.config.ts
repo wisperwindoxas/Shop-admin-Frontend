@@ -9,46 +9,31 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ["var(--font-inter)", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
+      },
       colors: {
-        background: "#080c14",
-        surface: "#0f172a",
+        sa: {
+          primary: "#13A89E",
+          "primary-hover": "#0F8E85",
+          "primary-soft": "#EBF7F6",
+          bg: "#FFFFFF",
+          surface: "#F7F9FA",
+          text: "#172B3A",
+          muted: "#64748B",
+          border: "#E5E9ED",
+        },
         brand: {
-          50: "#f5f3ff",
-          100: "#ede9fe",
-          400: "#8B6CFF",
-          500: "#6245ED",
-          600: "#5134D6",
-          700: "#4328B8",
-        },
-        fintech: {
-          bg: "#0B0B10",
-          card: "#111118",
-          border: "#1C1C28",
-          lightBg: "#F7F7FB",
-        },
-        primary: {
-          DEFAULT: "#6245ED",
-          hover: "#5134D6",
-          glow: "rgba(98, 69, 237, 0.4)",
-        },
-        accent: {
-          emerald: "#10b981",
-          cyan: "#06b6d4",
-          purple: "#8b5cf6",
-          amber: "#f59e0b",
-          rose: "#f43f5e",
+          50: "#EBF7F6",
+          100: "#D1EFEC",
+          400: "#24BDB3",
+          500: "#13A89E",
+          600: "#0F8E85",
+          700: "#0C726B",
         },
       },
-      animation: {
-        "float": "float 6s ease-in-out infinite",
-        "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
-        "spin-slow": "spin 20s linear infinite",
-      },
-      keyframes: {
-        float: {
-          "0%, 100%": { transform: "translateY(0px) rotate(0deg)" },
-          "50%": { transform: "translateY(-15px) rotate(1deg)" },
-        },
+      transitionDuration: {
+        DEFAULT: "200ms",
       },
     },
   },
