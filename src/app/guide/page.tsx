@@ -1,276 +1,321 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import Image from "next/image";
+import React, { useState } from "react";
 import Link from "next/link";
 import {
-  FiArrowLeft,
-  FiShoppingBag,
-  FiPackage,
-  FiUsers,
-  FiDollarSign,
   FiBarChart2,
-  FiSettings,
-  FiSend,
-  FiCheckCircle,
-  FiAlertCircle,
-  FiPrinter,
-  FiWifi,
   FiCoffee,
-  FiPieChart,
-  FiSun,
-  FiMoon,
-  FiHelpCircle,
-  FiDownload,
-  FiShield,
   FiCpu,
   FiCreditCard,
+  FiDownload,
+  FiHelpCircle,
+  FiPackage,
+  FiPieChart,
+  FiPrinter,
+  FiSearch,
+  FiShield,
+  FiShoppingBag,
   FiSliders,
+  FiTool,
+  FiUsers,
+  FiCheckCircle,
+  FiList,
 } from "react-icons/fi";
-import { FaTelegramPlane, FaApple, FaWindows, FaAndroid } from "react-icons/fa";
+import { FaAndroid, FaApple, FaTelegramPlane, FaWindows } from "react-icons/fa";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
+import LeadModal from "@/components/LeadModal";
+
+const SECTIONS = [
+  { id: "all", name: "Barcha bo‘limlar", icon: FiList },
+  { id: "installation", name: "1. O‘rnatish va kirish", icon: FiDownload },
+  { id: "directions", name: "2. 4 ta biznes yo‘nalishi", icon: FiSliders },
+  { id: "scales", name: "3. Elektron tarozi sozlash", icon: FiCpu },
+  { id: "scanners-printers", name: "4. Skaner va chek printeri", icon: FiPrinter },
+  { id: "pos", name: "5. Kassa, POS sotuv va PIN", icon: FiShoppingBag },
+  { id: "inventory", name: "6. Ombor va kirim", icon: FiPackage },
+  { id: "debts", name: "7. Nasiya (qarz) va SMS", icon: FiUsers },
+  { id: "finance", name: "8. Moliya va Z-hisobot", icon: FiBarChart2 },
+  { id: "telegram", name: "9. Telegram bot xabarlari", icon: FaTelegramPlane },
+  { id: "security", name: "10. Xodimlar va huquqlar", icon: FiShield },
+];
 
 export default function GuidePage() {
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
-  const [activeSection, setActiveSection] = useState<string>("installation");
+  const [activeSection, setActiveSection] = useState<string>("all");
+  const [query, setQuery] = useState<string>("");
+  const [leadOpen, setLeadOpen] = useState<boolean>(false);
 
-  useEffect(() => {
-    const saved = localStorage.getItem("shop_admin_theme") as "dark" | "light" | null;
-    if (saved) {
-      setTheme(saved);
-      document.documentElement.classList.toggle("dark", saved === "dark");
-    } else {
-      document.documentElement.classList.add("dark");
+  const normalizedQuery = query.trim().toLowerCase();
+  const isVisible = (id: string, keywords: string) => {
+    if (normalizedQuery) {
+      return keywords.toLowerCase().includes(normalizedQuery);
     }
-  }, []);
-
-  const toggleTheme = () => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
-    localStorage.setItem("shop_admin_theme", nextTheme);
-    document.documentElement.classList.toggle("dark", nextTheme === "dark");
+    return activeSection === "all" || activeSection === id;
   };
 
-  const sections = [
-    { id: "installation", name: "🚀 1. O‘rnatish va kirish", icon: FiDownload, color: "text-emerald-500" },
-    { id: "directions", name: "✨ 2. 3 ta biznes yo‘nalishi", icon: FiSliders, color: "text-brand-500" },
-    { id: "scales", name: "⚖️ 3. Elektron tarozi sozlash", icon: FiCpu, color: "text-emerald-500" },
-    { id: "scanners-printers", name: "🖨️ 4. Skaner va chek printeri", icon: FiPrinter, color: "text-cyan-500" },
-    { id: "pos", name: "🧾 5. Kassa, POS sotuv va PIN", icon: FiShoppingBag, color: "text-blue-500" },
-    { id: "inventory", name: "📦 6. Ombor va kirim", icon: FiPackage, color: "text-purple-500" },
-    { id: "debts", name: "📒 7. Nasiya (qarz) va SMS", icon: FiUsers, color: "text-amber-500" },
-    { id: "finance", name: "📊 8. Moliya va Z-hisobot", icon: FiBarChart2, color: "text-rose-500" },
-    { id: "telegram", name: "🤖 9. Telegram bot xabarlari", icon: FaTelegramPlane, color: "text-sky-500" },
-    { id: "security", name: "🔒 10. Xodimlar va huquqlar", icon: FiShield, color: "text-teal-500" },
-  ];
+  const anyVisible =
+    isVisible("installation", "ornatish kirish windows macos android ios play store app store login parol oflayn") ||
+    isVisible("directions", "biznes yonalish dokon kafe restoran shirinlik qandolat avto zapchast vin oem") ||
+    isVisible("scales", "tarozi shtrih print cas lan ip plu vazn") ||
+    isVisible("scanners-printers", "skaner shtrix kod printer termal 58mm 80mm esc pos xprinter") ||
+    isVisible("pos", "kassa pos sotuv pin kod naqd karta aralash nasiya tolov") ||
+    isVisible("inventory", "ombor kirim prixod excel taminotchi kam qoldiq") ||
+    isVisible("debts", "nasiya qarz sms eslatma mijoz balans") ||
+    isVisible("finance", "moliya kassa balans smena z-hisobot sof foyda xarajat") ||
+    isVisible("telegram", "telegram bot xabar shop_admin_uz_bot support") ||
+    isVisible("security", "xodim rol rbac admin menejer kassir xavfsizlik");
 
   return (
-    <div className={`min-h-screen ${theme === "dark" ? "bg-[#070b12] text-slate-100" : "bg-[#f8fafc] text-slate-900"} grid-bg transition-colors duration-300`}>
-      {/* Header */}
-      <header className={`sticky top-0 z-50 backdrop-blur-xl border-b transition-all ${
-        theme === "dark" ? "bg-[#070b12]/85 border-white/10" : "bg-white/85 border-slate-200 shadow-xs"
-      }`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <Link
-              href="/"
-              className={`inline-flex items-center gap-2 text-sm font-bold p-2.5 rounded-xl border transition-all ${
-                theme === "dark" ? "text-slate-300 hover:text-emerald-400 bg-slate-900 border-slate-800" : "text-slate-700 hover:text-emerald-600 bg-slate-100 border-slate-300"
-              }`}
-            >
-              <FiArrowLeft className="text-base" /> Bosh Sahifa
-            </Link>
-            <div className="h-6 w-[1px] bg-slate-700/40" />
-            <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 flex items-center justify-center shrink-0">
-                <Image
-                  src="/logo.png"
-                  alt="Shop-Admin.uz Logo"
-                  width={40}
-                  height={40}
-                  className="w-full h-full object-contain drop-shadow-sm"
-                />
-              </div>
-              <div>
-                <span className={`text-lg font-black ${theme === "dark" ? "text-white" : "text-slate-900"}`}>
-                  Shop-Admin<span className="text-emerald-500">.uz</span>
-                </span>
-                <span className="hidden sm:inline-block ml-2 text-[10px] bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-extrabold px-2 py-0.5 rounded-full border border-emerald-500/30 uppercase">
-                  To‘liq Qo‘llanma (Docs)
-                </span>
-              </div>
+    <div className="min-h-screen bg-white text-[#172B3A]">
+      <SiteHeader onOpenRegister={() => setLeadOpen(true)} />
+
+      {/* Top Hero Banner */}
+      <section className="border-b border-[#E5E9ED] bg-[#F7F9FA]">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12 sm:py-16">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E5E9ED] text-[12px] font-semibold text-[#13A89E] mb-4">
+              <FiHelpCircle className="w-3.5 h-3.5" />
+              Qo‘llanma (Docs)
+            </div>
+            <h1 className="text-[32px] sm:text-[42px] font-bold tracking-[-0.03em] leading-[1.15] text-[#172B3A]">
+              ShopAdmin bo‘yicha to‘liq qo‘llanma
+            </h1>
+            <p className="mt-3 text-[15px] sm:text-[16px] text-[#64748B] leading-relaxed">
+              Dasturni o‘rnatish, skaner va tarozilarni ulash, kassa operatsiyalari hamda hisobotlarni yuritish bo‘yicha bosqichma-bosqich ko‘rsatmalar.
+            </p>
+
+            {/* Quick search */}
+            <div className="mt-6 relative max-w-md">
+              <FiSearch className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Bo‘lim qidirish (masalan: tarozi, printer, PIN)..."
+                className="w-full h-11 pl-10 pr-4 rounded-[10px] border border-[#E5E9ED] bg-white text-[14px] text-[#172B3A] placeholder:text-[#94A3B8] focus:border-[#13A89E] transition-colors outline-none"
+              />
             </div>
           </div>
-
-          <div className="flex items-center gap-3">
-            <button
-              onClick={toggleTheme}
-              className={`p-2.5 rounded-xl border transition-all cursor-pointer ${
-                theme === "dark" ? "bg-slate-900 border-slate-700 text-amber-400 hover:bg-slate-800" : "bg-slate-100 border-slate-300 text-slate-700 hover:bg-slate-200"
-              }`}
-            >
-              {theme === "dark" ? <FiSun className="text-lg" /> : <FiMoon className="text-lg" />}
-            </button>
-
-            <a
-              href="https://t.me/shop_admin_uz_bot"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#229ED9] hover:bg-[#1e8ec3] text-white transition-all shadow-md shadow-sky-500/20"
-            >
-              <FaTelegramPlane className="text-base" />
-              <span>Telegram yordam</span>
-            </a>
-          </div>
         </div>
-      </header>
+      </section>
 
-      {/* Main Container */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      {/* Main Layout */}
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Navigation Sidebar */}
-          <aside className="lg:col-span-3 sticky top-28 space-y-1">
-            <div className={`p-4 rounded-2xl border mb-3 ${theme === "dark" ? "bg-slate-900/60 border-slate-800" : "bg-white border-slate-200 shadow-xs"}`}>
-              <h2 className="text-xs font-black uppercase text-slate-400 tracking-wider mb-2 px-2">Mundarija</h2>
-              <nav className="space-y-1">
-                {sections.map((sec) => (
-                  <button
-                    key={sec.id}
-                    onClick={() => setActiveSection(sec.id)}
-                    className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold transition-all text-left cursor-pointer ${
-                      activeSection === sec.id
-                        ? "bg-emerald-500 text-slate-950 font-black shadow-md shadow-emerald-500/25"
-                        : theme === "dark"
-                        ? "text-slate-300 hover:bg-slate-800/60 hover:text-white"
-                        : "text-slate-700 hover:bg-slate-100 hover:text-slate-900"
-                    }`}
-                  >
-                    <sec.icon className={activeSection === sec.id ? "text-slate-950" : sec.color} />
-                    <span className="truncate">{sec.name}</span>
-                  </button>
-                ))}
+          <aside className="lg:col-span-3 lg:sticky lg:top-20 space-y-4">
+            <div className="rounded-2xl border border-[#E5E9ED] bg-white p-3">
+              <h2 className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#64748B] px-3 py-2">
+                Mundarija
+              </h2>
+              <nav aria-label="Qo‘llanma bo‘limlari" className="space-y-0.5 max-h-[65vh] overflow-y-auto">
+                {SECTIONS.map((sec) => {
+                  const Icon = sec.icon;
+                  const active = !normalizedQuery && activeSection === sec.id;
+                  return (
+                    <button
+                      key={sec.id}
+                      type="button"
+                      onClick={() => {
+                        setQuery("");
+                        setActiveSection(sec.id);
+                      }}
+                      className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-[10px] text-[13px] font-medium text-left transition-colors cursor-pointer ${
+                        active
+                          ? "bg-[#EBF7F6] text-[#0F8E85] font-semibold"
+                          : "text-[#64748B] hover:bg-[#F7F9FA] hover:text-[#172B3A]"
+                      }`}
+                    >
+                      <Icon className={`w-4 h-4 shrink-0 ${active ? "text-[#13A89E]" : "text-[#94A3B8]"}`} />
+                      <span className="truncate">{sec.name}</span>
+                    </button>
+                  );
+                })}
               </nav>
             </div>
 
-            {/* Quick Support Badge */}
-            <div className={`p-4 rounded-2xl border text-center ${theme === "dark" ? "bg-slate-900/40 border-slate-800" : "bg-emerald-50 border-emerald-200"}`}>
-              <div className="w-9 h-9 rounded-full bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center mb-2">
-                <FiHelpCircle className="text-lg" />
+            {/* Support Box */}
+            <div className="rounded-2xl border border-[#E5E9ED] bg-[#F7F9FA] p-5 space-y-3">
+              <div className="w-9 h-9 rounded-[10px] bg-[#EBF7F6] text-[#13A89E] flex items-center justify-center">
+                <FaTelegramPlane className="w-4 h-4" />
               </div>
-              <h3 className="text-xs font-bold">Savollaringiz bormi?</h3>
-              <p className="text-[11px] text-slate-400 mt-1">24/7 texnik mutaxassislarimiz dasturni o‘rnatishda yordam beradi.</p>
+              <div>
+                <h3 className="text-[14px] font-semibold text-[#172B3A]">Savolingiz bormi?</h3>
+                <p className="text-[13px] text-[#64748B] mt-1 leading-relaxed">
+                  Texnik mutaxassislarimiz dasturni o‘rnatish va sozlashda yordam beradi.
+                </p>
+              </div>
               <a
-                href="https://t.me/shop_admin_uz_bot"
+                href="https://t.me/shop_admin_support_bot"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-sky-400 hover:underline"
+                className="sa-btn-primary w-full py-2 text-[13px]"
               >
-                <FaTelegramPlane /> @shop_admin_uz_bot
+                <FaTelegramPlane className="w-3.5 h-3.5" />
+                Yordam olish
               </a>
             </div>
           </aside>
 
-          {/* Right Content Area */}
-          <main className="lg:col-span-9 space-y-10">
+          {/* Right Content */}
+          <main className="lg:col-span-9 space-y-6">
+            {!anyVisible && (
+              <div className="rounded-2xl border border-[#E5E9ED] bg-[#F7F9FA] p-10 text-center">
+                <p className="text-[15px] font-semibold text-[#172B3A]">
+                  &ldquo;{query}&rdquo; bo‘yicha bo‘lim topilmadi
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  className="sa-btn-secondary mt-4 px-4 py-2 text-[13px] cursor-pointer"
+                >
+                  Qidiruvni tozalash
+                </button>
+              </div>
+            )}
+
             {/* 1. O‘RNATISH VA KIRISH */}
-            {(activeSection === "installation" || activeSection === "all") && (
-              <section id="installation" className={`p-6 sm:p-8 rounded-3xl border ${theme === "dark" ? "bg-slate-900/60 border-slate-800" : "bg-white border-slate-200 shadow-sm"}`}>
+            {isVisible("installation", "ornatish kirish windows macos android ios play store app store login parol oflayn") && (
+              <section id="installation" className="sa-card p-6 sm:p-8">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="p-3 rounded-2xl bg-emerald-500/15 text-emerald-400 text-xl font-bold">
-                    <FiDownload />
+                  <div className="w-10 h-10 rounded-[10px] bg-[#EBF7F6] text-[#13A89E] flex items-center justify-center shrink-0">
+                    <FiDownload className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-black uppercase text-emerald-400 tracking-wider">1-Qadam</span>
-                    <h2 className="text-2xl font-black">Dasturni O‘rnatish va Tizimga Kirish</h2>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#13A89E]">1-qadam</p>
+                    <h2 className="text-[20px] sm:text-[22px] font-bold text-[#172B3A]">
+                      Dasturni o‘rnatish va tizimga kirish
+                    </h2>
                   </div>
                 </div>
 
-                <p className="text-sm leading-relaxed text-slate-300 mb-6">
-                  Shop-Admin POS tizimi <strong>Windows (7/10/11)</strong>, <strong>macOS (Apple Silicon & Intel)</strong> va <strong>Android</strong> qurilmalari uchun maxsus mahalliy (native) ilova sifatida ishlab chiqilgan.
+                <p className="text-[14.5px] leading-relaxed text-[#64748B] mb-6">
+                  ShopAdmin tizimi <strong className="text-[#172B3A]">Windows (10/11)</strong>, <strong className="text-[#172B3A]">macOS</strong>, <strong className="text-[#172B3A]">Android</strong> va <strong className="text-[#172B3A]">iOS</strong> qurilmalari uchun mavjud.
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                  <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800">
-                    <div className="flex items-center gap-2 text-sky-400 font-bold mb-2">
-                      <FaWindows className="text-lg" /> Windows Setup
+                  <div className="rounded-xl border border-[#E5E9ED] bg-[#F7F9FA] p-4 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center gap-2 text-[14px] font-semibold text-[#172B3A] mb-2">
+                        <FaWindows className="w-4 h-4 text-[#13A89E]" /> Windows
+                      </div>
+                      <p className="text-[13px] text-[#64748B] leading-relaxed">
+                        <code className="px-1.5 py-0.5 rounded bg-white border border-[#E5E9ED] text-[12px]">Setup.exe</code> faylini yuklab oling va o‘rnating.
+                      </p>
                     </div>
-                    <p className="text-xs text-slate-400">
-                      <code>Shop-Admin.uz Setup.exe</code> faylini yuklab oling va ishga tushiring. Dastur avtomatik o‘rnatilib, ishchi stolga belgi chiqaradi.
-                    </p>
+                    <a
+                      href="http://189.74.99.97/uploads/Shop-Admin.uz_POS_Setup.exe"
+                      download="Shop-Admin.uz_POS_Setup.exe"
+                      className="mt-3 text-[13px] font-semibold text-[#13A89E] hover:underline"
+                    >
+                      Yuklab olish →
+                    </a>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800">
-                    <div className="flex items-center gap-2 text-slate-300 font-bold mb-2">
-                      <FaApple className="text-lg" /> macOS DMG
+                  <div className="rounded-xl border border-[#E5E9ED] bg-[#F7F9FA] p-4 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center gap-2 text-[14px] font-semibold text-[#172B3A] mb-2">
+                        <FaApple className="w-4 h-4 text-[#13A89E]" /> macOS va iOS
+                      </div>
+                      <p className="text-[13px] text-[#64748B] leading-relaxed">
+                        Mac uchun <code className="px-1.5 py-0.5 rounded bg-white border border-[#E5E9ED] text-[12px]">.dmg</code>, iPhone/iPad uchun App Store’dan o‘rnating.
+                      </p>
                     </div>
-                    <p className="text-xs text-slate-400">
-                      <code>.dmg</code> faylini oching va Shop-Admin belgisini <em>Applications</em> papkasiga suring.
-                    </p>
+                    <a
+                      href="https://apps.apple.com/ci/app/admin-shop/id6840893995"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 text-[13px] font-semibold text-[#13A89E] hover:underline"
+                    >
+                      App Store →
+                    </a>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800">
-                    <div className="flex items-center gap-2 text-emerald-400 font-bold mb-2">
-                      <FaAndroid className="text-lg" /> Android Mobil
+                  <div className="rounded-xl border border-[#E5E9ED] bg-[#F7F9FA] p-4 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center gap-2 text-[14px] font-semibold text-[#172B3A] mb-2">
+                        <FaAndroid className="w-4 h-4 text-[#13A89E]" /> Android
+                      </div>
+                      <p className="text-[13px] text-[#64748B] leading-relaxed">
+                        Google Play’dan o‘rnatib, Bluetooth printer va skaner bilan ishlating.
+                      </p>
                     </div>
-                    <p className="text-xs text-slate-400">
-                      <code>.apk</code> faylini planshet yoki telefonga o‘rnatib, Bluetooth chek printer va kamera skaneri bilan ishlating.
-                    </p>
+                    <a
+                      href="https://play.google.com/store/apps/details?id=uz.kelishamizgroup.shop.admin&pcampaignid=web_share"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 text-[13px] font-semibold text-[#13A89E] hover:underline"
+                    >
+                      Google Play →
+                    </a>
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-slate-300 space-y-1.5">
-                  <strong className="text-emerald-400 block font-bold">🔐 Boshlang‘ich Tizimga Kirish:</strong>
-                  <div>• <strong>Login:</strong> Ro‘yxatdan o‘tgan telefon raqamingiz yoki berilgan admin login</div>
-                  <div>• <strong>Parol:</strong> SMS orqali kelgan yoki xavfsiz o‘rnatilgan maxfiy kod</div>
-                  <div>• <strong>Oflayn rejim:</strong> Internet uzilsa ham dastur kassa sotuvini to‘xtatmaydi, internet kelishi bilan server bilan avtomatik sinxronlanadi.</div>
+                <div className="rounded-xl border border-[#13A89E]/25 bg-[#EBF7F6] p-4 text-[13.5px] text-[#172B3A] space-y-1.5">
+                  <div className="font-semibold flex items-center gap-2 mb-1">
+                    <FiCheckCircle className="w-4 h-4 text-[#13A89E]" />
+                    Boshlang‘ich tizimga kirish
+                  </div>
+                  <p className="text-[#475569]">• <strong>Login:</strong> Ro‘yxatdan o‘tgan telefon raqamingiz</p>
+                  <p className="text-[#475569]">• <strong>Parol:</strong> Admin tomonidan berilgan maxfiy parol</p>
+                  <p className="text-[#475569]">• <strong>Oflayn rejim:</strong> Internet uzilganda ham savdo to‘xtamaydi, aloqa tiklanganda avtomatik sinxronlanadi.</p>
                 </div>
               </section>
             )}
 
-            {/* 2. 3 TA BIZNES YO‘NALISHI */}
-            {(activeSection === "directions" || activeSection === "all") && (
-              <section id="directions" className={`p-6 sm:p-8 rounded-3xl border ${theme === "dark" ? "bg-slate-900/60 border-slate-800" : "bg-white border-slate-200 shadow-sm"}`}>
+            {/* 2. 4 TA BIZNES YO‘NALISHI */}
+            {isVisible("directions", "biznes yonalish dokon kafe restoran shirinlik qandolat avto zapchast vin oem") && (
+              <section id="directions" className="sa-card p-6 sm:p-8">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="p-3 rounded-2xl bg-brand-500/15 text-brand-400 text-xl font-bold">
-                    <FiSliders />
+                  <div className="w-10 h-10 rounded-[10px] bg-[#EBF7F6] text-[#13A89E] flex items-center justify-center shrink-0">
+                    <FiSliders className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-black uppercase text-brand-400 tracking-wider">2-Qadam</span>
-                    <h2 className="text-2xl font-black">3 Ta Biznes Yo‘nalishi va Interfeys Rejimlari</h2>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#13A89E]">2-qadam</p>
+                    <h2 className="text-[20px] sm:text-[22px] font-bold text-[#172B3A]">
+                      4 ta biznes yo‘nalishi
+                    </h2>
                   </div>
                 </div>
 
-                <p className="text-sm leading-relaxed text-slate-300 mb-6">
-                  Dastur sozlamalaridan biznesingiz turini tanlaganingizda, kassa interfeysi aynan shu soha uchun zarur vositalarga moslashadi:
+                <p className="text-[14.5px] text-[#64748B] mb-5">
+                  Har bir yo‘nalish mustaqil interfeys va kerakli modullar bilan ishlaydi:
                 </p>
 
-                <div className="space-y-4">
-                  {/* Do‘kon */}
-                  <div className="p-5 rounded-2xl bg-slate-950/60 border border-emerald-500/30">
-                    <h3 className="text-base font-black text-emerald-400 mb-1 flex items-center gap-2">
-                      <FiShoppingBag /> 1. Chakana Savdo & Supermarket (Retail)
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="rounded-xl border border-[#E5E9ED] bg-[#F7F9FA] p-5">
+                    <h3 className="text-[15px] font-semibold text-[#172B3A] flex items-center gap-2 mb-2">
+                      <FiShoppingBag className="text-[#13A89E]" /> 1. Do‘konlar
                     </h3>
-                    <p className="text-xs text-slate-300 leading-relaxed">
-                      Shtrix-kodli tovarlar, donabay va o‘lchovli mahsulotlar uchun mo‘ljallangan. Shtrih-Print tarozi bilan to‘g‘ridan-to‘g‘ri sinxronlanadi, USB skaner 0.1 soniyada tovarni topadi, kassir 1 kunda 1000+ mijozga tez xizmat ko‘rsata oladi.
+                    <p className="text-[13.5px] text-[#64748B] leading-relaxed">
+                      Shtrix-kodli va vaznli mahsulotlar, Shtrih-Print / CAS tarozi integratsiyasi, nasiya daftari va ombor nazorati.
                     </p>
                   </div>
 
-                  {/* Kafe */}
-                  <div className="p-5 rounded-2xl bg-slate-950/60 border border-orange-500/30">
-                    <h3 className="text-base font-black text-orange-400 mb-1 flex items-center gap-2">
-                      <FiCoffee /> 2. Kafe & Restoran & Fast Food (Food & Beverage)
+                  <div className="rounded-xl border border-[#E5E9ED] bg-[#F7F9FA] p-5">
+                    <h3 className="text-[15px] font-semibold text-[#172B3A] flex items-center gap-2 mb-2">
+                      <FiCoffee className="text-[#13A89E]" /> 2. Kafe va restoranlar
                     </h3>
-                    <p className="text-xs text-slate-300 leading-relaxed">
-                      Interaktiv stollar xaritasi (Asosiy zal, Terassa, VIP xonalar), ofitsiant buyurtmalari, oshxona va bar KDS displeyiga kvitansiya yuborish, 10% yoki 15% xizmat haqini avtomatik hisoblash va chekni bo‘lib to‘lash (Split Check).
+                    <p className="text-[13.5px] text-[#64748B] leading-relaxed">
+                      Stollar xaritasi, oshxona KDS ekrani, QR-menyu, xizmat haqi (%) va ofitsiantlar boshqaruvi.
                     </p>
                   </div>
 
-                  {/* Shirinliklar */}
-                  <div className="p-5 rounded-2xl bg-slate-950/60 border border-rose-500/30">
-                    <h3 className="text-base font-black text-rose-400 mb-1 flex items-center gap-2">
-                      <FiPieChart /> 3. Shirinliklar & Qandolat (Bakery & Pastry)
+                  <div className="rounded-xl border border-[#E5E9ED] bg-[#F7F9FA] p-5">
+                    <h3 className="text-[15px] font-semibold text-[#172B3A] flex items-center gap-2 mb-2">
+                      <FiPieChart className="text-[#13A89E]" /> 3. Qandolat va shirinliklar
                     </h3>
-                    <p className="text-xs text-slate-300 leading-relaxed">
-                      Oldindan tort zakazlari qabul qilish, tabrik yozuvlari (&apos;Tug‘ilgan kuningiz bilan!&apos;), tayyorlanish sanasi va kiritilgan avans to‘lovi nazorati, tort sexiga kvitansiya chiqarish va vaznli shirinliklar hisobi.
+                    <p className="text-[13.5px] text-[#64748B] leading-relaxed">
+                      Maxsus tort buyurtmalari, avans to‘lovi, dona va gramm bo‘yicha savdo, retseptura va sex partiyalari.
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl border border-[#E5E9ED] bg-[#F7F9FA] p-5">
+                    <h3 className="text-[15px] font-semibold text-[#172B3A] flex items-center gap-2 mb-2">
+                      <FiTool className="text-[#13A89E]" /> 4. Avto ehtiyot qismlar
+                    </h3>
+                    <p className="text-[13.5px] text-[#64748B] leading-relaxed">
+                      VIN va OEM kod qidiruvi, Chakana / Usta (STO) / Optom narxlar hamda stellaj va polka manzili hisobi.
                     </p>
                   </div>
                 </div>
@@ -278,243 +323,247 @@ export default function GuidePage() {
             )}
 
             {/* 3. ELEKTRON TAROZI SOZLASH */}
-            {(activeSection === "scales" || activeSection === "all") && (
-              <section id="scales" className={`p-6 sm:p-8 rounded-3xl border ${theme === "dark" ? "bg-slate-900/60 border-slate-800" : "bg-white border-slate-200 shadow-sm"}`}>
+            {isVisible("scales", "tarozi shtrih print cas lan ip plu vazn") && (
+              <section id="scales" className="sa-card p-6 sm:p-8">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="p-3 rounded-2xl bg-emerald-500/15 text-emerald-400 text-xl font-bold">
-                    <FiCpu />
+                  <div className="w-10 h-10 rounded-[10px] bg-[#EBF7F6] text-[#13A89E] flex items-center justify-center shrink-0">
+                    <FiCpu className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-black uppercase text-emerald-400 tracking-wider">3-Qadam</span>
-                    <h2 className="text-2xl font-black">Shtrih-Print va Elektron Tarozilarni LAN Orqali Ulash</h2>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#13A89E]">3-qadam</p>
+                    <h2 className="text-[20px] sm:text-[22px] font-bold text-[#172B3A]">
+                      Shtrih-Print va elektron tarozilarni ulash
+                    </h2>
                   </div>
                 </div>
 
-                <p className="text-sm leading-relaxed text-slate-300 mb-6">
-                  Shop-Admin dasturi <strong>Shtrih-Print</strong>, <strong>CAS</strong> va boshqa tarmoq tarozilari bilan UDP/TCP protokoli (0x50 buyrug‘i) orqali to‘g‘ridan-to‘g‘ri ishlaydi.
-                </p>
-
-                <div className="space-y-4 text-xs text-slate-300">
-                  <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2">
-                    <strong className="text-white text-sm block">1. Tarozining Tarmoq Sozlamalari (IP Address):</strong>
-                    <div>• Tarozini do‘kondagi Wi-Fi routerga LAN kabel orqali ulang.</div>
-                    <div>• Taroziga statik IP bering (Masalan: <code>192.168.1.120</code>, port <code>1111</code>).</div>
-                    <div>• Shop-Admin sozlamalarida <em>&quot;Tarozilar&quot;</em> bo‘limiga kirib, shu IP manzilni kiriting va <em>&quot;Aloqani Tekshirish (Ping)&quot;</em> tugmasini bosing.</div>
+                <div className="space-y-3 text-[14px] text-[#64748B]">
+                  <div className="rounded-xl border border-[#E5E9ED] bg-[#F7F9FA] p-4 space-y-1.5">
+                    <h3 className="font-semibold text-[#172B3A]">1. Tarmoq sozlamalari (IP-manzil)</h3>
+                    <p>• Tarozini LAN kabel orqali routerga ulang va statik IP bering (masalan: <code className="px-1.5 py-0.5 rounded bg-white border border-[#E5E9ED] text-[12px]">192.168.1.120</code>, port <code className="px-1.5 py-0.5 rounded bg-white border border-[#E5E9ED] text-[12px]">1111</code>).</p>
+                    <p>• Sozlamalardagi «Tarozilar» bo‘limida IP-manzilni kiritib, aloqani tekshiring.</p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2">
-                    <strong className="text-white text-sm block">2. Tovarlarni Taroziga Yuklash (PLU Hotkeys):</strong>
-                    <div>• Dasturda vaznli tovarlarni belgilang (Olma, Banan, Go‘sht va h.k.).</div>
-                    <div>• <em>&quot;Taroziga Yuklash&quot;</em> tugmasini bosing — barcha tovarlar narxi, nomi va klaviatura raqamlari (Hotkeys 0xB1) 2 soniyada taroziga yuklanadi.</div>
+                  <div className="rounded-xl border border-[#E5E9ED] bg-[#F7F9FA] p-4 space-y-1.5">
+                    <h3 className="font-semibold text-[#172B3A]">2. Tovarlarni taroziga yuklash (PLU)</h3>
+                    <p>• Vaznli tovarlarni belgilab «Taroziga yuklash» tugmasini bosing — narx, nom va kodlar taroziga yuboriladi.</p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2">
-                    <strong className="text-white text-sm block">3. Jonli Tarozi Rejimi (Live Weight):</strong>
-                    <div>• Kassa sahifasida vaznli tovarni bosganingizda, <strong>&quot;Tarozidan Olish&quot;</strong> tugmasi chiqadi.</div>
-                    <div>• Tarozi ustidagi barqaror vazn (Stable weight) avtomatik kassa oynasiga tushadi va summa 0.01 soniyada hisoblanadi.</div>
+                  <div className="rounded-xl border border-[#E5E9ED] bg-[#F7F9FA] p-4 space-y-1.5">
+                    <h3 className="font-semibold text-[#172B3A]">3. Jonli vazn olish</h3>
+                    <p>• Kassa oynasida vaznli tovarni tanlaganda tarozidagi barqaror vazn avtomatik qo‘shiladi.</p>
                   </div>
                 </div>
               </section>
             )}
 
             {/* 4. SKANER VA CHEK PRINTER */}
-            {(activeSection === "scanners-printers" || activeSection === "all") && (
-              <section id="scanners-printers" className={`p-6 sm:p-8 rounded-3xl border ${theme === "dark" ? "bg-slate-900/60 border-slate-800" : "bg-white border-slate-200 shadow-sm"}`}>
+            {isVisible("scanners-printers", "skaner shtrix kod printer termal 58mm 80mm esc pos xprinter") && (
+              <section id="scanners-printers" className="sa-card p-6 sm:p-8">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="p-3 rounded-2xl bg-cyan-500/15 text-cyan-400 text-xl font-bold">
-                    <FiPrinter />
+                  <div className="w-10 h-10 rounded-[10px] bg-[#EBF7F6] text-[#13A89E] flex items-center justify-center shrink-0">
+                    <FiPrinter className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-black uppercase text-cyan-400 tracking-wider">4-Qadam</span>
-                    <h2 className="text-2xl font-black">Shtrix-Kod Skaner va Termal Chek Printerlarni Sozlash</h2>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#13A89E]">4-qadam</p>
+                    <h2 className="text-[20px] sm:text-[22px] font-bold text-[#172B3A]">
+                      Shtrix-kod skaner va chek printerlar
+                    </h2>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300">
-                  <div className="p-5 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2">
-                    <strong className="text-white text-sm block">📟 Shtrix-Kod Skaner:</strong>
-                    <div>• Barcha USB va Bluetooth 1D/2D skanerlar drayversiz (Plug & Play) ishlaydi.</div>
-                    <div>• Tarozi shtrix-kodi: Tarozi chiqargan <code>22XXXXXWWWWWK</code> formatidagi shtrix-kodni skanerlaganda dastur tovarni va uning aniq vaznini avtomatik ajratib oladi.</div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-[14px] text-[#64748B]">
+                  <div className="rounded-xl border border-[#E5E9ED] bg-[#F7F9FA] p-5 space-y-2">
+                    <h3 className="font-semibold text-[#172B3A]">Shtrix-kod skaner</h3>
+                    <p>• USB va Bluetooth 1D/2D skanerlar drayversiz (Plug &amp; Play) ishlaydi.</p>
+                    <p>• Tarozi chiqargan <code className="px-1.5 py-0.5 rounded bg-white border border-[#E5E9ED] text-[12px]">22XXXXXWWWWWK</code> formatidagi koddan tovar va vazn avtomatik ajratiladi.</p>
                   </div>
 
-                  <div className="p-5 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2">
-                    <strong className="text-white text-sm block">🧾 Termal Chek Printer (58mm / 80mm):</strong>
-                    <div>• ESC/POS standartidagi barcha printerlar (Xprinter, Rongta, Epson) qo‘llab-quvvatlanadi.</div>
-                    <div>• Chekda do‘kon nomi, telefon raqami, xarid ro‘yxati, QR-kod va qarz qoldig‘i to‘liq ko‘rsatiladi.</div>
-                    <div>• Chek chop etilganda kassa tortmasi (Cash Drawer) avtomatik tarzda ochiladi.</div>
+                  <div className="rounded-xl border border-[#E5E9ED] bg-[#F7F9FA] p-5 space-y-2">
+                    <h3 className="font-semibold text-[#172B3A]">Termal chek printer (58mm / 80mm)</h3>
+                    <p>• ESC/POS standartidagi Xprinter, Rongta va Epson printerlari qo‘llab-quvvatlanadi.</p>
+                    <p>• Chekda do‘kon nomi, ro‘yxat, QR-kod va qarz qoldig‘i chop etiladi.</p>
                   </div>
                 </div>
               </section>
             )}
 
-            {/* 5. KASSA VA POS SOTUV & PIN */}
-            {(activeSection === "pos" || activeSection === "all") && (
-              <section id="pos" className={`p-6 sm:p-8 rounded-3xl border ${theme === "dark" ? "bg-slate-900/60 border-slate-800" : "bg-white border-slate-200 shadow-sm"}`}>
+            {/* 5. KASSA VA POS */}
+            {isVisible("pos", "kassa pos sotuv pin kod naqd karta aralash nasiya tolov") && (
+              <section id="pos" className="sa-card p-6 sm:p-8">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="p-3 rounded-2xl bg-blue-500/15 text-blue-400 text-xl font-bold">
-                    <FiShoppingBag />
+                  <div className="w-10 h-10 rounded-[10px] bg-[#EBF7F6] text-[#13A89E] flex items-center justify-center shrink-0">
+                    <FiShoppingBag className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-black uppercase text-blue-400 tracking-wider">5-Qadam</span>
-                    <h2 className="text-2xl font-black">Kassa Operatsiyalari, Xavfsizlik PIN-Kodi va Qaytarish</h2>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#13A89E]">5-qadam</p>
+                    <h2 className="text-[20px] sm:text-[22px] font-bold text-[#172B3A]">
+                      Kassa operatsiyalari va PIN-kod nazorati
+                    </h2>
                   </div>
                 </div>
 
-                <div className="space-y-4 text-xs text-slate-300">
-                  <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2">
-                    <strong className="text-white text-sm block">🔒 Tovar O‘chirishda Xavfsizlik PIN-Kodi:</strong>
-                    <p className="leading-relaxed">
-                      Kassir savatdagi tovarni o‘chirishga yoki miqdori 1 dona turganda minus (<code>−</code>) tugmasini bosib 0 ga tushirishga harakat qilsa, tizim ruxsatsiz o‘chirishni bloklaydi va <strong>Menejer/Admin PIN-kodini</strong> so‘raydi. Bu do‘konda kassir tomonidan bo‘ladigan suiiste‘molliklarning oldini oladi. PIN-kod jismoniy klaviatura raqamlari orqali ham qulay teriladi.
-                    </p>
+                <div className="space-y-3 text-[14px] text-[#64748B]">
+                  <div className="rounded-xl border border-[#E5E9ED] bg-[#F7F9FA] p-4 space-y-1.5">
+                    <h3 className="font-semibold text-[#172B3A]">Xavfsizlik PIN-kodi</h3>
+                    <p>Savatdan tovarni o‘chirishda yoki miqdorini nolga tushirishda tizim menejer yoki admin PIN-kodini so‘raydi.</p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2">
-                    <strong className="text-white text-sm block">💳 To‘lov turlari:</strong>
-                    <div>• <strong>Naqd:</strong> Olingan summa kiritilganda qaytim soniyada hisoblanadi.</div>
-                    <div>• <strong>Karta:</strong> Uzcard va Humo terminallari orqali to‘lov.</div>
-                    <div>• <strong>Aralash:</strong> Qisman naqd, qisman karta orqali chekni yopish.</div>
-                    <div>• <strong>Nasiya (Qarz):</strong> Doimiy mijoz hisobiga qarz yozish.</div>
+                  <div className="rounded-xl border border-[#E5E9ED] bg-[#F7F9FA] p-4 space-y-1.5">
+                    <h3 className="font-semibold text-[#172B3A]">To‘lov turlari</h3>
+                    <p>• <strong className="text-[#172B3A]">Naqd:</strong> Qaytim avtomatik hisoblanadi.</p>
+                    <p>• <strong className="text-[#172B3A]">Karta:</strong> Uzcard va Humo terminallari orqali.</p>
+                    <p>• <strong className="text-[#172B3A]">Aralash:</strong> Qisman naqd, qisman karta.</p>
+                    <p>• <strong className="text-[#172B3A]">Nasiya:</strong> Mijoz hisobiga qarz sifatida yozish.</p>
                   </div>
                 </div>
               </section>
             )}
 
-            {/* 6. OMBOR VA PRIXOD */}
-            {(activeSection === "inventory" || activeSection === "all") && (
-              <section id="inventory" className={`p-6 sm:p-8 rounded-3xl border ${theme === "dark" ? "bg-slate-900/60 border-slate-800" : "bg-white border-slate-200 shadow-sm"}`}>
+            {/* 6. OMBOR VA KIRIM */}
+            {isVisible("inventory", "ombor kirim prixod excel taminotchi kam qoldiq") && (
+              <section id="inventory" className="sa-card p-6 sm:p-8">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="p-3 rounded-2xl bg-purple-500/15 text-purple-400 text-xl font-bold">
-                    <FiPackage />
+                  <div className="w-10 h-10 rounded-[10px] bg-[#EBF7F6] text-[#13A89E] flex items-center justify-center shrink-0">
+                    <FiPackage className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-black uppercase text-purple-400 tracking-wider">6-Qadam</span>
-                    <h2 className="text-2xl font-black">Ombor Hisobi va Partiyaviy Kirim (Prixod)</h2>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#13A89E]">6-qadam</p>
+                    <h2 className="text-[20px] sm:text-[22px] font-bold text-[#172B3A]">
+                      Ombor hisobi va kirim (prixod)
+                    </h2>
                   </div>
                 </div>
 
-                <div className="space-y-4 text-xs text-slate-300">
-                  <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2">
-                    <strong className="text-white text-sm block">📦 Yangi Tovarlar Kirimi:</strong>
-                    <div>• Ta’minotchi (yetkazib beruvchi) tanlanadi va partiya raqami beriladi.</div>
-                    <div>• Tannarx, ustama (marja foizi) va sotish narxi kiritiladi — marja avtomatik hisoblanadi.</div>
-                    <div>• Excel orqali 10 000+ tovarni 1 daqiqada ommaviy yuklash imkoniyati mavjud.</div>
-                  </div>
-
-                  <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2">
-                    <strong className="text-white text-sm block">⚠️ Kam Qolgan Tovarlar Signali:</strong>
-                    <div>• Omborda kritik miqdordan kam qolgan tovarlar bo‘yicha tizim ogohlantirish beradi va avtomatik xarid buyurtmasini shakllantiradi.</div>
+                <div className="space-y-3 text-[14px] text-[#64748B]">
+                  <div className="rounded-xl border border-[#E5E9ED] bg-[#F7F9FA] p-4 space-y-1.5">
+                    <p>• Ta’minotchi tanlanadi, tannarx va sotish narxi kiritiladi — ustama foizi avtomatik hisoblanadi.</p>
+                    <p>• Excel orqali ko‘p tovarlarni bir vaqtda yuklash imkoniyati mavjud.</p>
+                    <p>• Kritik miqdordan kam qolgan tovarlar alohida ro‘yxatda ogohlantiriladi.</p>
                   </div>
                 </div>
               </section>
             )}
 
             {/* 7. NASIYA VA SMS */}
-            {(activeSection === "debts" || activeSection === "all") && (
-              <section id="debts" className={`p-6 sm:p-8 rounded-3xl border ${theme === "dark" ? "bg-slate-900/60 border-slate-800" : "bg-white border-slate-200 shadow-sm"}`}>
+            {isVisible("debts", "nasiya qarz sms eslatma mijoz balans") && (
+              <section id="debts" className="sa-card p-6 sm:p-8">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="p-3 rounded-2xl bg-amber-500/15 text-amber-400 text-xl font-bold">
-                    <FiUsers />
+                  <div className="w-10 h-10 rounded-[10px] bg-[#EBF7F6] text-[#13A89E] flex items-center justify-center shrink-0">
+                    <FiUsers className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-black uppercase text-amber-400 tracking-wider">7-Qadam</span>
-                    <h2 className="text-2xl font-black">Nasiya (Qarz) Daftari va Avtomatik SMS Eslatmalar</h2>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#13A89E]">7-qadam</p>
+                    <h2 className="text-[20px] sm:text-[22px] font-bold text-[#172B3A]">
+                      Nasiya daftari va SMS eslatmalar
+                    </h2>
                   </div>
                 </div>
 
-                <div className="space-y-4 text-xs text-slate-300">
-                  <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2">
-                    <strong className="text-white text-sm block">📒 Mijoz Balansi va Qarz Tarixi:</strong>
-                    <div>• Har bir mijoz uchun ism, telefon va qarz limiti belgilanadi.</div>
-                    <div>• Mijozning barcha olingan cheklari va to‘lagan pullari daqiqa-daqiqa saqlanadi.</div>
-                  </div>
-
-                  <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2">
-                    <strong className="text-white text-sm block">📲 SMS Eslatmalar:</strong>
-                    <div>• Qarz muddati kelganda mijoz telefoniga xushmuomala eslatma SMS avtomatik yuboriladi.</div>
-                    <div>• To‘lov qilinganda chek va qolgan qarz miqdori ko‘rsatilgan SMS tasdiqnomasi boradi.</div>
+                <div className="space-y-3 text-[14px] text-[#64748B]">
+                  <div className="rounded-xl border border-[#E5E9ED] bg-[#F7F9FA] p-4 space-y-1.5">
+                    <p>• Har bir mijoz uchun telefon raqam, xaridlar tarixi va qarz limiti yuritiladi.</p>
+                    <p>• Qarz muddati yaqinlashganda va to‘lov qabul qilinganda SMS bildirishnoma yuboriladi.</p>
                   </div>
                 </div>
               </section>
             )}
 
             {/* 8. MOLIYA VA Z-HISOBOT */}
-            {(activeSection === "finance" || activeSection === "all") && (
-              <section id="finance" className={`p-6 sm:p-8 rounded-3xl border ${theme === "dark" ? "bg-slate-900/60 border-slate-800" : "bg-white border-slate-200 shadow-sm"}`}>
+            {isVisible("finance", "moliya kassa balans smena z-hisobot sof foyda xarajat") && (
+              <section id="finance" className="sa-card p-6 sm:p-8">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="p-3 rounded-2xl bg-rose-500/15 text-rose-400 text-xl font-bold">
-                    <FiBarChart2 />
+                  <div className="w-10 h-10 rounded-[10px] bg-[#EBF7F6] text-[#13A89E] flex items-center justify-center shrink-0">
+                    <FiBarChart2 className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-black uppercase text-rose-400 tracking-wider">8-Qadam</span>
-                    <h2 className="text-2xl font-black">Moliya, Kassa Balansi va Smena Yopish (Z-Hisobot)</h2>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#13A89E]">8-qadam</p>
+                    <h2 className="text-[20px] sm:text-[22px] font-bold text-[#172B3A]">
+                      Moliya, kassa balansi va Z-hisobot
+                    </h2>
                   </div>
                 </div>
 
-                <div className="space-y-4 text-xs text-slate-300">
-                  <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2">
-                    <strong className="text-white text-sm block">💰 Kassa balansi va smena topshirish:</strong>
-                    <div>• Kun boshidagi qoldiq, kassa kirimlari va xarajatlar (ijara, tushlik, xodim oyligi) alohida qayd etiladi.</div>
-                    <div>• Smena yopilganda Z-Hisobot chiqariladi va naqd kassa summasi dastur bilan 1 tiyingacha solishtiriladi.</div>
-                  </div>
-
-                  <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2">
-                    <strong className="text-white text-sm block">📈 Sof Foyda Hisoboti:</strong>
-                    <div>• Sotilgan tovarlarning tannarxi avtomatik chegirilib, real sof daromad (Net Profit) hisoblanadi.</div>
+                <div className="space-y-3 text-[14px] text-[#64748B]">
+                  <div className="rounded-xl border border-[#E5E9ED] bg-[#F7F9FA] p-4 space-y-1.5">
+                    <p>• Kunlik kirimlar va xarajatlar (ijara, oylik va boshqalar) alohida qayd etiladi.</p>
+                    <p>• Smena yopilganda Z-hisobot shakllantirilib, naqd summa dastur bilan solishtiriladi.</p>
+                    <p>• Sotilgan tovarlar tannarxi chegirilib, sof foyda hisoblanadi.</p>
                   </div>
                 </div>
               </section>
             )}
 
-            {/* 9. TELEGRAM BOT XABARLARI */}
-            {(activeSection === "telegram" || activeSection === "all") && (
-              <section id="telegram" className={`p-6 sm:p-8 rounded-3xl border ${theme === "dark" ? "bg-slate-900/60 border-slate-800" : "bg-white border-slate-200 shadow-sm"}`}>
+            {/* 9. TELEGRAM BOT */}
+            {isVisible("telegram", "telegram bot xabar shop_admin_uz_bot support") && (
+              <section id="telegram" className="sa-card p-6 sm:p-8">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="p-3 rounded-2xl bg-sky-500/15 text-sky-400 text-xl font-bold">
-                    <FaTelegramPlane />
+                  <div className="w-10 h-10 rounded-[10px] bg-[#EBF7F6] text-[#13A89E] flex items-center justify-center shrink-0">
+                    <FaTelegramPlane className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-black uppercase text-sky-400 tracking-wider">9-Qadam</span>
-                    <h2 className="text-2xl font-black">Telegram Bot Integratsiyasi va Jonli Xabarnomalar</h2>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#13A89E]">9-qadam</p>
+                    <h2 className="text-[20px] sm:text-[22px] font-bold text-[#172B3A]">
+                      Telegram bot integratsiyasi
+                    </h2>
                   </div>
                 </div>
 
-                <div className="space-y-4 text-xs text-slate-300">
-                  <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2">
-                    <strong className="text-white text-sm block">🤖 Rasmiy Botga Ulanish:</strong>
-                    <div>• Do‘kon egasi <code>@shop_admin_uz_bot</code> ga kirib <code>/start</code> bosadi va telefon raqamini yuboradi.</div>
-                    <div>• Har bir yirik savdo, kassa yopilishi va kunlik tushum haqida darhol hisobot Telegramga keladi.</div>
-                    <div>• Siz dunyoning istalgan nuqtasidan do‘koningizdagi savdoni telefoningizda kuzatib turasiz.</div>
-                  </div>
+                <div className="rounded-xl border border-[#E5E9ED] bg-[#F7F9FA] p-4 text-[14px] text-[#64748B] space-y-1.5">
+                  <p>• <code className="px-1.5 py-0.5 rounded bg-white border border-[#E5E9ED] text-[12px]">@shop_admin_uz_bot</code> ga kirib <code className="px-1.5 py-0.5 rounded bg-white border border-[#E5E9ED] text-[12px]">/start</code> bosing va telefon raqamingizni yuboring.</p>
+                  <p>• Yangi savdo, kassa qoldig‘i, nasiyalar va kam qolgan tovarlar haqida xabarnomalar Telegramga boradi.</p>
                 </div>
               </section>
             )}
 
             {/* 10. XODIMLAR VA HUQUQLAR */}
-            {(activeSection === "security" || activeSection === "all") && (
-              <section id="security" className={`p-6 sm:p-8 rounded-3xl border ${theme === "dark" ? "bg-slate-900/60 border-slate-800" : "bg-white border-slate-200 shadow-sm"}`}>
+            {isVisible("security", "xodim rol rbac admin menejer kassir xavfsizlik") && (
+              <section id="security" className="sa-card p-6 sm:p-8">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="p-3 rounded-2xl bg-teal-500/15 text-teal-400 text-xl font-bold">
-                    <FiShield />
+                  <div className="w-10 h-10 rounded-[10px] bg-[#EBF7F6] text-[#13A89E] flex items-center justify-center shrink-0">
+                    <FiShield className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-black uppercase text-teal-400 tracking-wider">10-Qadam</span>
-                    <h2 className="text-2xl font-black">Xodimlar Huquqlari (RBAC) va Xavfsizlik Sozlamalari</h2>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#13A89E]">10-qadam</p>
+                    <h2 className="text-[20px] sm:text-[22px] font-bold text-[#172B3A]">
+                      Xodimlar huquqlari (RBAC) va xavfsizlik
+                    </h2>
                   </div>
                 </div>
 
-                <div className="space-y-4 text-xs text-slate-300">
-                  <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2">
-                    <strong className="text-white text-sm block">👥 Rollar Bo‘yicha Cheklovlar:</strong>
-                    <div>• <strong>Admin (Ega):</strong> To‘liq boshqaruv, foyda, tannarx, sozlamalar va xodimlar maoshi.</div>
-                    <div>• <strong>Menejer:</strong> Ombor kirimi, tovar narxlarini o‘zgartirish, savatdan tovar o‘chirish huquqi.</div>
-                    <div>• <strong>Kassir:</strong> Faqat savdo qilish, chek chiqarish. Tannarx va umumiy foydani ko‘ra olmaydi. Tovarni o‘chirish uchun PIN-kod talab qilinadi.</div>
-                  </div>
+                <div className="rounded-xl border border-[#E5E9ED] bg-[#F7F9FA] p-4 text-[14px] text-[#64748B] space-y-1.5">
+                  <p>• <strong className="text-[#172B3A]">Admin (ega):</strong> To‘liq boshqaruv, foyda, tannarx va sozlamalar.</p>
+                  <p>• <strong className="text-[#172B3A]">Menejer:</strong> Ombor kirimi, narxlarni tahrirlash va o‘chirish huquqi.</p>
+                  <p>• <strong className="text-[#172B3A]">Kassir:</strong> Faqat savdo va chek chiqarish; tannarx va umumiy foydani ko‘ra olmaydi.</p>
                 </div>
               </section>
             )}
+
+            {/* Bottom CTA */}
+            <div className="rounded-2xl border border-[#E5E9ED] bg-[#F7F9FA] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h3 className="text-[18px] font-bold text-[#172B3A]">Tizimni ishga tushirishga tayyormisiz?</h3>
+                <p className="text-[14px] text-[#64748B] mt-1">14 kunlik bepul sinov akkauntini oching.</p>
+              </div>
+              <div className="flex items-center gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setLeadOpen(true)}
+                  className="sa-btn-primary px-5 py-2.5 text-[14px] cursor-pointer"
+                >
+                  Bepul sinab ko‘rish
+                </button>
+                <Link href="/narxlar" className="sa-btn-secondary px-5 py-2.5 text-[14px]">
+                  Tariflar
+                </Link>
+              </div>
+            </div>
           </main>
         </div>
       </div>
+
+      <SiteFooter />
+      <LeadModal open={leadOpen} onClose={() => setLeadOpen(false)} />
     </div>
   );
 }
