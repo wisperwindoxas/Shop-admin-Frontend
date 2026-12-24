@@ -29,6 +29,7 @@ import { DIRECTION_PLANS, BusinessDirection as PlanDirection } from "@/config/pl
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import ProductShowcase, { ShowcaseDirKey } from "@/components/ProductShowcase";
+import HeroPreviewSlider from "@/components/HeroPreviewSlider";
 import LeadModal, { LeadBusinessType, LeadPlanType } from "@/components/LeadModal";
 import Reveal from "@/components/Reveal";
 
@@ -230,28 +231,8 @@ export default function LandingPage() {
               </div>
             </div>
 
-            {/* Real ShopAdmin Dashboard Preview */}
-            <div className="mt-14 sm:mt-16 rounded-2xl border border-[#E5E9ED] bg-[#F7F9FA] p-2 sm:p-3 sa-fade-up">
-              <div className="rounded-xl border border-[#E5E9ED] bg-white overflow-hidden">
-                <div className="flex items-center gap-2 px-4 py-2.5 border-b border-[#E5E9ED] bg-[#F7F9FA]">
-                  <span className="flex items-center gap-1.5" aria-hidden="true">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#E5E9ED]" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#E5E9ED]" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#E5E9ED]" />
-                  </span>
-                  <span className="text-[12px] text-[#64748B] ml-2">
-                    shop-admin.uz — Boshqaruv paneli
-                  </span>
-                </div>
-                <div className="aspect-[16/10] w-full bg-[#F7F9FA] overflow-hidden">
-                  <img
-                    src="/screenshots/retail/dashboard.png"
-                    alt="ShopAdmin boshqaruv paneli haqiqiy interfeysi"
-                    className="w-full h-full object-cover object-top"
-                  />
-                </div>
-              </div>
-            </div>
+            {/* 4-Direction Real Dashboard Preview Slider */}
+            <HeroPreviewSlider onSelectDirection={handleSelectDirectionCard} />
           </div>
         </section>
 
