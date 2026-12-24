@@ -92,6 +92,7 @@ const BUSINESS_DIRECTIONS: DirectionCardItem[] = [
       "Chakana, usta va ulgurji narx darajalari",
       "Ombor stellaj va polka manzili hisobi",
     ],
+    href: "/avto-ehtiyot-qismlar-uchun-pos",
     icon: FiTool,
   },
 ];
