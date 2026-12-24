@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { FiMaximize2, FiX } from "react-icons/fi";
 
 export type ShowcaseDirKey = "retail" | "cafe" | "bakery" | "auto";
@@ -274,15 +274,58 @@ export default function ProductShowcase({
   direction,
   onDirectionChange,
 }: ProductShowcaseProps) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const rafRef = useRef<number | null>(null);
   const [stepIndex, setStepIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
   const currentDir = SHOWCASE_DIRS[direction] || SHOWCASE_DIRS.retail;
-  const currentStep = currentDir.steps[stepIndex] || currentDir.steps[0];
+  const steps = currentDir.steps;
+  const currentStep = steps[stepIndex] || steps[0];
 
   useEffect(() => {
     setStepIndex(0);
   }, [direction]);
+
+  // Smooth rAF-throttled scroll-driven step switching (desktop lg+)
+  useEffect(() => {
+    const updateFromScroll = () => {
+      rafRef.current = null;
+      if (!trackRef.current || window.innerWidth < 1024) return;
+      const rect = trackRef.current.getBoundingClientRect();
+      const scrollable = trackRef.current.offsetHeight - window.innerHeight;
+      if (scrollable <= 0) return;
+
+      const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
+      const next = Math.min(steps.length - 1, Math.floor(progress * steps.length * 0.999));
+      setStepIndex((prev) => (prev === next ? prev : next));
+    };
+
+    const onScroll = () => {
+      if (rafRef.current !== null) return;
+      rafRef.current = window.requestAnimationFrame(updateFromScroll);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    updateFromScroll();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafRef.current !== null) window.cancelAnimationFrame(rafRef.current);
+    };
+  }, [steps.length]);
+
+  const jumpToStep = useCallback(
+    (idx: number) => {
+      setStepIndex(idx);
+      if (!trackRef.current || window.innerWidth < 1024) return;
+      const top = trackRef.current.getBoundingClientRect().top + window.scrollY;
+      const scrollable = trackRef.current.offsetHeight - window.innerHeight;
+      if (scrollable <= 0) return;
+      const targetY = top + scrollable * ((idx + 0.15) / steps.length);
+      window.scrollTo({ top: targetY, behavior: "smooth" });
+    },
+    [steps.length]
+  );
 
   useEffect(() => {
     if (!lightboxOpen) return;
@@ -294,99 +337,162 @@ export default function ProductShowcase({
   }, [lightboxOpen]);
 
   return (
-    <div className="space-y-8">
-      {/* Direction Tabs */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E9ED] pb-4">
-        {DIR_ORDER.map((dirKey) => {
-          const active = direction === dirKey;
-          return (
-            <button
-              key={dirKey}
-              type="button"
-              onClick={() => onDirectionChange(dirKey)}
-              className={`px-4 py-2 rounded-[10px] text-[14px] font-medium transition-colors duration-150 cursor-pointer ${
-                active
-                  ? "bg-[#13A89E] text-white"
-                  : "bg-[#F7F9FA] text-[#64748B] hover:text-[#172B3A] border border-[#E5E9ED]"
-              }`}
-            >
-              {SHOWCASE_DIRS[dirKey].name}
-            </button>
-          );
-        })}
-      </div>
+    <div ref={trackRef} className="relative lg:min-h-[380vh]">
+      <div className="lg:sticky lg:top-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-6 lg:py-8">
+        {/* Heading */}
+        <div className="max-w-2xl mb-6">
+          <p className="text-[12px] font-semibold text-[#13A89E] uppercase tracking-[0.06em]">
+            Tizim ko‘rinishi
+          </p>
+          <h2 className="mt-1.5 text-[28px] sm:text-[34px] font-bold tracking-[-0.025em] leading-[1.2] text-[#172B3A]">
+            Haqiqiy interfeys bilan tanishing
+          </h2>
+          <p className="mt-2 text-[14.5px] sm:text-[15.5px] text-[#64748B]">
+            Sahifani pastga aylantiring — bo‘limlar va ekranlar avtomatik almashadi.
+          </p>
+        </div>
 
-      {/* Main Split Preview */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left: Module List */}
-        <div className="lg:col-span-3 flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0">
-          {currentDir.steps.map((step, idx) => {
-            const active = idx === stepIndex;
+        {/* Direction Tabs */}
+        <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E9ED] pb-4 mb-6">
+          {DIR_ORDER.map((dirKey) => {
+            const active = direction === dirKey;
             return (
               <button
-                key={step.id}
+                key={dirKey}
                 type="button"
-                onClick={() => setStepIndex(idx)}
-                className={`text-left px-3.5 py-2.5 rounded-[10px] text-[14px] whitespace-nowrap lg:whitespace-normal transition-colors duration-150 cursor-pointer border ${
+                onClick={() => onDirectionChange(dirKey)}
+                className={`px-4 py-2 rounded-[10px] text-[13.5px] font-medium transition-colors duration-150 cursor-pointer border ${
                   active
-                    ? "bg-[#EBF7F6] border-[#13A89E]/40 text-[#172B3A] font-semibold"
-                    : "bg-white border-transparent text-[#64748B] hover:bg-[#F7F9FA] hover:text-[#172B3A]"
+                    ? "bg-[#13A89E] border-[#13A89E] text-white"
+                    : "bg-white text-[#64748B] hover:text-[#172B3A] border-[#E5E9ED]"
                 }`}
               >
-                {step.label}
+                {SHOWCASE_DIRS[dirKey].name}
               </button>
             );
           })}
         </div>
 
-        {/* Right: Real Screenshot Frame */}
-        <div className="lg:col-span-9 space-y-4">
-          <div className="rounded-2xl border border-[#E5E9ED] bg-[#F7F9FA] overflow-hidden">
-            {/* Minimal Window Bar */}
-            <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#E5E9ED] bg-white">
-              <div className="flex items-center gap-2 min-w-0">
-                <span className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#E5E9ED]" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#E5E9ED]" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#E5E9ED]" />
-                </span>
-                <span className="text-[12px] text-[#64748B] truncate ml-2">
-                  ShopAdmin — {currentDir.name} / {currentStep.label}
-                </span>
+        {/* Main Split Stage + Vertical Progress Dots */}
+        <div className="flex items-center gap-4">
+          <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            {/* Left: Animated Sidebar List */}
+            <div className="lg:col-span-3 flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0">
+              {steps.map((step, idx) => {
+                const active = idx === stepIndex;
+                return (
+                  <button
+                    key={step.id}
+                    type="button"
+                    onClick={() => jumpToStep(idx)}
+                    className={`text-left px-3.5 py-2.5 rounded-[10px] text-[13.5px] whitespace-nowrap lg:whitespace-normal transition-all duration-200 cursor-pointer border ${
+                      active
+                        ? "bg-[#EBF7F6] border-[#13A89E]/45 text-[#172B3A] font-semibold translate-x-0.5"
+                        : "bg-white border-transparent text-[#64748B] hover:bg-white hover:text-[#172B3A]"
+                    }`}
+                  >
+                    {step.label}
+                  </button>
+                );
+              })}
+
+              {/* Scroll progress bar (desktop) */}
+              <div className="hidden lg:block mt-4 px-1">
+                <div className="flex items-center justify-between text-[11.5px] text-[#64748B] mb-1.5">
+                  <span>Jarayon</span>
+                  <span>
+                    {stepIndex + 1} / {steps.length}
+                  </span>
+                </div>
+                <div className="h-1 rounded-full bg-[#E5E9ED] overflow-hidden">
+                  <div
+                    className="h-full bg-[#13A89E] transition-all duration-300 ease-out"
+                    style={{ width: `${((stepIndex + 1) / steps.length) * 100}%` }}
+                  />
+                </div>
               </div>
-              <button
-                type="button"
-                onClick={() => setLightboxOpen(true)}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[12px] font-medium text-[#64748B] hover:text-[#172B3A] hover:bg-[#F7F9FA] transition-colors cursor-pointer shrink-0"
-              >
-                <FiMaximize2 className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Kattalashtirish</span>
-              </button>
             </div>
 
-            <div className="relative aspect-[16/10] w-full bg-[#F7F9FA] overflow-hidden">
-              <img
-                key={`${direction}-${currentStep.id}`}
-                src={currentStep.image}
-                alt={`ShopAdmin ${currentDir.name} — ${currentStep.label}`}
-                loading="lazy"
-                className="w-full h-full object-cover object-top sa-fade-in"
-              />
+            {/* Right: Cross-fading Real Screenshot Frame */}
+            <div className="lg:col-span-9 space-y-3.5">
+              <div className="rounded-2xl border border-[#E5E9ED] bg-white overflow-hidden">
+                <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#E5E9ED] bg-[#F7F9FA]">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#E5E9ED]" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#E5E9ED]" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#E5E9ED]" />
+                    </span>
+                    <span className="text-[12px] text-[#64748B] truncate ml-2">
+                      ShopAdmin — {currentDir.name} / {currentStep.label}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setLightboxOpen(true)}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[12px] font-medium text-[#64748B] hover:text-[#172B3A] hover:bg-white transition-colors cursor-pointer shrink-0"
+                  >
+                    <FiMaximize2 className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">Kattalashtirish</span>
+                  </button>
+                </div>
+
+                <div className="relative aspect-[16/10] w-full bg-[#F7F9FA] overflow-hidden">
+                  {steps.map((step, idx) => {
+                    const active = idx === stepIndex;
+                    return (
+                      <div
+                        key={`${direction}-${step.id}`}
+                        className={`absolute inset-0 transform-gpu transition-all duration-300 ease-out ${
+                          active
+                            ? "opacity-100 scale-100 z-10"
+                            : "opacity-0 scale-[0.99] z-0 pointer-events-none"
+                        }`}
+                      >
+                        <img
+                          src={step.image}
+                          alt={`ShopAdmin ${currentDir.name} — ${step.label}`}
+                          loading={idx === 0 ? "eager" : "lazy"}
+                          className="w-full h-full object-cover object-top"
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
+                <div key={`${direction}-${currentStep.id}`} className="sa-fade-up">
+                  <h3 className="text-[17px] font-semibold text-[#172B3A] tracking-[-0.01em]">
+                    {currentStep.title}
+                  </h3>
+                  <p className="text-[13.5px] text-[#64748B] mt-0.5">
+                    {currentStep.description}
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
-            <div>
-              <h3 className="text-[18px] font-semibold text-[#172B3A] tracking-[-0.01em]">
-                {currentStep.title}
-              </h3>
-              <p className="text-[14px] text-[#64748B] mt-0.5">
-                {currentStep.description}
-              </p>
-            </div>
-            <span className="text-[13px] text-[#64748B] shrink-0">
-              {stepIndex + 1} / {currentDir.steps.length}
-            </span>
+          {/* Right Vertical Dots */}
+          <div className="hidden xl:flex flex-col items-center gap-2">
+            {steps.map((step, idx) => {
+              const active = idx === stepIndex;
+              return (
+                <button
+                  key={step.id}
+                  type="button"
+                  onClick={() => jumpToStep(idx)}
+                  aria-label={`${step.label} bo‘limiga o‘tish`}
+                  title={step.label}
+                  className={`rounded-full transition-all duration-200 cursor-pointer ${
+                    active
+                      ? "w-2 h-6 bg-[#13A89E]"
+                      : "w-2 h-2 bg-[#CBD5E1] hover:bg-[#94A3B8]"
+                  }`}
+                />
+              );
+            })}
           </div>
         </div>
       </div>

@@ -30,6 +30,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import ProductShowcase, { ShowcaseDirKey } from "@/components/ProductShowcase";
 import LeadModal, { LeadBusinessType, LeadPlanType } from "@/components/LeadModal";
+import Reveal from "@/components/Reveal";
 
 interface DirectionCardItem {
   id: ShowcaseDirKey;
@@ -270,13 +271,13 @@ export default function LandingPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {BUSINESS_DIRECTIONS.map((dir) => {
+              {BUSINESS_DIRECTIONS.map((dir, i) => {
                 const Icon = dir.icon;
                 return (
-                  <article
-                    key={dir.id}
-                    className="sa-card sa-card-interactive p-7 flex flex-col justify-between"
-                  >
+                  <Reveal key={dir.id} delayMs={i * 55}>
+                    <article
+                      className="sa-card sa-card-interactive p-7 flex flex-col justify-between h-full"
+                    >
                     <div>
                       <div className="w-11 h-11 rounded-[10px] bg-[#EBF7F6] text-[#13A89E] flex items-center justify-center mb-5">
                         <Icon className="w-5 h-5" />
@@ -326,30 +327,19 @@ export default function LandingPage() {
                       </button>
                     </div>
                   </article>
+                  </Reveal>
                 );
               })}
             </div>
           </div>
         </section>
 
-        {/* TIZIM KO‘RINISHI (REAL SCREENSHOTS) */}
+        {/* TIZIM KO‘RINISHI (REAL SCREENSHOTS — SCROLL-DRIVEN) */}
         <section
           id="showcase"
-          className="py-20 sm:py-24 bg-[#F7F9FA] border-y border-[#E5E9ED] scroll-mt-16"
+          className="bg-[#F7F9FA] border-y border-[#E5E9ED] scroll-mt-16"
         >
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-            <div className="max-w-2xl mb-10">
-              <p className="text-[12px] font-semibold text-[#13A89E] uppercase tracking-[0.06em]">
-                Tizim ko‘rinishi
-              </p>
-              <h2 className="mt-2 text-[28px] sm:text-[36px] font-bold tracking-[-0.025em] leading-[1.2] text-[#172B3A]">
-                Haqiqiy interfeys bilan tanishing
-              </h2>
-              <p className="mt-3 text-[15px] sm:text-[16px] text-[#64748B] leading-relaxed">
-                Har bir bo‘limning ishchi holatdagi skrinshotlari — yo‘nalish va modulni tanlab ko‘ring.
-              </p>
-            </div>
-
             <ProductShowcase
               direction={showcaseDir}
               onDirectionChange={setShowcaseDir}
@@ -373,23 +363,24 @@ export default function LandingPage() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {FEATURE_MODULES.map((mod) => {
+              {FEATURE_MODULES.map((mod, i) => {
                 const Icon = mod.icon;
                 return (
-                  <div
-                    key={mod.title}
-                    className="sa-card sa-card-interactive p-6"
-                  >
-                    <div className="w-10 h-10 rounded-[10px] bg-[#F7F9FA] border border-[#E5E9ED] text-[#13A89E] flex items-center justify-center mb-4">
-                      <Icon className="w-5 h-5" />
+                  <Reveal key={mod.title} delayMs={(i % 3) * 45}>
+                    <div
+                      className="sa-card sa-card-interactive p-6 h-full"
+                    >
+                      <div className="w-10 h-10 rounded-[10px] bg-[#F7F9FA] border border-[#E5E9ED] text-[#13A89E] flex items-center justify-center mb-4">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <h3 className="text-[16px] font-semibold text-[#172B3A]">
+                        {mod.title}
+                      </h3>
+                      <p className="mt-1.5 text-[14px] leading-relaxed text-[#64748B]">
+                        {mod.description}
+                      </p>
                     </div>
-                    <h3 className="text-[16px] font-semibold text-[#172B3A]">
-                      {mod.title}
-                    </h3>
-                    <p className="mt-1.5 text-[14px] leading-relaxed text-[#64748B]">
-                      {mod.description}
-                    </p>
-                  </div>
+                  </Reveal>
                 );
               })}
 
@@ -599,14 +590,7 @@ export default function LandingPage() {
                     <FaAndroid className="w-4 h-4" />
                     Google Play
                   </a>
-                  <a
-                    href="http://189.74.99.97/uploads/Shop-Admin.uz_Mobile.apk"
-                    download="Shop-Admin.uz_Mobile.apk"
-                    className="sa-btn-secondary w-full h-11 text-[14px]"
-                  >
-                    <FiSmartphone className="w-4 h-4" />
-                    Yuklab olish (.apk)
-                  </a>
+                  <p className="text-[12px] text-[#64748B] text-center">Android 8.0+</p>
                 </div>
               </div>
 
