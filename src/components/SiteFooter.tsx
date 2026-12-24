@@ -28,10 +28,11 @@ export default function SiteFooter() {
           <div>
             <h3 className="text-[13px] font-semibold text-[#172B3A] mb-3.5">Yo‘nalishlar</h3>
             <ul className="space-y-2.5 text-[14px] text-[#64748B]">
-              <li><Link href="/do-kon-uchun-pos" className="hover:text-[#172B3A] transition-colors">Do‘konlar</Link></li>
-              <li><Link href="/kafe-restoran-uchun-pos" className="hover:text-[#172B3A] transition-colors">Kafe va restoranlar</Link></li>
-              <li><Link href="/shirinliklar-uchun-hisob" className="hover:text-[#172B3A] transition-colors">Qandolat va shirinliklar</Link></li>
-              <li><Link href="/offline-pos" className="hover:text-[#172B3A] transition-colors">Oflayn kassa</Link></li>
+              <li><Link href="/#directions" className="hover:text-[#172B3A] transition-colors">Do‘konlar</Link></li>
+              <li><Link href="/#directions" className="hover:text-[#172B3A] transition-colors">Kafe va restoranlar</Link></li>
+              <li><Link href="/#directions" className="hover:text-[#172B3A] transition-colors">Qandolat va shirinliklar</Link></li>
+              <li><Link href="/#directions" className="hover:text-[#172B3A] transition-colors">Avto ehtiyot qismlar</Link></li>
+              <li><Link href="/#features" className="hover:text-[#172B3A] transition-colors">Oflayn kassa</Link></li>
             </ul>
           </div>
 
