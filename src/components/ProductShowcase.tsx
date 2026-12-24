@@ -1,7 +1,41 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { FiMaximize2, FiX } from "react-icons/fi";
+import {
+  FiBarChart2,
+  FiBookOpen,
+  FiCheckCircle,
+  FiCreditCard,
+  FiDollarSign,
+  FiFileText,
+  FiGrid,
+  FiLayers,
+  FiMaximize2,
+  FiMonitor,
+  FiPackage,
+  FiShoppingBag,
+  FiTrendingUp,
+  FiUsers,
+  FiX,
+} from "react-icons/fi";
+
+const STEP_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  dashboard: FiGrid,
+  pos: FiMonitor,
+  inventory: FiPackage,
+  sales: FiShoppingBag,
+  debts: FiCreditCard,
+  customers: FiUsers,
+  finance: FiDollarSign,
+  statistics: FiTrendingUp,
+  kitchen: FiLayers,
+  "qr-menu": FiBookOpen,
+  waiter: FiUsers,
+  reports: FiBarChart2,
+  orders: FiCheckCircle,
+  production: FiLayers,
+  recipes: FiFileText,
+};
 
 export type ShowcaseDirKey = "retail" | "cafe" | "bakery" | "auto";
 
@@ -380,18 +414,24 @@ export default function ProductShowcase({
             <div className="lg:col-span-3 flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0">
               {steps.map((step, idx) => {
                 const active = idx === stepIndex;
+                const StepIcon = STEP_ICONS[step.id] || FiGrid;
                 return (
                   <button
                     key={step.id}
                     type="button"
                     onClick={() => jumpToStep(idx)}
-                    className={`text-left px-3.5 py-2.5 rounded-[10px] text-[13.5px] whitespace-nowrap lg:whitespace-normal transition-all duration-200 cursor-pointer border ${
+                    className={`flex items-center gap-2.5 text-left px-3.5 py-2.5 rounded-[10px] text-[13.5px] whitespace-nowrap lg:whitespace-normal transition-all duration-200 cursor-pointer border ${
                       active
                         ? "bg-[#EBF7F6] border-[#13A89E]/45 text-[#172B3A] font-semibold translate-x-0.5"
                         : "bg-white border-transparent text-[#64748B] hover:bg-white hover:text-[#172B3A]"
                     }`}
                   >
-                    {step.label}
+                    <StepIcon
+                      className={`w-4 h-4 shrink-0 transition-colors duration-200 ${
+                        active ? "text-[#13A89E]" : "text-[#94A3B8]"
+                      }`}
+                    />
+                    <span>{step.label}</span>
                   </button>
                 );
               })}
